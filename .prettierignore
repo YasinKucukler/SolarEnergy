@@ -1,0 +1,9 @@
+# Bağımlılıklar ve üretilen dosyalar
+node_modules/
+package-lock.json
+css/tailwind.css
+
+# Test çıktıları
+test-results/
+playwright-report/
+blob-report/

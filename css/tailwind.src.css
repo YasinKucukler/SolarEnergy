@@ -1,0 +1,28 @@
+/*
+ * Tailwind CSS v4 kaynak dosyası.
+ * Derleme: npm run tw:build  (izleme: npm run tw:watch)
+ * Çıktı:   css/tailwind.css  — bu dosyayı elle düzenlemeyin.
+ *
+ * Preflight (Tailwind reset'i) bilinçli olarak dahil edilmedi:
+ * mevcut css/reset.css + base.css zaten bu görevi görüyor ve
+ * preflight eklenirse mevcut tasarım bozulur.
+ */
+@layer theme, base, components, utilities;
+
+/* prefix(tw): sınıflar `tw:flex`, `tw:md:grid-cols-3` şeklinde yazılır.
+ * Böylece mevcut .container, .hidden, .grid vb. sınıflarla çakışma olmaz. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* Yalnızca sitenin kendi dosyalarını tara (node_modules, raporlar vb. hariç) */
+@source "../*.html";
+@source "../js/**/*.js";
+@source "../data/**/*.json";
+
+/* Mevcut tasarım değişkenleri (css/variables.css) için örnek köprü:
+ * @theme { --color-brand: var(--primary-color); }
+ * Böylece `bg-brand`, `text-brand` gibi sınıflar kullanılabilir.
+ */
+
+/* Tema değiştirici [data-theme="dark"] ile uyumlu dark: varyantı */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
