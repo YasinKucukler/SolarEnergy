@@ -98,17 +98,17 @@ Tum renkler `css/variables.css` dosyasinda merkezi olarak yonetilir. Bir rengi d
 ```css
 :root {
   /* Ana arka plan rengi (navbar, koyu alanlar) */
-  --color-primary: #0f2440;        /* Lacivert */
+  --color-primary: #0f2440; /* Lacivert */
   --color-primary-light: #1a3a5c;
   --color-primary-dark: #091828;
 
   /* Marka yesili (butonlar, ikonlar) */
-  --color-green: #0f766e;          /* Teal */
+  --color-green: #0f766e; /* Teal */
   --color-green-light: #14b8a6;
   --color-green-dark: #0d5f58;
 
   /* Vurgu rengi / Gunes Enerjisi rengi */
-  --color-accent: #f59e0b;         /* Gold/Amber */
+  --color-accent: #f59e0b; /* Gold/Amber */
   --color-accent-light: #fbbf24;
   --color-accent-dark: #d97706;
 }
@@ -149,12 +149,12 @@ Tum renkler `css/variables.css` dosyasinda merkezi olarak yonetilir. Bir rengi d
 
 ### Logo Dosyalari
 
-| Dosya | Kullanim |
-|-------|----------|
-| `img/logo.png` | Header ve footer amblemi. Arka plani seffaf, KCK harfleri koyu zemin icin beyaza cevrilmis (240x128) |
-| `img/favicon.png` | Tarayici sekme ikonu (64x64, orijinal renkler) |
-| `img/apple-touch-icon.png` | iPhone/iPad ana ekran ikonu (180x180, beyaz zemin) |
-| `img/logo-full.jpg` | Sloganli tam logo (600px). `index.html` JSON-LD `logo` alaninda kullanilir |
+| Dosya                      | Kullanim                                                                                             |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `img/logo.png`             | Header ve footer amblemi. Arka plani seffaf, KCK harfleri koyu zemin icin beyaza cevrilmis (240x128) |
+| `img/favicon.png`          | Tarayici sekme ikonu (64x64, orijinal renkler)                                                       |
+| `img/apple-touch-icon.png` | iPhone/iPad ana ekran ikonu (180x180, beyaz zemin)                                                   |
+| `img/logo-full.jpg`        | Sloganli tam logo (600px). `index.html` JSON-LD `logo` alaninda kullanilir                           |
 
 **Onemli:** Header ve footer koyu renkli oldugu icin `img/logo.png` dosyasinda arka plan **seffaf** ve koyu lacivert harfler **beyaz** olmalidir. Orijinal (beyaz zeminli) logo dogrudan konursa beyaz kutu gibi gorunur, lacivert harfler de zeminde kaybolur.
 
@@ -164,7 +164,7 @@ Tum HTML dosyalarinda header bolumunde:
 
 ```html
 <a href="index.html" class="logo" aria-label="Ana Sayfa">
-  <img src="img/logo.png" alt="KCK Tech" width="83" height="44" class="logo__img">
+  <img src="img/logo.png" alt="KCK Tech" width="83" height="44" class="logo__img" />
   <span class="logo__text"><span class="logo__name">KÜÇÜKLER</span><span class="logo__sub">MÜHENDİSLİK</span></span>
 </a>
 ```
@@ -178,8 +178,8 @@ Tum HTML dosyalarinda header bolumunde:
 Her HTML dosyasinin `<head>` bolumunde:
 
 ```html
-<link rel="icon" href="img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 ```
 
 **Not:** Logo 7 HTML dosyasinda da degistirilmelidir: `index.html`, `gunes-enerjisi.html`, `guvenlik-sistemleri.html`, `muhendislik.html`, `contact.html`, `admin.html`, `about.html`.
@@ -289,12 +289,12 @@ Ana sayfadaki (`index.html`) animasyonlu sayaclar `data-target` attributesi ile 
 2. `data-target` ifadesini arayin
 3. Degerleri kendi sayilarinizla guncelleyin:
 
-| Alan             | data-target | data-suffix | Aciklama                    |
-|------------------|-------------|-------------|-----------------------------|
-| Kurulan Panel    | `1500`      | `+`         | Toplam kurulan panel sayisi |
-| Toplam Kapasite  | `50`        | ` MW`       | Megawatt cinsinden kapasite |
-| Mutlu Musteri    | `800`       | `+`         | Musteri sayisi              |
-| CO2 Tasarrufu    | `2000`      | ` ton`      | Ton cinsinden CO2 azaltimi  |
+| Alan            | data-target | data-suffix | Aciklama                    |
+| --------------- | ----------- | ----------- | --------------------------- |
+| Kurulan Panel   | `1500`      | `+`         | Toplam kurulan panel sayisi |
+| Toplam Kapasite | `50`        | ` MW`       | Megawatt cinsinden kapasite |
+| Mutlu Musteri   | `800`       | `+`         | Musteri sayisi              |
+| CO2 Tasarrufu   | `2000`      | ` ton`      | Ton cinsinden CO2 azaltimi  |
 
 ### Ornek
 
@@ -322,9 +322,7 @@ Ana sayfadaki (`index.html`) musteri yorumlari (testimonials) bolumunu duzenleme
     <i class="fas fa-star"></i>
     <i class="fas fa-star"></i>
   </div>
-  <p class="testimonial-card__text">
-    "Musteri yorumu buraya yazilir..."
-  </p>
+  <p class="testimonial-card__text">"Musteri yorumu buraya yazilir..."</p>
   <div class="testimonial-card__author">
     <div class="testimonial-card__avatar">MK</div>
     <div>
@@ -356,9 +354,7 @@ Mevcut bir `testimonial-card` div'ini kopyalayip grid'in icine yapistirin. `data
     <i class="fas fa-star"></i>
     <i class="fas fa-star"></i>
   </div>
-  <p class="testimonial-card__text">
-    "Yeni musteri yorumu buraya..."
-  </p>
+  <p class="testimonial-card__text">"Yeni musteri yorumu buraya..."</p>
   <div class="testimonial-card__author">
     <div class="testimonial-card__avatar">AY</div>
     <div>
@@ -378,7 +374,8 @@ Mevcut bir `testimonial-card` div'ini kopyalayip grid'in icine yapistirin. `data
 <i class="fas fa-star"></i>
 <i class="fas fa-star"></i>
 <i class="fas fa-star"></i>
-<i class="far fa-star"></i>  <!-- Bos yildiz -->
+<i class="far fa-star"></i>
+<!-- Bos yildiz -->
 ```
 
 ---
@@ -395,7 +392,8 @@ Her hizmet sayfasindaki kartlar ayni HTML yapisini kullanir. Yeni bir kart eklem
 <!-- Mevcut kartlarin bulundugu grid'in icine yapistirin -->
 <div class="card" data-animate="fade-up" data-delay="600">
   <div class="card__icon">
-    <i class="fas fa-bolt"></i>  <!-- Font Awesome ikon -->
+    <i class="fas fa-bolt"></i>
+    <!-- Font Awesome ikon -->
   </div>
   <h3 class="card__title">Yeni Hizmet Adi</h3>
   <p class="card__text">Hizmet aciklamasi buraya yazilir.</p>
@@ -418,7 +416,7 @@ Ilgili `<div class="card">` blogunun tamamini (acilis ve kapanis etiketi dahil) 
 3. `css/pages/` altina yeni bir CSS dosyasi olusturun
 4. Ilgili HTML'in `<head>` bolumune yeni CSS'i ekleyin:
    ```html
-   <link rel="stylesheet" href="css/pages/yeni-hizmet.css">
+   <link rel="stylesheet" href="css/pages/yeni-hizmet.css" />
    ```
 5. Tum sayfalardaki navigasyona yeni linki ekleyin
 6. `contact-source.js` dosyasindaki `sourceMap` objesine yeni kaynagi ekleyin:
@@ -451,7 +449,7 @@ Kartta gradient yerine gercek gorsel kullanmak icin:
 
 <!-- Sonra (gercek gorsel) -->
 <div class="card__image">
-  <img src="img/hizmet-gorseli.jpg" alt="Hizmet aciklamasi" loading="lazy">
+  <img src="img/hizmet-gorseli.jpg" alt="Hizmet aciklamasi" loading="lazy" />
 </div>
 ```
 
@@ -498,14 +496,14 @@ Her sayfada benzersiz bir title kullanin.
 
 ```html
 <!-- DEGISTIRMEK ICIN: max 160 karakter -->
-<meta name="description" content="Gunes enerjisi kurulumu, guvenlik kamerasi sistemleri ve muhendislik destekleri.">
+<meta name="description" content="Gunes enerjisi kurulumu, guvenlik kamerasi sistemleri ve muhendislik destekleri." />
 ```
 
 ### Canonical URL
 
 ```html
 <!-- DEGISTIRMEK ICIN: gercek domain adresinizi yazin -->
-<link rel="canonical" href="https://www.orneksite.com/">
+<link rel="canonical" href="https://www.orneksite.com/" />
 ```
 
 **Tum sayfalarda** `orneksite.com` yerine gercek domain adinizi yazin.
@@ -513,12 +511,12 @@ Her sayfada benzersiz bir title kullanin.
 ### Open Graph (Sosyal Medya Paylasim Onizlemesi)
 
 ```html
-<meta property="og:title" content="SolarEnerji | Enerji, Guvenlik ve Muhendislik Cozumleri">
-<meta property="og:description" content="Gunes enerjisi, kamera kurulumu ve muhendislik destekleri.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.gerceksite.com/">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:image" content="https://www.gerceksite.com/img/og-image.jpg">
+<meta property="og:title" content="SolarEnerji | Enerji, Guvenlik ve Muhendislik Cozumleri" />
+<meta property="og:description" content="Gunes enerjisi, kamera kurulumu ve muhendislik destekleri." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.gerceksite.com/" />
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:image" content="https://www.gerceksite.com/img/og-image.jpg" />
 ```
 
 **Ipucu:** `og:image` icin 1200x630px boyutunda bir paylasim gorseli olusturun.
@@ -526,9 +524,9 @@ Her sayfada benzersiz bir title kullanin.
 ### Twitter Card
 
 ```html
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sayfa Basligi">
-<meta name="twitter:description" content="Sayfa aciklamasi">
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sayfa Basligi" />
+<meta name="twitter:description" content="Sayfa aciklamasi" />
 ```
 
 ### JSON-LD (Yapisal Veri)
@@ -578,9 +576,9 @@ Iletisim formu su anda Formspree.io uzerinden calismaktadir. Gercek form gonderi
 ```html
 <!-- Once -->
 <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-
-<!-- Sonra -->
-<form id="contact-form" action="https://formspree.io/f/xrgvkbqa" method="POST">
+  <!-- Sonra -->
+  <form id="contact-form" action="https://formspree.io/f/xrgvkbqa" method="POST"></form>
+</form>
 ```
 
 ### Test Etme
@@ -599,12 +597,12 @@ Form ayni zamanda localStorage'a da kaydeder. Yani Formspree calismasa bile admi
 
 ### Panelde neler var?
 
-| Sekme | Ne yapar | Veri nerede |
-|-------|----------|-------------|
-| Mesajlar | Arama, hizmet/durum filtresi, ic not, durum, silme, CSV, e-posta/WhatsApp ile yanitla | Bu tarayicinin localStorage'i (sadece bu tarayicida gonderilen formlar) |
-| Projeler | "Tamamlanan Projelerimiz" kartlarini ekle/duzenle/sil/sirala, fotograf yukle | Taslak → `data/site-content.json` |
-| Site Ayarlari | Telefonlar, e-posta, Instagram, Facebook/LinkedIn/YouTube, harita konumu, ana sayfa sayaclari | Taslak → `data/site-content.json` |
-| Bildirimler | Formspree ID (e-posta bildirimi), tarayici bildirimi | Formspree ID → `data/site-content.json` |
+| Sekme         | Ne yapar                                                                                      | Veri nerede                                                             |
+| ------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Mesajlar      | Arama, hizmet/durum filtresi, ic not, durum, silme, CSV, e-posta/WhatsApp ile yanitla         | Bu tarayicinin localStorage'i (sadece bu tarayicida gonderilen formlar) |
+| Projeler      | "Tamamlanan Projelerimiz" kartlarini ekle/duzenle/sil/sirala, fotograf yukle                  | Taslak → `data/site-content.json`                                       |
+| Site Ayarlari | Telefonlar, e-posta, Instagram, Facebook/LinkedIn/YouTube, harita konumu, ana sayfa sayaclari | Taslak → `data/site-content.json`                                       |
+| Bildirimler   | Formspree ID (e-posta bildirimi), tarayici bildirimi                                          | Formspree ID → `data/site-content.json`                                 |
 
 Panel, projeler ve ayarlar icin `data/site-content.json` dosyasini okur. Dosyadan (cift tiklayarak, file://) acildiginda
 ayni icerigin kopyasi olan `data/site-content.js`'i kullanir; ikisini de `npm run content` uretir, elle duzenlemeyin.
@@ -678,7 +676,8 @@ Iletisim sayfasina Google Maps embed eklemek icin:
     style="border:0; border-radius: var(--radius-lg);"
     allowfullscreen=""
     loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade">
+    referrerpolicy="no-referrer-when-downgrade"
+  >
   </iframe>
 </div>
 ```
@@ -702,14 +701,18 @@ Her HTML dosyasinin `</body>` etiketinden hemen once:
 ```html
 <!-- Floating Butonlar -->
 <!-- DEGISTIRMEK ICIN: Telefon numaranizi yazin -->
-<a href="https://wa.me/905551234567" class="floating-btn floating-btn--whatsapp"
-   target="_blank" rel="noopener" aria-label="WhatsApp ile iletisim">
+<a
+  href="https://wa.me/905551234567"
+  class="floating-btn floating-btn--whatsapp"
+  target="_blank"
+  rel="noopener"
+  aria-label="WhatsApp ile iletisim"
+>
   <i class="fab fa-whatsapp"></i>
 </a>
 
 <!-- DEGISTIRMEK ICIN: Telefon numaranizi yazin -->
-<a href="tel:+905551234567" class="floating-btn floating-btn--phone"
-   aria-label="Bizi arayin">
+<a href="tel:+905551234567" class="floating-btn floating-btn--phone" aria-label="Bizi arayin">
   <i class="fas fa-phone-alt"></i>
 </a>
 ```
@@ -721,9 +724,9 @@ Her HTML dosyasinin `</body>` etiketinden hemen once:
 ```html
 <!-- Dogru -->
 <a href="https://wa.me/905551234567">
-
-<!-- Yanlis -->
-<a href="https://wa.me/+90 555 123 45 67">
+  <!-- Yanlis -->
+  <a href="https://wa.me/+90 555 123 45 67"></a
+></a>
 ```
 
 ### Telefon Numarasini Degistirme
@@ -731,13 +734,13 @@ Her HTML dosyasinin `</body>` etiketinden hemen once:
 `tel:` linkinde ulke kodunu `+` ile baslayin:
 
 ```html
-<a href="tel:+905551234567">
+<a href="tel:+905551234567"></a>
 ```
 
 ### Varsayilan WhatsApp Mesaji Ekleme
 
 ```html
-<a href="https://wa.me/905551234567?text=Merhaba%2C%20teklif%20almak%20istiyorum.">
+<a href="https://wa.me/905551234567?text=Merhaba%2C%20teklif%20almak%20istiyorum."></a>
 ```
 
 **Not:** Bu butonlar **7 HTML dosyasinda** da degistirilmelidir.
@@ -761,15 +764,15 @@ Site, kullanicinin tercihine gore karanlik ve aydinlik tema arasinda gecis yapab
 `css/dark-mode.css` dosyasini acin:
 
 ```css
-[data-theme="dark"] {
-  --bg-body: var(--color-gray-900);         /* Sayfa arka plani */
-  --bg-surface: var(--color-gray-800);       /* Bolum arka planlari */
-  --bg-surface-alt: var(--color-gray-700);   /* Alternatif yuzeyler */
-  --bg-card: var(--color-gray-800);          /* Kart arka planlari */
-  --text-primary: var(--color-gray-100);     /* Ana metin rengi */
-  --text-secondary: var(--color-gray-300);   /* Ikincil metin */
-  --text-heading: var(--color-white);        /* Baslik rengi */
-  --border-color: var(--color-gray-700);     /* Kenarlik rengi */
+[data-theme='dark'] {
+  --bg-body: var(--color-gray-900); /* Sayfa arka plani */
+  --bg-surface: var(--color-gray-800); /* Bolum arka planlari */
+  --bg-surface-alt: var(--color-gray-700); /* Alternatif yuzeyler */
+  --bg-card: var(--color-gray-800); /* Kart arka planlari */
+  --text-primary: var(--color-gray-100); /* Ana metin rengi */
+  --text-secondary: var(--color-gray-300); /* Ikincil metin */
+  --text-heading: var(--color-white); /* Baslik rengi */
+  --border-color: var(--color-gray-700); /* Kenarlik rengi */
 }
 ```
 
@@ -778,7 +781,7 @@ Site, kullanicinin tercihine gore karanlik ve aydinlik tema arasinda gecis yapab
 Yeni bir bilesen eklediyseniz ve dark mode'da farkli gorunmesini istiyorsaniz, `dark-mode.css` dosyasina yeni kurallar ekleyin:
 
 ```css
-[data-theme="dark"] .yeni-bilesen {
+[data-theme='dark'] .yeni-bilesen {
   background-color: var(--bg-card);
   color: var(--text-primary);
   border-color: var(--border-color);
@@ -791,7 +794,7 @@ Tum sayfalardan su dosyayi kaldirin:
 
 ```html
 <!-- Bu satiri silin -->
-<link rel="stylesheet" href="css/dark-mode.css">
+<link rel="stylesheet" href="css/dark-mode.css" />
 ```
 
 Ve header'daki tema toggle butonunu kaldirin.
@@ -813,10 +816,10 @@ Ve header'daki tema toggle butonunu kaldirin.
 
 ```html
 <!-- Once (Inter) -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <!-- Sonra (Poppins) -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 ```
 
 ### Adim 3: CSS Degiskenini Guncelleyin
@@ -838,14 +841,17 @@ Ve header'daki tema toggle butonunu kaldirin.
 Basliklar icin ayri bir font kullanmak isterseniz:
 
 ```css
---font-family: 'Inter', sans-serif;                    /* Govde metni */
---font-family-heading: 'Playfair Display', serif;       /* Basliklar */
+--font-family: 'Inter', sans-serif; /* Govde metni */
+--font-family-heading: 'Playfair Display', serif; /* Basliklar */
 ```
 
 Ve HTML'e her iki fontu da ekleyin:
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap"
+  rel="stylesheet"
+/>
 ```
 
 ---
@@ -932,9 +938,9 @@ if ($success) {
 ```html
 <!-- Once (Formspree) -->
 <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-
-<!-- Sonra (PHP) -->
-<form id="contact-form" action="form-handler.php" method="POST">
+  <!-- Sonra (PHP) -->
+  <form id="contact-form" action="form-handler.php" method="POST"></form>
+</form>
 ```
 
 ### Adim 3: JavaScript'i Guncelleyin (Opsiyonel)
@@ -981,11 +987,11 @@ Her hizmet sayfasinin alt kisminda "Tamamlanan Projelerimiz" bolumu bulunur. Bur
 
 ### Proje Galerisi Hangi Dosyalarda
 
-| Sayfa | Dosya | Yer |
-|-------|-------|-----|
-| Gunes Enerjisi | `gunes-enerjisi.html` | CTA bolumunun hemen ustu |
+| Sayfa           | Dosya                      | Yer                      |
+| --------------- | -------------------------- | ------------------------ |
+| Gunes Enerjisi  | `gunes-enerjisi.html`      | CTA bolumunun hemen ustu |
 | Kamera Kurulumu | `guvenlik-sistemleri.html` | CTA bolumunun hemen ustu |
-| Muhendislik | `muhendislik.html` | CTA bolumunun hemen ustu |
+| Muhendislik     | `muhendislik.html`         | CTA bolumunun hemen ustu |
 
 ### Tek Proje Kartinin HTML Yapisi
 
@@ -1003,9 +1009,7 @@ Her hizmet sayfasinin alt kisminda "Tamamlanan Projelerimiz" bolumu bulunur. Bur
   <div class="project-card__body">
     <h3 class="project-card__title">Proje Basligi</h3>
     <p class="project-card__desc">Proje hakkinda kisa aciklama yazin.</p>
-    <span class="project-card__tag">
-      <i class="fas fa-map-marker-alt"></i> Ankara
-    </span>
+    <span class="project-card__tag"> <i class="fas fa-map-marker-alt"></i> Ankara </span>
   </div>
 </div>
 ```
@@ -1024,7 +1028,11 @@ Her hizmet sayfasinin alt kisminda "Tamamlanan Projelerimiz" bolumu bulunur. Bur
 
 <!-- Sonra (gercek fotograf) -->
 <div class="project-card__image project-card__image--solar">
-  <img src="img/projeler/ev-panel-ankara.jpg" alt="Ankara Cankaya evine cati tipi gunes paneli kurulumu" loading="lazy">
+  <img
+    src="img/projeler/ev-panel-ankara.jpg"
+    alt="Ankara Cankaya evine cati tipi gunes paneli kurulumu"
+    loading="lazy"
+  />
 </div>
 ```
 
@@ -1038,7 +1046,7 @@ Mevcut bir `<div class="project-card">` blogunun tamamini kopyalayip `projects-g
 <!-- 4. proje karti (yeni eklenen) -->
 <div class="project-card" data-animate="fade-up" data-delay="400">
   <div class="project-card__image project-card__image--solar">
-    <img src="img/projeler/yeni-proje.jpg" alt="Proje aciklamasi" loading="lazy">
+    <img src="img/projeler/yeni-proje.jpg" alt="Proje aciklamasi" loading="lazy" />
   </div>
   <div class="project-card__body">
     <h3 class="project-card__title">Bahce Solar Sistemi</h3>
@@ -1056,11 +1064,11 @@ Ilgili `<div class="project-card">` blogunun tamamini (acilis ve kapanis etiketi
 
 Gercek fotograf yerine renkli placeholder kullanmak isterseniz, hizmet tipine gore sinif secin:
 
-| Sinif | Renk | Kullanim |
-|-------|------|----------|
-| `project-card__image--solar` | Gold/Amber gradient | Gunes enerjisi projeleri |
-| `project-card__image--camera` | Mavi gradient | Kamera kurulumu projeleri |
-| `project-card__image--engineering` | Mor gradient | Muhendislik projeleri |
+| Sinif                              | Renk                | Kullanim                  |
+| ---------------------------------- | ------------------- | ------------------------- |
+| `project-card__image--solar`       | Gold/Amber gradient | Gunes enerjisi projeleri  |
+| `project-card__image--camera`      | Mavi gradient       | Kamera kurulumu projeleri |
+| `project-card__image--engineering` | Mor gradient        | Muhendislik projeleri     |
 
 ### Etiket (Tag) Cesitleri
 
@@ -1080,6 +1088,7 @@ Proje kartlarinda konum veya kategori etiketi kullanabilirsiniz:
 ### Responsive Davranis
 
 Proje kartlari otomatik olarak ekran boyutuna uyum saglar:
+
 - **Mobil (0-575px):** 1 sutun (tek kart)
 - **Tablet (576-991px):** 2 sutun (yan yana)
 - **Masaustu (992px+):** 3 sutun (yan yana)
@@ -1090,25 +1099,25 @@ Kart sayisini artirdiginizda grid otomatik olarak yeni satirlara sarar.
 
 ## Hizli Referans: Dosya ve Degisiklik Haritalari
 
-| Degisiklik Turu           | Dosya(lar)                              |
-|---------------------------|-----------------------------------------|
-| Renkler                   | `css/variables.css`                     |
-| Dark mode                 | `css/dark-mode.css`                     |
-| Font                      | `css/variables.css` + tum HTML `<head>` |
-| Logo                      | `img/logo.svg` + tum HTML header        |
-| Iletisim bilgileri        | Tum HTML footer + `contact.html`        |
-| Sosyal medya              | Tum HTML footer                         |
-| Istatistikler             | `index.html` (data-target)              |
-| Musteri yorumlari         | `index.html`                            |
-| Hizmet kartlari           | Ilgili hizmet HTML dosyasi              |
-| SEO etiketleri            | Ilgili HTML `<head>` bolumu             |
-| Form backend              | `contact.html` (action) + `js/form-validation.js` |
-| Admin sifresi             | `js/admin.js` (ADMIN_PASSWORD_HASH)        |
-| Harita                    | `contact.html`                          |
-| WhatsApp/Telefon          | Tum HTML (floating butonlar)            |
-| Scroll animasyonlari      | `css/animations.css` + `js/scroll-animations.js` |
-| Responsive breakpoints    | `css/responsive.css`                    |
-| Proje galerisi            | Ilgili hizmet HTML + `css/components.css` (project-card) |
+| Degisiklik Turu        | Dosya(lar)                                               |
+| ---------------------- | -------------------------------------------------------- |
+| Renkler                | `css/variables.css`                                      |
+| Dark mode              | `css/dark-mode.css`                                      |
+| Font                   | `css/variables.css` + tum HTML `<head>`                  |
+| Logo                   | `img/logo.svg` + tum HTML header                         |
+| Iletisim bilgileri     | Tum HTML footer + `contact.html`                         |
+| Sosyal medya           | Tum HTML footer                                          |
+| Istatistikler          | `index.html` (data-target)                               |
+| Musteri yorumlari      | `index.html`                                             |
+| Hizmet kartlari        | Ilgili hizmet HTML dosyasi                               |
+| SEO etiketleri         | Ilgili HTML `<head>` bolumu                              |
+| Form backend           | `contact.html` (action) + `js/form-validation.js`        |
+| Admin sifresi          | `js/admin.js` (ADMIN_PASSWORD_HASH)                      |
+| Harita                 | `contact.html`                                           |
+| WhatsApp/Telefon       | Tum HTML (floating butonlar)                             |
+| Scroll animasyonlari   | `css/animations.css` + `js/scroll-animations.js`         |
+| Responsive breakpoints | `css/responsive.css`                                     |
+| Proje galerisi         | Ilgili hizmet HTML + `css/components.css` (project-card) |
 
 ---
 

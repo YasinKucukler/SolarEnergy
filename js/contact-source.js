@@ -16,12 +16,12 @@
       desc: 'Güneş enerjisi sistemleri için teklif almak istiyorsunuz.',
       subject: 'Güneş Enerjisi Teklif Talebi'
     },
-    'kamera': {
+    kamera: {
       title: 'Güvenlik Sistemleri Hakkında İletişim',
       desc: 'Güvenlik kamerası veya elektrikli çit için teklif almak istiyorsunuz.',
       subject: 'Güvenlik Sistemleri Teklif Talebi'
     },
-    'muhendislik': {
+    muhendislik: {
       title: 'Mühendislik Desteği Hakkında İletişim',
       desc: 'Mühendislik hizmetleri için teklif almak istiyorsunuz.',
       subject: 'Mühendislik Desteği Teklif Talebi'
@@ -33,7 +33,9 @@
     var config = source && Object.prototype.hasOwnProperty.call(SOURCES, source) ? SOURCES[source] : null;
     if (!config) return;
 
-    var el = function (id) { return document.getElementById(id); };
+    var el = function (id) {
+      return document.getElementById(id);
+    };
     var title = el('contact-page-title');
     var desc = el('contact-page-desc');
     var subject = el('subject');

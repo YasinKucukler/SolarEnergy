@@ -134,7 +134,9 @@
   color: var(--text-secondary);
   cursor: pointer;
   white-space: nowrap;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .admin-tab:hover {
@@ -239,7 +241,9 @@
   text-align: center;
   font: inherit;
   cursor: pointer;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .admin-stat-card:hover {
@@ -267,9 +271,15 @@
   letter-spacing: 0.05em;
 }
 
-.admin-stat-card--solar .admin-stat-card__number { color: var(--color-accent-dark); }
-.admin-stat-card--camera .admin-stat-card__number { color: var(--color-camera); }
-.admin-stat-card--engineering .admin-stat-card__number { color: var(--color-engineering); }
+.admin-stat-card--solar .admin-stat-card__number {
+  color: var(--color-accent-dark);
+}
+.admin-stat-card--camera .admin-stat-card__number {
+  color: var(--color-camera);
+}
+.admin-stat-card--engineering .admin-stat-card__number {
+  color: var(--color-engineering);
+}
 
 /* ---- Mesaj Listesi ---- */
 .admin-messages {
@@ -441,9 +451,15 @@
   flex-shrink: 0;
 }
 
-.svc-dot--gunes-enerjisi { background-color: var(--color-accent); }
-.svc-dot--kamera { background-color: var(--color-camera); }
-.svc-dot--muhendislik { background-color: var(--color-engineering); }
+.svc-dot--gunes-enerjisi {
+  background-color: var(--color-accent);
+}
+.svc-dot--kamera {
+  background-color: var(--color-camera);
+}
+.svc-dot--muhendislik {
+  background-color: var(--color-engineering);
+}
 
 .admin-more {
   padding: var(--space-4);
@@ -617,13 +633,33 @@
   color: var(--text-primary);
 }
 
-.admin-status-btn--read { color: var(--color-camera-dark); border-color: var(--color-camera); }
-.admin-status-btn--replied { color: var(--color-green); border-color: var(--color-green); }
-.admin-status-btn--delete { color: #dc2626; border-color: #ef4444; margin-left: auto; }
-.admin-status-btn--delete:hover { background-color: rgba(239, 68, 68, 0.08); }
-.admin-status-btn:hover { background-color: var(--bg-surface); }
-.admin-status-btn.is-current { background-color: var(--bg-surface-alt); box-shadow: inset 0 0 0 1px currentColor; }
-.admin-status-btn.is-current::after { content: '\2713'; margin-left: var(--space-1); }
+.admin-status-btn--read {
+  color: var(--color-camera-dark);
+  border-color: var(--color-camera);
+}
+.admin-status-btn--replied {
+  color: var(--color-green);
+  border-color: var(--color-green);
+}
+.admin-status-btn--delete {
+  color: #dc2626;
+  border-color: #ef4444;
+  margin-left: auto;
+}
+.admin-status-btn--delete:hover {
+  background-color: rgba(239, 68, 68, 0.08);
+}
+.admin-status-btn:hover {
+  background-color: var(--bg-surface);
+}
+.admin-status-btn.is-current {
+  background-color: var(--bg-surface-alt);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.admin-status-btn.is-current::after {
+  content: '\2713';
+  margin-left: var(--space-1);
+}
 
 /* ---- Boş durumlar ---- */
 .admin-empty {
@@ -840,7 +876,7 @@ legend.admin-card__title + * {
   cursor: default;
 }
 
-.admin-project__actions [data-act="delete"]:hover {
+.admin-project__actions [data-act='delete']:hover {
   color: #dc2626;
 }
 
@@ -1121,43 +1157,51 @@ legend.admin-card__title + * {
 }
 
 @keyframes admin-toast-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .admin-toast { animation: none; }
+  .admin-toast {
+    animation: none;
+  }
 }
 
 /* ---- Karanlık tema ---- */
-[data-theme="dark"] .admin-publish-bar {
+[data-theme='dark'] .admin-publish-bar {
   background-color: rgba(245, 158, 11, 0.1);
 }
 
-[data-theme="dark"] .status-badge--new,
-[data-theme="dark"] .admin-stat-card--solar .admin-stat-card__number,
-[data-theme="dark"] .admin-publish-bar__text > i {
+[data-theme='dark'] .status-badge--new,
+[data-theme='dark'] .admin-stat-card--solar .admin-stat-card__number,
+[data-theme='dark'] .admin-publish-bar__text > i {
   color: var(--color-accent-light);
 }
 
-[data-theme="dark"] .status-badge--read,
-[data-theme="dark"] .admin-status-btn--read {
+[data-theme='dark'] .status-badge--read,
+[data-theme='dark'] .admin-status-btn--read {
   color: var(--color-camera-light);
 }
 
-[data-theme="dark"] .status-badge--replied,
-[data-theme="dark"] .admin-status-btn--replied,
-[data-theme="dark"] .admin-pill--on {
+[data-theme='dark'] .status-badge--replied,
+[data-theme='dark'] .admin-status-btn--replied,
+[data-theme='dark'] .admin-pill--on {
   color: var(--color-green-light);
 }
 
-[data-theme="dark"] .admin-status-btn--delete,
-[data-theme="dark"] .admin-pill--off,
-[data-theme="dark"] .admin-login__error {
+[data-theme='dark'] .admin-status-btn--delete,
+[data-theme='dark'] .admin-pill--off,
+[data-theme='dark'] .admin-login__error {
   color: #f87171;
 }
 
-[data-theme="dark"] .admin-code {
+[data-theme='dark'] .admin-code {
   background-color: #000;
 }
 

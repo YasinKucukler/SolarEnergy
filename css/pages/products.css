@@ -70,7 +70,10 @@
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .product-filter:hover {
@@ -101,11 +104,15 @@
 }
 
 @media (min-width: 640px) {
-  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 992px) {
-  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .products-empty {
@@ -128,7 +135,9 @@
   border-radius: var(--radius-xl);
   overflow: hidden;
   scroll-margin-top: calc(var(--nav-height) + var(--space-4));
-  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  transition:
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
 }
 
 .product-card[hidden] {
@@ -288,7 +297,9 @@
     flex-direction: row;
     text-align: left;
   }
-  .products-custom > div { flex: 1; }
+  .products-custom > div {
+    flex: 1;
+  }
 }
 
 /* Kart butonu: ürün sepetteyse */

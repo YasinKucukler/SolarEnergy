@@ -1,7 +1,5 @@
 {
   "cleanUrls": false,
   "directoryListing": false,
-  "rewrites": [
-    { "source": "/", "destination": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/", "destination": "/index.html" }]
 }

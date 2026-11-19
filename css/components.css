@@ -38,7 +38,7 @@
   font-weight: var(--fw-medium);
   color: var(--color-accent-light);
   margin-bottom: var(--space-6);
-  backdrop-filter: blur(4px);    /* Bulanık cam efekti */
+  backdrop-filter: blur(4px); /* Bulanık cam efekti */
 }
 
 /* Hero ana başlık — çok büyük, kalın */
@@ -73,11 +73,15 @@
 }
 
 @media (min-width: 768px) {
-  .hero__title { font-size: var(--fs-5xl); }
+  .hero__title {
+    font-size: var(--fs-5xl);
+  }
 }
 
 @media (min-width: 992px) {
-  .hero__title { font-size: var(--fs-6xl); }
+  .hero__title {
+    font-size: var(--fs-6xl);
+  }
 }
 
 /* ============ CARDS ============ */
@@ -87,7 +91,9 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .card:hover {
@@ -143,7 +149,9 @@
   font-weight: var(--fw-semibold);
   color: var(--color-green);
   font-size: var(--fs-sm);
-  transition: gap var(--transition-fast), color var(--transition-fast);
+  transition:
+    gap var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .card__link:hover {
@@ -159,7 +167,9 @@
   border-radius: var(--radius-xl);
   padding: var(--space-6);
   text-align: center;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .icon-card:hover {
@@ -201,7 +211,9 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
   display: flex;
   flex-direction: column;
 }
@@ -262,13 +274,21 @@
   margin-top: var(--space-4);
   font-weight: var(--fw-semibold);
   font-size: var(--fs-sm);
-  transition: gap var(--transition-fast), color var(--transition-fast);
+  transition:
+    gap var(--transition-fast),
+    color var(--transition-fast);
 }
 
 /* Hizmet bazlı link renkleri */
-.image-card__link--solar { color: var(--color-accent); }
-.image-card__link--camera { color: var(--color-camera); }
-.image-card__link--engineering { color: var(--color-engineering); }
+.image-card__link--solar {
+  color: var(--color-accent);
+}
+.image-card__link--camera {
+  color: var(--color-camera);
+}
+.image-card__link--engineering {
+  color: var(--color-engineering);
+}
 
 .image-card__link:hover {
   gap: var(--space-3);
@@ -308,7 +328,9 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .project-card:hover {
@@ -518,7 +540,9 @@
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 /* Focus durumu — yeşil kenarlık + gölge */
@@ -585,7 +609,9 @@
   font-size: var(--fs-xl);
   text-decoration: none;
   box-shadow: var(--shadow-lg);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .floating-btn:hover {
@@ -614,7 +640,9 @@
    Yazılar CSS'ten gelir (HTML'e dokunmaya gerek yok); ekran okuyucular aria-label'ı okur.
    DEĞİŞTİRMEK İÇİN: Çubuk yüksekliği → --mobile-bar-h, yazılar → aşağıdaki content değerleri */
 @media (max-width: 767px) {
-  :root { --mobile-bar-h: 56px; }
+  :root {
+    --mobile-bar-h: 56px;
+  }
 
   .floating-buttons {
     left: 0;
@@ -643,16 +671,29 @@
     font-size: var(--fs-sm);
     font-weight: var(--fw-semibold);
   }
-  .floating-btn--whatsapp::after { content: 'WhatsApp'; }
-  .floating-btn--phone::after { content: 'Ara'; }
-  .floating-btn--location::after { content: 'Yol Tarifi'; }
+  .floating-btn--whatsapp::after {
+    content: 'WhatsApp';
+  }
+  .floating-btn--phone::after {
+    content: 'Ara';
+  }
+  .floating-btn--location::after {
+    content: 'Yol Tarifi';
+  }
 
   /* Hover büyütmesi dokunmatikte takılı kalıyor; yerine basınca hafif kararma */
-  .floating-btn:hover { transform: none; box-shadow: none; }
-  .floating-btn:active { filter: brightness(0.9); }
+  .floating-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .floating-btn:active {
+    filter: brightness(0.9);
+  }
 
   /* Sayfanın sonu (footer) çubuğun altında kalmasın */
-  body { padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom)); }
+  body {
+    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+  }
 }
 
 /* ============ PROCESS STEPS ============ */

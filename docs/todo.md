@@ -5,7 +5,7 @@
 ## 1. Acil
 
 - [x] **İletişim formu çalışmıyordu.** Formspree kimliği yokken form artık mesajı WhatsApp'a hazır yazılmış gönderiyor (buton "WhatsApp'tan Gönder"). Formspree e-posta gönderimi başarısız olursa da WhatsApp seçeneği çıkıyor.
-- [ ] *(İsteğe bağlı)* Formun mesajları **e-postayla** da gelsin istenirse: formspree.io'dan ücretsiz form açıp kimliği Yönetici Paneli → Bildirimler'e girin → Yayınla. Form kendiliğinden e-posta yoluna geçer.
+- [ ] _(İsteğe bağlı)_ Formun mesajları **e-postayla** da gelsin istenirse: formspree.io'dan ücretsiz form açıp kimliği Yönetici Paneli → Bildirimler'e girin → Yayınla. Form kendiliğinden e-posta yoluna geçer.
 - [ ] **Harita konumu boş.** `data/site-content.json` → `mapsLat` / `mapsLng` doldurulacak (Google Maps linkinden alınabilir).
 - [ ] **Gerçek proje fotoğrafları.** `img/projeler/` boş, sitede 5 örnek görsel var. Fotoğraflar WebP'ye çevrilip küçültülerek galeriye eklenecek.
 - [x] **Proje etiketlerinde yanlış şehirler.** "Ankara / İstanbul / Antalya" kaldırıldı; etiketler iş türü (Ev Çatısı, Karavan, Bağ Evi / Kamera Sistemi, Elektrikli Çit, İş Yeri). Güneş Enerjisi ve Güvenlik galerileri de artık Yönetici Paneli → Projeler'den düzenleniyor.
@@ -50,5 +50,5 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 - [x] **SEO — önizleme görselleri.** Her sayfaya özel 1200×630 logolu görsel (`img/og/`). Metni değiştirmek için `scripts/og-images.js` → `npm run serve` açıkken `npm run og`.
 - [ ] **Alan adı.** Tüm canonical, og:url, og:image ve sitemap adresleri hâlâ `www.orneksite.com`. Alan adı alınınca hepsi değiştirilmeli; **o zamana kadar paylaşılan linklerde önizleme görseli çıkmaz.**
 - [x] **404 sayfası** eklendi (`404.html`, `css/pages/notfound.css`). İçindeki tüm yollar kökten (`/css/...`) olduğu için iç içe adreslerde de düzgün açılır. Site bir alt klasörde yayınlanırsa (ör. `kullanici.github.io/SolarEnergy/`) bu yollar güncellenmeli. Apache hostingler için `.htaccess` var.
-- [ ] **Prettier ile kod biçimlendirme.** `npm run format` (ayrı bir commit olarak).
+- [x] **Prettier ile kod biçimlendirme.** Tüm HTML/CSS/JS/MD biçimlendirildi (ayrı commit). Önce/sonra 40 ekran görüntüsü piksel karşılaştırmasıyla aynı. `npm run content` biçime dayanıklı hale getirildi: uzun etiketler bölünse de değerleri bulur, yalnızca boşluk farkı varsa dosyaya dokunmaz. Kontrol: `npm run format:check`. Ana sayfadaki müşteri yorumları `prettier-ignore` ile korunuyor (tırnak işareti CSS ile eklendiği için).
 - [ ] `img/logo.svg` kullanılmıyorsa silinecek (geri alınan logo denemesinden kalmış olabilir).

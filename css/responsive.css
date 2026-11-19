@@ -18,10 +18,14 @@
 /* ---- 576px — Yatay Telefonlar ---- */
 @media (min-width: 576px) {
   /* Süreç adımları — 2 sütun */
-  .process { grid-template-columns: repeat(2, 1fr); }
+  .process {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   /* Footer — 2 sütun */
-  .footer__grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ---- 768px — Tabletler ---- */
@@ -48,15 +52,26 @@
   }
 
   /* Başlık boyutları büyütülür */
-  h1 { font-size: var(--fs-5xl); }
-  h2, .section-title { font-size: var(--fs-4xl); }
+  h1 {
+    font-size: var(--fs-5xl);
+  }
+  h2,
+  .section-title {
+    font-size: var(--fs-4xl);
+  }
 
   /* Grid'ler — tablet için 2 sütun */
-  .grid--3 { grid-template-columns: repeat(2, 1fr); }
-  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   /* İstatistik sayıları büyütülür */
-  .stat__number { font-size: var(--fs-5xl); }
+  .stat__number {
+    font-size: var(--fs-5xl);
+  }
 }
 
 /* ---- 768–1199px — Tablet ve küçük laptop: menü sığsın ----
@@ -64,8 +79,12 @@
    Linkler sıkılaşır, "Teklif Al" gizlenir (menüde İletişim ve sağ alttaki butonlar zaten var).
    768–991px arasında logonun yanındaki yazı da gizlenir, amblem kalır. */
 @media (min-width: 768px) and (max-width: 1199px) {
-  .header-cta { display: none; }
-  .nav { gap: 0; }
+  .header-cta {
+    display: none;
+  }
+  .nav {
+    gap: 0;
+  }
   .nav__link {
     padding: var(--space-2);
     font-size: 0.8125rem;
@@ -77,23 +96,35 @@
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
-  .logo__text { display: none; }
+  .logo__text {
+    display: none;
+  }
 }
 
 /* ---- 992px — Masaüstü ---- */
 @media (min-width: 992px) {
   /* Grid'ler — tam sütun sayısı */
-  .grid--3 { grid-template-columns: repeat(3, 1fr); }
-  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
 
   /* Süreç adımları — 4 sütun (yan yana) */
-  .process { grid-template-columns: repeat(4, 1fr); }
+  .process {
+    grid-template-columns: repeat(4, 1fr);
+  }
 
   /* Footer — 4 sütun (marka geniş) */
-  .footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; }
+  .footer__grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  }
 
   /* Bölüm padding artırılır */
-  .section { padding: var(--space-20) 0; }
+  .section {
+    padding: var(--space-20) 0;
+  }
 }
 
 /* ---- 1200px — Büyük Ekranlar ---- */
@@ -104,5 +135,7 @@
   }
 
   /* En büyük başlık boyutu */
-  h1 { font-size: var(--fs-6xl); }
+  h1 {
+    font-size: var(--fs-6xl);
+  }
 }

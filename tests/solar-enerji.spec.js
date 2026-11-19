@@ -17,7 +17,7 @@ const PAGES = {
   admin: '/admin.html',
   about: '/about.html',
   products: '/urunler.html',
-  regions: '/hizmet-bolgeleri.html',
+  regions: '/hizmet-bolgeleri.html'
 };
 
 // Gercek admin sifresi repoda yok (admin.js sadece SHA-256 ozetini tutar).
@@ -30,8 +30,10 @@ test.beforeEach(async ({ page }) => {
   await page.context().route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' }));
   await page.route('**/js/admin.js', async (route) => {
     const response = await route.fetch();
-    const body = (await response.text())
-      .replace(/var ADMIN_PASSWORD_HASH = '[0-9a-f]{64}'/, `var ADMIN_PASSWORD_HASH = '${ADMIN_PASSWORD_HASH}'`);
+    const body = (await response.text()).replace(
+      /var ADMIN_PASSWORD_HASH = '[0-9a-f]{64}'/,
+      `var ADMIN_PASSWORD_HASH = '${ADMIN_PASSWORD_HASH}'`
+    );
     await route.fulfill({ response, body });
   });
 });
@@ -40,13 +42,19 @@ test.beforeEach(async ({ page }) => {
 // 1. NAVIGASYON VE HEADER
 // ============================================================================
 test.describe('1. Navigasyon ve Header', () => {
-
   test('NAV-01: Header 6 nav linki dogru sayfalara yonlendirir', async ({ page }) => {
     await page.goto(PAGES.home);
     const navLinks = page.locator('.nav .nav__link');
     await expect(navLinks).toHaveCount(6);
 
-    const expectedHrefs = ['index.html', 'gunes-enerjisi.html', 'guvenlik-sistemleri.html', 'muhendislik.html', 'urunler.html', 'contact.html'];
+    const expectedHrefs = [
+      'index.html',
+      'gunes-enerjisi.html',
+      'guvenlik-sistemleri.html',
+      'muhendislik.html',
+      'urunler.html',
+      'contact.html'
+    ];
     for (let i = 0; i < expectedHrefs.length; i++) {
       const href = await navLinks.nth(i).getAttribute('href');
       expect(href).toContain(expectedHrefs[i]);
@@ -88,7 +96,7 @@ test.describe('1. Navigasyon ve Header', () => {
 
   test('NAV-07: Header sabit pozisyonda (fixed)', async ({ page }) => {
     await page.goto(PAGES.home);
-    const position = await page.locator('.header').evaluate(el => getComputedStyle(el).position);
+    const position = await page.locator('.header').evaluate((el) => getComputedStyle(el).position);
     expect(position).toBe('fixed');
   });
 
@@ -119,7 +127,7 @@ test.describe('2. Mobil Menu', () => {
   test('MOB-01: 375px genislikte hamburger gorunur, desktop nav gizli', async ({ page }) => {
     await page.goto(PAGES.home);
     await expect(page.locator('.hamburger')).toBeVisible();
-    const navDisplay = await page.locator('.nav').evaluate(el => getComputedStyle(el).display);
+    const navDisplay = await page.locator('.nav').evaluate((el) => getComputedStyle(el).display);
     expect(navDisplay).toBe('none');
   });
 
@@ -185,7 +193,7 @@ test.describe('2. Mobil Menu', () => {
     await expect(page.locator('.hamburger')).toHaveCount(0);
     // Sayfa hatasiz yuklenmeli
     const errors = [];
-    page.on('pageerror', err => errors.push(err.message));
+    page.on('pageerror', (err) => errors.push(err.message));
     await page.waitForTimeout(500);
     expect(errors.length).toBe(0);
   });
@@ -195,7 +203,6 @@ test.describe('2. Mobil Menu', () => {
 // 3. TEMA (DARK / LIGHT)
 // ============================================================================
 test.describe('3. Tema (Dark/Light Mode)', () => {
-
   test('THM-01: Toggle ile dark mode aktif olur', async ({ page }) => {
     await page.goto(PAGES.home);
     await page.evaluate(() => localStorage.removeItem('theme'));
@@ -247,7 +254,6 @@ test.describe('3. Tema (Dark/Light Mode)', () => {
 // 4. SCROLL ANIMASYONLARI
 // ============================================================================
 test.describe('4. Scroll Animasyonlari', () => {
-
   test('ANI-01: data-animate elementleri scroll ile animated sinifi alir', async ({ page }) => {
     await page.goto(PAGES.home);
     // Sayfayi en alta kaydir ki tum elementler gorunsun
@@ -271,7 +277,6 @@ test.describe('4. Scroll Animasyonlari', () => {
 // 5. ANIMASYONLU SAYACLAR
 // ============================================================================
 test.describe('5. Animasyonlu Sayaclar', () => {
-
   test('CNT-01: Sayaclar gorunur olunca animasyonla sayar', async ({ page }) => {
     await page.goto(PAGES.home);
     const statsSection = page.locator('.counter').first();
@@ -302,12 +307,11 @@ test.describe('5. Animasyonlu Sayaclar', () => {
 // 6. YUMUSAK KAYDIRMA
 // ============================================================================
 test.describe('6. Yumusak Kaydirma', () => {
-
   test('SCR-01: #hizmetler anchor linki hizmetler bolumune kaydirir', async ({ page }) => {
     await page.goto(PAGES.home);
     const scrollBefore = await page.evaluate(() => window.scrollY);
     const anchorLink = page.locator('a[href="#hizmetler"]').first();
-    if (await anchorLink.count() > 0) {
+    if ((await anchorLink.count()) > 0) {
       await anchorLink.click();
       await page.waitForTimeout(1000);
       const scrollAfter = await page.evaluate(() => window.scrollY);
@@ -320,9 +324,7 @@ test.describe('6. Yumusak Kaydirma', () => {
 // 7. ILETISIM FORMU
 // ============================================================================
 test.describe('7. Iletisim Formu', () => {
-
   test.describe('7.1 Form Dogrulama', () => {
-
     test('FRM-02: Ad alani 1 karakter — hata mesaji gorunur', async ({ page }) => {
       await page.goto(PAGES.contact);
       const nameInput = page.locator('#name');
@@ -345,7 +347,7 @@ test.describe('7. Iletisim Formu', () => {
       const nameInput = page.locator('#name');
       await nameInput.fill('   ');
       await nameInput.blur();
-      const hasError = await nameInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await nameInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(true);
     });
 
@@ -354,7 +356,7 @@ test.describe('7. Iletisim Formu', () => {
       const emailInput = page.locator('#email');
       await emailInput.fill('abc');
       await emailInput.blur();
-      const hasError = await emailInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await emailInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(true);
     });
 
@@ -363,7 +365,7 @@ test.describe('7. Iletisim Formu', () => {
       const emailInput = page.locator('#email');
       await emailInput.fill('a@b.c');
       await emailInput.blur();
-      const hasError = await emailInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await emailInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(false);
     });
 
@@ -372,7 +374,7 @@ test.describe('7. Iletisim Formu', () => {
       const phoneInput = page.locator('#phone');
       await phoneInput.focus();
       await phoneInput.blur();
-      const hasError = await phoneInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await phoneInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(false);
     });
 
@@ -381,7 +383,7 @@ test.describe('7. Iletisim Formu', () => {
       const phoneInput = page.locator('#phone');
       await phoneInput.fill('123456');
       await phoneInput.blur();
-      const hasError = await phoneInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await phoneInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(true);
     });
 
@@ -390,7 +392,7 @@ test.describe('7. Iletisim Formu', () => {
       const phoneInput = page.locator('#phone');
       await phoneInput.fill('1234567');
       await phoneInput.blur();
-      const hasError = await phoneInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await phoneInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(false);
     });
 
@@ -399,7 +401,7 @@ test.describe('7. Iletisim Formu', () => {
       const phoneInput = page.locator('#phone');
       await phoneInput.fill('+90 (555) 123-45-67');
       await phoneInput.blur();
-      const hasError = await phoneInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await phoneInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(false);
     });
 
@@ -408,7 +410,7 @@ test.describe('7. Iletisim Formu', () => {
       const msgInput = page.locator('#message');
       await msgInput.fill('123456789');
       await msgInput.blur();
-      const hasError = await msgInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await msgInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(true);
     });
 
@@ -417,7 +419,7 @@ test.describe('7. Iletisim Formu', () => {
       const msgInput = page.locator('#message');
       await msgInput.fill('1234567890');
       await msgInput.blur();
-      const hasError = await msgInput.evaluate(el => el.classList.contains('error'));
+      const hasError = await msgInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(false);
     });
 
@@ -427,18 +429,17 @@ test.describe('7. Iletisim Formu', () => {
       await nameInput.fill('A');
       await nameInput.blur();
       // Hata var
-      let hasError = await nameInput.evaluate(el => el.classList.contains('error'));
+      let hasError = await nameInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(true);
       // Duzelt
       await nameInput.fill('Ahmet Yilmaz');
       // input eventi ile hata temizlenmeli
-      hasError = await nameInput.evaluate(el => el.classList.contains('error'));
+      hasError = await nameInput.evaluate((el) => el.classList.contains('error'));
       expect(hasError).toBe(false);
     });
   });
 
   test.describe('7.2 Form Gonderimi', () => {
-
     test('FRM-17: Gecerli form gonderimi — buton spinner gosterir', async ({ page }) => {
       await page.goto(PAGES.contact);
       // Formu doldur
@@ -545,7 +546,7 @@ test.describe('7. Iletisim Formu', () => {
       await page.locator('#message').fill('Bahceye iki kamera istiyorum, fiyat alabilir miyim?');
       const [req] = await Promise.all([
         page.context().waitForEvent('request', (r) => /wa\.me/.test(r.url())),
-        btn.click(),
+        btn.click()
       ]);
       const u = new URL(req.url());
       expect(u.pathname).toMatch(/^\/90\d{10}$/);
@@ -564,7 +565,10 @@ test.describe('7. Iletisim Formu', () => {
         await route.fulfill({ response: res, body });
       });
       let posted = false;
-      await page.route('https://formspree.io/**', (r) => { posted = true; return r.fulfill({ status: 200, body: '{"ok":true}', contentType: 'application/json' }); });
+      await page.route('https://formspree.io/**', (r) => {
+        posted = true;
+        return r.fulfill({ status: 200, body: '{"ok":true}', contentType: 'application/json' });
+      });
       await page.goto(PAGES.contact);
       await expect(page.locator('#contact-form button[type="submit"]')).toContainText('Mesaj Gönder');
       await page.locator('#name').fill('Eposta Testi');
@@ -578,7 +582,6 @@ test.describe('7. Iletisim Formu', () => {
   });
 
   test.describe('7.3 Kaynak Sayfa Tespiti', () => {
-
     test('SRC-01: source=gunes-enerjisi — baslik ve form degisir', async ({ page }) => {
       await page.goto(PAGES.contact + '?source=gunes-enerjisi');
       const title = await page.locator('#contact-page-title').textContent();
@@ -624,9 +627,7 @@ test.describe('7. Iletisim Formu', () => {
 // 8. YONETICI PANELI
 // ============================================================================
 test.describe('8. Yonetici Paneli', () => {
-
   test.describe('8.1 Giris', () => {
-
     test('ADM-01: Dogru sifre ile giris — dashboard gorunur', async ({ page }) => {
       await page.goto(PAGES.admin);
       await page.locator('#admin-password').fill(ADMIN_PASSWORD);
@@ -660,7 +661,6 @@ test.describe('8. Yonetici Paneli', () => {
   });
 
   test.describe('8.2 Dashboard ve Mesajlar', () => {
-
     test('ADM-08: Mesaj yokken bos durum mesaji gorunur', async ({ page }) => {
       await page.goto(PAGES.admin);
       await page.evaluate(() => localStorage.removeItem('solarenerji_messages'));
@@ -674,9 +674,33 @@ test.describe('8. Yonetici Paneli', () => {
       // Test mesajlari ekle
       await page.evaluate(() => {
         const messages = [
-          { name: 'Ali', email: 'ali@test.com', subject: 'Test 1', service: 'gunes-enerjisi', message: 'Mesaj 1', date: new Date().toISOString(), status: 'new' },
-          { name: 'Veli', email: 'veli@test.com', subject: 'Test 2', service: 'kamera', message: 'Mesaj 2', date: new Date().toISOString(), status: 'new' },
-          { name: 'Ayse', email: 'ayse@test.com', subject: 'Test 3', service: 'muhendislik', message: 'Mesaj 3', date: new Date().toISOString(), status: 'new' },
+          {
+            name: 'Ali',
+            email: 'ali@test.com',
+            subject: 'Test 1',
+            service: 'gunes-enerjisi',
+            message: 'Mesaj 1',
+            date: new Date().toISOString(),
+            status: 'new'
+          },
+          {
+            name: 'Veli',
+            email: 'veli@test.com',
+            subject: 'Test 2',
+            service: 'kamera',
+            message: 'Mesaj 2',
+            date: new Date().toISOString(),
+            status: 'new'
+          },
+          {
+            name: 'Ayse',
+            email: 'ayse@test.com',
+            subject: 'Test 3',
+            service: 'muhendislik',
+            message: 'Mesaj 3',
+            date: new Date().toISOString(),
+            status: 'new'
+          }
         ];
         localStorage.setItem('solarenerji_messages', JSON.stringify(messages));
       });
@@ -697,9 +721,13 @@ test.describe('8. Yonetici Paneli', () => {
         const messages = [];
         for (let i = 1; i <= 15; i++) {
           messages.push({
-            name: `Kisi ${i}`, email: `kisi${i}@test.com`, subject: `Konu ${i}`,
-            service: 'gunes-enerjisi', message: `Mesaj ${i}`,
-            date: new Date(2025, 0, i).toISOString(), status: 'new'
+            name: `Kisi ${i}`,
+            email: `kisi${i}@test.com`,
+            subject: `Konu ${i}`,
+            service: 'gunes-enerjisi',
+            message: `Mesaj ${i}`,
+            date: new Date(2025, 0, i).toISOString(),
+            status: 'new'
           });
         }
         localStorage.setItem('solarenerji_messages', JSON.stringify(messages));
@@ -716,7 +744,15 @@ test.describe('8. Yonetici Paneli', () => {
       await page.goto(PAGES.admin);
       await page.evaluate(() => {
         const messages = [
-          { name: 'Modal Test', email: 'modal@test.com', subject: 'Modal Konusu', service: 'kamera', message: 'Detay modali test mesaji', date: new Date().toISOString(), status: 'new' }
+          {
+            name: 'Modal Test',
+            email: 'modal@test.com',
+            subject: 'Modal Konusu',
+            service: 'kamera',
+            message: 'Detay modali test mesaji',
+            date: new Date().toISOString(),
+            status: 'new'
+          }
         ];
         localStorage.setItem('solarenerji_messages', JSON.stringify(messages));
       });
@@ -725,7 +761,7 @@ test.describe('8. Yonetici Paneli', () => {
 
       // Ilk mesaj satirina tikla
       const firstRow = page.locator('#messages-list').locator('*[data-index]').first();
-      if (await firstRow.count() > 0) {
+      if ((await firstRow.count()) > 0) {
         await firstRow.click();
         await expect(page.locator('#message-detail')).toBeVisible();
       }
@@ -735,14 +771,22 @@ test.describe('8. Yonetici Paneli', () => {
       await page.goto(PAGES.admin);
       await page.evaluate(() => {
         const messages = [
-          { name: '<script>alert("xss")</script>', email: 'xss@test.com', subject: 'XSS Test', service: 'kamera', message: '<img onerror=alert(1) src=x>', date: new Date().toISOString(), status: 'new' }
+          {
+            name: '<script>alert("xss")</script>',
+            email: 'xss@test.com',
+            subject: 'XSS Test',
+            service: 'kamera',
+            message: '<img onerror=alert(1) src=x>',
+            date: new Date().toISOString(),
+            status: 'new'
+          }
         ];
         localStorage.setItem('solarenerji_messages', JSON.stringify(messages));
       });
 
       // Alert olusursa yakala
       let alertFired = false;
-      page.on('dialog', async dialog => {
+      page.on('dialog', async (dialog) => {
         alertFired = true;
         await dialog.dismiss();
       });
@@ -756,7 +800,6 @@ test.describe('8. Yonetici Paneli', () => {
   });
 
   test.describe('8.3 Cikis', () => {
-
     test('ADM-26: Cikis butonu giris ekranina dondurur', async ({ page }) => {
       await page.goto(PAGES.admin);
       await page.locator('#admin-password').fill(ADMIN_PASSWORD);
@@ -784,9 +827,7 @@ test.describe('8. Yonetici Paneli', () => {
 // 9. SAYFA BAZLI TESTLER
 // ============================================================================
 test.describe('9. Sayfa Bazli Testler', () => {
-
   test.describe('9.1 Ana Sayfa', () => {
-
     test('IDX-01: 3 hizmet karti dogru sayfalara yonlendirir', async ({ page }) => {
       await page.goto(PAGES.home);
       const cards = page.locator('a.image-card--clickable');
@@ -847,7 +888,6 @@ test.describe('9. Sayfa Bazli Testler', () => {
   });
 
   test.describe('9.2 Gunes Enerjisi', () => {
-
     test('GNS-01: CTA butonu contact?source=gunes-enerjisi ye yonlendirir', async ({ page }) => {
       await page.goto(PAGES.solar);
       const ctaLink = page.locator('a[href*="contact.html?source=gunes-enerjisi"]').first();
@@ -863,7 +903,6 @@ test.describe('9. Sayfa Bazli Testler', () => {
   });
 
   test.describe('9.3 Güvenlik Sistemleri', () => {
-
     test('KAM-01: CTA butonu contact?source=kamera ya yonlendirir', async ({ page }) => {
       await page.goto(PAGES.camera);
       const ctaLink = page.locator('a[href*="contact.html?source=kamera"]').first();
@@ -879,7 +918,6 @@ test.describe('9. Sayfa Bazli Testler', () => {
   });
 
   test.describe('9.4 Muhendislik', () => {
-
     test('MUH-01: CTA butonu contact?source=muhendislik e yonlendirir', async ({ page }) => {
       await page.goto(PAGES.engineering);
       const ctaLink = page.locator('a[href*="contact.html?source=muhendislik"]').first();
@@ -895,7 +933,6 @@ test.describe('9. Sayfa Bazli Testler', () => {
   });
 
   test.describe('9.5 Hakkimizda', () => {
-
     test('ABT-01: Sayfa sorunsuz yuklenir', async ({ page }) => {
       const response = await page.goto(PAGES.about);
       expect(response.status()).toBe(200);
@@ -914,7 +951,6 @@ test.describe('9. Sayfa Bazli Testler', () => {
 // 10. RESPONSIVE TASARIM
 // ============================================================================
 test.describe('10. Responsive Tasarim', () => {
-
   test('RES-01: 320px genislikte yatay tasma yok', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto(PAGES.home);
@@ -927,9 +963,9 @@ test.describe('10. Responsive Tasarim', () => {
   test('RES-03: 768px de masaustu nav gorunur, hamburger gizli', async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto(PAGES.home);
-    const navDisplay = await page.locator('.nav').evaluate(el => getComputedStyle(el).display);
+    const navDisplay = await page.locator('.nav').evaluate((el) => getComputedStyle(el).display);
     expect(navDisplay).toBe('flex');
-    const hamDisplay = await page.locator('.hamburger').evaluate(el => getComputedStyle(el).display);
+    const hamDisplay = await page.locator('.hamburger').evaluate((el) => getComputedStyle(el).display);
     expect(hamDisplay).toBe('none');
   });
 
@@ -943,7 +979,7 @@ test.describe('10. Responsive Tasarim', () => {
   test('RES-10: Form alanlari mobilde tam genislik', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(PAGES.contact);
-    const inputWidth = await page.locator('#name').evaluate(el => {
+    const inputWidth = await page.locator('#name').evaluate((el) => {
       const style = getComputedStyle(el);
       const parentWidth = el.parentElement.clientWidth;
       return el.offsetWidth / parentWidth;
@@ -957,7 +993,6 @@ test.describe('10. Responsive Tasarim', () => {
 // 11. SEO VE META ETIKETLER
 // ============================================================================
 test.describe('11. SEO ve Meta Etiketler', () => {
-
   test('SEO-01: Her sayfanin benzersiz title etiketi var', async ({ page }) => {
     const titles = [];
     for (const url of Object.values(PAGES)) {
@@ -974,7 +1009,16 @@ test.describe('11. SEO ve Meta Etiketler', () => {
   });
 
   test('SEO-02: Her sayfanin meta description etiketi var', async ({ page }) => {
-    const publicPages = [PAGES.home, PAGES.solar, PAGES.camera, PAGES.engineering, PAGES.contact, PAGES.about, PAGES.products, PAGES.regions];
+    const publicPages = [
+      PAGES.home,
+      PAGES.solar,
+      PAGES.camera,
+      PAGES.engineering,
+      PAGES.contact,
+      PAGES.about,
+      PAGES.products,
+      PAGES.regions
+    ];
     for (const url of publicPages) {
       await page.goto(url);
       const desc = await page.locator('meta[name="description"]').getAttribute('content');
@@ -1011,7 +1055,7 @@ test.describe('11. SEO ve Meta Etiketler', () => {
       { url: PAGES.products, img: 'og/urunler.jpg' },
       { url: PAGES.regions, img: 'og/hizmet-bolgeleri.jpg' },
       { url: PAGES.about, img: 'og/about.jpg' },
-      { url: PAGES.contact, img: 'og/contact.jpg' },
+      { url: PAGES.contact, img: 'og/contact.jpg' }
     ];
     for (const { url, img } of expected) {
       await page.goto(url);
@@ -1025,16 +1069,29 @@ test.describe('11. SEO ve Meta Etiketler', () => {
       expect(res.status()).toBe(200);
       const buf = await res.body();
       // JPEG SOF0/SOF2 basligindan boyut oku
-      let w = 0, h = 0;
+      let w = 0,
+        h = 0;
       for (let i = 2; i < buf.length - 9; i++) {
-        if (buf[i] === 0xff && (buf[i + 1] === 0xc0 || buf[i + 1] === 0xc2)) { h = buf.readUInt16BE(i + 5); w = buf.readUInt16BE(i + 7); break; }
+        if (buf[i] === 0xff && (buf[i + 1] === 0xc0 || buf[i + 1] === 0xc2)) {
+          h = buf.readUInt16BE(i + 5);
+          w = buf.readUInt16BE(i + 7);
+          break;
+        }
       }
       expect([w, h]).toEqual([1200, 630]);
     }
   });
 
   test('SEO-12: SSS olan her sayfada Google FAQPage verisi sayfadaki sorularla birebir ayni', async ({ page }) => {
-    const pages = [PAGES.home, PAGES.solar, PAGES.camera, PAGES.engineering, PAGES.about, PAGES.contact, PAGES.products];
+    const pages = [
+      PAGES.home,
+      PAGES.solar,
+      PAGES.camera,
+      PAGES.engineering,
+      PAGES.about,
+      PAGES.contact,
+      PAGES.products
+    ];
     for (const url of pages) {
       await page.goto(url);
       const r = await page.evaluate(() => {
@@ -1043,8 +1100,13 @@ test.describe('11. SEO ve Meta Etiketler', () => {
           c.querySelectorAll('.faq__more').forEach((a) => a.remove());
           return c.textContent.replace(/\s+/g, ' ').trim();
         };
-        const visible = [...document.querySelectorAll('details.faq__item')].map((d) => [clean(d.querySelector('.faq__question')), clean(d.querySelector('.faq__answer'))]);
-        const blocks = [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
+        const visible = [...document.querySelectorAll('details.faq__item')].map((d) => [
+          clean(d.querySelector('.faq__question')),
+          clean(d.querySelector('.faq__answer'))
+        ]);
+        const blocks = [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) =>
+          JSON.parse(s.textContent)
+        );
         const faq = blocks.find((b) => b['@type'] === 'FAQPage');
         const ld = faq ? faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]) : null;
         return { visible, ld };
@@ -1079,7 +1141,6 @@ test.describe('11. SEO ve Meta Etiketler', () => {
 // 12. ERISILEBILIRLIK
 // ============================================================================
 test.describe('12. Erisilebilirlik', () => {
-
   test('A11-03: Escape tusu ile mobil menu kapanir', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(PAGES.home);
@@ -1107,7 +1168,6 @@ test.describe('12. Erisilebilirlik', () => {
 // 13. ENTEGRASYON TESTLERI (UCTAN UCA)
 // ============================================================================
 test.describe('13. Uctan Uca Akislar', () => {
-
   test('E2E-01: Gunes enerjisi akisi: index → gunes → contact → admin', async ({ page }) => {
     // Temizle
     await page.goto(PAGES.admin);
@@ -1208,7 +1268,15 @@ test.describe('13. Uctan Uca Akislar', () => {
     await page.goto(PAGES.admin);
     await page.evaluate(() => {
       const messages = [
-        { name: 'Durum Test', email: 'durum@test.com', subject: 'Durum', service: 'kamera', message: 'Durum testi', date: new Date().toISOString(), status: 'new' }
+        {
+          name: 'Durum Test',
+          email: 'durum@test.com',
+          subject: 'Durum',
+          service: 'kamera',
+          message: 'Durum testi',
+          date: new Date().toISOString(),
+          status: 'new'
+        }
       ];
       localStorage.setItem('solarenerji_messages', JSON.stringify(messages));
     });
@@ -1219,7 +1287,7 @@ test.describe('13. Uctan Uca Akislar', () => {
 
     // Mesaja tikla ve okundu isaretle
     const firstRow = page.locator('#messages-list').locator('*[data-index]').first();
-    if (await firstRow.count() > 0) {
+    if ((await firstRow.count()) > 0) {
       await firstRow.click();
       await page.locator('#btn-mark-read').click();
       await page.waitForTimeout(500);
@@ -1238,7 +1306,6 @@ test.describe('13. Uctan Uca Akislar', () => {
 // 14. GORSELLER
 // ============================================================================
 test.describe('14. Gorseller', () => {
-
   test('IMG-01 → IMG-03: Hizmet karti gorselleri yukleniyor', async ({ page }) => {
     await page.goto(PAGES.home);
     const images = page.locator('.image-card__image');
@@ -1246,7 +1313,7 @@ test.describe('14. Gorseller', () => {
     expect(count).toBe(3);
 
     for (let i = 0; i < count; i++) {
-      const loaded = await images.nth(i).evaluate(img => img.complete && img.naturalHeight > 0);
+      const loaded = await images.nth(i).evaluate((img) => img.complete && img.naturalHeight > 0);
       expect(loaded).toBe(true);
     }
   });
@@ -1263,7 +1330,7 @@ test.describe('14. Gorseller', () => {
   test('IMG-07: Gorsel kartlari object-fit: cover kullaniyor', async ({ page }) => {
     await page.goto(PAGES.home);
     const img = page.locator('.image-card__image').first();
-    const objectFit = await img.evaluate(el => getComputedStyle(el).objectFit);
+    const objectFit = await img.evaluate((el) => getComputedStyle(el).objectFit);
     expect(objectFit).toBe('cover');
   });
 });
@@ -1272,7 +1339,6 @@ test.describe('14. Gorseller', () => {
 // 15. PERFORMANS
 // ============================================================================
 test.describe('15. Performans', () => {
-
   test('PRF-05: Google Fonts preconnect mevcut', async ({ page }) => {
     await page.goto(PAGES.home);
     const preconnect = page.locator('link[rel="preconnect"][href*="fonts.googleapis.com"]');
@@ -1310,9 +1376,11 @@ test.describe('15b. 404 Sayfasi', () => {
     expect(font).toContain('Inter');
     expect(await page.locator('.header .logo__img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
     // Tum yerel linkler kokten
-    const rel = await page.evaluate(() => [...document.querySelectorAll('[href],[src]')]
-      .map((e) => e.getAttribute('href') || e.getAttribute('src'))
-      .filter((u) => u && !/^(https?:|#|mailto:|tel:|\/|data:)/.test(u)));
+    const rel = await page.evaluate(() =>
+      [...document.querySelectorAll('[href],[src]')]
+        .map((e) => e.getAttribute('href') || e.getAttribute('src'))
+        .filter((u) => u && !/^(https?:|#|mailto:|tel:|\/|data:)/.test(u))
+    );
     expect(rel).toEqual([]);
     await page.locator('.notfound__actions a', { hasText: 'Ürünler' }).click();
     await expect(page).toHaveURL(/\/urunler\.html$/);
@@ -1328,7 +1396,6 @@ test.describe('15b. 404 Sayfasi', () => {
 // 16. URUNLER SAYFASI — teklif formu WhatsApp'a yonlendirir
 // ============================================================================
 test.describe('16. Urunler', () => {
-
   test('PRD-01: Urun kartlari ve Sepete Ekle butonlari var', async ({ page }) => {
     await page.goto(PAGES.products);
     const cards = page.locator('.product-card');
@@ -1388,7 +1455,9 @@ test.describe('16. Urunler', () => {
     await expect(page.locator('#order-summary')).toContainText(`${titleB} × 3`);
     // Bos form gonderilmez
     let waOpened = false;
-    page.context().on('request', (r) => { if (/wa\.me/.test(r.url())) waOpened = true; });
+    page.context().on('request', (r) => {
+      if (/wa\.me/.test(r.url())) waOpened = true;
+    });
     await page.click('.order-dialog__submit');
     expect(await page.locator('#order-form .form-error.visible').count()).toBeGreaterThanOrEqual(3);
     expect(waOpened).toBe(false);
@@ -1398,7 +1467,7 @@ test.describe('16. Urunler', () => {
     await page.selectOption('#order-location', 'Ortaca');
     const [req] = await Promise.all([
       page.context().waitForEvent('request', (r) => /wa\.me/.test(r.url())),
-      page.click('.order-dialog__submit'),
+      page.click('.order-dialog__submit')
     ]);
     const u = new URL(req.url());
     expect(u.pathname).toMatch(/^\/90\d{10}$/);
@@ -1469,7 +1538,7 @@ test.describe('16. Urunler', () => {
     await page.fill('#order-note', 'Bag evime 2 kamera istiyorum');
     const [req] = await Promise.all([
       page.context().waitForEvent('request', (r) => /wa\.me/.test(r.url())),
-      page.click('.order-dialog__submit'),
+      page.click('.order-dialog__submit')
     ]);
     const text = new URL(req.url()).searchParams.get('text');
     expect(text).toContain('*Özel talep*');

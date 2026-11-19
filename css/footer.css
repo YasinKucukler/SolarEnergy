@@ -33,7 +33,7 @@
 /* 4 sütunlu grid — responsive.css'te breakpoint'lere göre değişir */
 .footer__grid {
   display: grid;
-  grid-template-columns: 1fr;    /* Mobilde tek sütun */
+  grid-template-columns: 1fr; /* Mobilde tek sütun */
   gap: var(--space-8);
   padding-bottom: var(--space-12);
 }
@@ -116,13 +116,19 @@
 /* Telefonda linkler parmakla rahat basılsın diye ~44px yüksekliğe çıkar.
    Boşluk linkin içine alındığı için görünen aralık neredeyse aynı kalır. */
 @media (max-width: 767px) {
-  .footer__links { gap: 0; }
+  .footer__links {
+    gap: 0;
+  }
   .footer__link {
     display: inline-block;
     padding: 11px 0;
   }
-  .footer__contact-item { margin-bottom: 0; }
-  .footer__contact-item i { margin-top: 14px; } /* linkin 11px dolgusu + 3px */
+  .footer__contact-item {
+    margin-bottom: 0;
+  }
+  .footer__contact-item i {
+    margin-top: 14px;
+  } /* linkin 11px dolgusu + 3px */
 }
 
 /* ---- İletişim Bilgileri ---- */

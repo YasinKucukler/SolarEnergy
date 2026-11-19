@@ -32,14 +32,19 @@
       requestAnimationFrame(step);
     }
 
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        animateCounter(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.3 });
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.3 }
+    );
 
-    counters.forEach(function (c) { observer.observe(c); });
+    counters.forEach(function (c) {
+      observer.observe(c);
+    });
   });
 })();

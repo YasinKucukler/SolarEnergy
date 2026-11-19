@@ -18,15 +18,15 @@
    ============================================ */
 
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.46);       /* Bölüm zemini — maket arkadan görünür */
+  --glass-bg: rgba(255, 255, 255, 0.46); /* Bölüm zemini — maket arkadan görünür */
   --glass-bg-alt: rgba(241, 245, 249, 0.54);
-  --glass-card: rgba(255, 255, 255, 0.78);     /* Kartlar — buzlu cam */
+  --glass-card: rgba(255, 255, 255, 0.78); /* Kartlar — buzlu cam */
   --glass-text-halo: rgba(255, 255, 255, 0.85);
-  --scene-ink: #0b1a2e;               /* 3D yüklenirken görünen zemin rengi */
-  --scene-shade: 8, 20, 36;           /* Hero üzerindeki koyu perde (RGB) */
+  --scene-ink: #0b1a2e; /* 3D yüklenirken görünen zemin rengi */
+  --scene-shade: 8, 20, 36; /* Hero üzerindeki koyu perde (RGB) */
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   --glass-bg: rgba(10, 12, 16, 0.5);
   --glass-bg-alt: rgba(16, 20, 26, 0.56);
   --glass-card: rgba(22, 24, 30, 0.72);
@@ -38,15 +38,33 @@ html.has-3d {
   --bg-card: var(--glass-card);
 }
 
-html.has-3d :is(.card, .icon-card, .image-card, .testimonial, .service-image-card, .feature-card,
-  .project-card, .process__step, .contact-form-wrapper, .contact-info-card, .team-card, .faq__item) {
+html.has-3d
+  :is(
+    .card,
+    .icon-card,
+    .image-card,
+    .testimonial,
+    .service-image-card,
+    .feature-card,
+    .project-card,
+    .process__step,
+    .contact-form-wrapper,
+    .contact-info-card,
+    .team-card,
+    .faq__item
+  ) {
   -webkit-backdrop-filter: blur(14px) saturate(1.25);
   backdrop-filter: blur(14px) saturate(1.25);
 }
 
 /* Bölüm başlıkları doğrudan maketin önünde — hafif hale ile okunur kalır */
-html.has-3d main > section:not(.stats, .cta-section, .scene-window) :is(.section-title, .section-desc, .section-label, .story__text, .trust-bar__item) {
-  text-shadow: 0 0 14px var(--glass-text-halo), 0 0 3px var(--glass-text-halo);
+html.has-3d
+  main
+  > section:not(.stats, .cta-section, .scene-window)
+  :is(.section-title, .section-desc, .section-label, .story__text, .trust-bar__item) {
+  text-shadow:
+    0 0 14px var(--glass-text-halo),
+    0 0 3px var(--glass-text-halo);
 }
 
 /* ---- Tuval (canvas) — tüm sayfanın arkasında sabit ---- */
@@ -158,10 +176,12 @@ html.has-3d main > :is(.hero, .solar-hero, .camera-hero, .eng-hero, .page-hero):
   width: auto;
   height: auto;
   border-radius: 0;
-  background: linear-gradient(180deg,
+  background: linear-gradient(
+    180deg,
     rgba(var(--scene-shade), 0.62) 0%,
     rgba(var(--scene-shade), 0.5) 55%,
-    rgba(var(--scene-shade), 0.6) 100%);
+    rgba(var(--scene-shade), 0.6) 100%
+  );
   pointer-events: none;
 }
 
@@ -187,10 +207,12 @@ html.has-3d :is(.solar-hero__content, .camera-hero__content, .eng-hero__content)
 /* ---- Masaüstü: hero yazısı solda, maket sağda ---- */
 @media (min-width: 992px) {
   html.has-3d main > :is(.hero, .solar-hero, .camera-hero, .eng-hero)::before {
-    background: linear-gradient(90deg,
+    background: linear-gradient(
+      90deg,
       rgba(var(--scene-shade), 0.78) 0%,
       rgba(var(--scene-shade), 0.4) 38%,
-      rgba(var(--scene-shade), 0) 62%);
+      rgba(var(--scene-shade), 0) 62%
+    );
   }
 
   /* Yerleşim — 3D'den önce de (scene-layout) uygulanır, yazı sonradan kaymaz */

@@ -17,9 +17,7 @@
   align-items: center;
   padding: var(--space-16) 0;
   text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.12) 0%, transparent 60%),
-    var(--bg-body);
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.12) 0%, transparent 60%), var(--bg-body);
 }
 
 .notfound__inner {
@@ -55,7 +53,9 @@
 }
 
 @keyframes notfound-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .notfound__title {
@@ -92,7 +92,9 @@
 }
 
 @media (min-width: 768px) {
-  .notfound__links { grid-template-columns: repeat(4, 1fr); }
+  .notfound__links {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .notfound__link {
@@ -107,7 +109,10 @@
   color: var(--text-primary);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .notfound__link i {
@@ -122,6 +127,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .notfound__sun { animation: none; }
-  .notfound__link:hover { transform: none; }
+  .notfound__sun {
+    animation: none;
+  }
+  .notfound__link:hover {
+    transform: none;
+  }
 }

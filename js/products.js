@@ -22,7 +22,11 @@
     var catalog = {};
     cards.forEach(function (c) {
       var b = c.querySelector('.product-card__cta');
-      if (b) catalog[b.getAttribute('data-product')] = { title: b.getAttribute('data-title'), type: b.getAttribute('data-type') };
+      if (b)
+        catalog[b.getAttribute('data-product')] = {
+          title: b.getAttribute('data-title'),
+          type: b.getAttribute('data-type')
+        };
     });
     Cart.sync(catalog);
 
@@ -54,7 +58,10 @@
     });
 
     var custom = document.getElementById('custom-request');
-    if (custom) custom.addEventListener('click', function () { Cart.openCustom(custom); });
+    if (custom)
+      custom.addEventListener('click', function () {
+        Cart.openCustom(custom);
+      });
 
     /* ---- Filtreler ---- */
     var empty = document.getElementById('products-empty');

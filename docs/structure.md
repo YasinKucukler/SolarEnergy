@@ -6,15 +6,15 @@ Bu belge, SolarEnerji projesinin tam yapisini, sayfa haritasini, dosya agacini v
 
 ## 1. Site Haritasi
 
-| Dosya Adi              | Sayfa Adi                      | URL                         | Aciklama                                                |
-|------------------------|--------------------------------|-----------------------------|---------------------------------------------------------|
-| `index.html`           | Ana Sayfa                      | `/`                         | 3 hizmeti tanitan hub sayfa (hero, istatistikler, kartlar) |
-| `gunes-enerjisi.html`  | Gunes Enerjisi Sistemleri      | `/gunes-enerjisi.html`      | 6 alt hizmet karti ile gunes enerjisi detay sayfasi     |
-| `guvenlik-sistemleri.html` | Kamera Kurulumu                | `/guvenlik-sistemleri.html`     | 4 kart + ozellikler ile kamera kurulumu detay sayfasi   |
-| `muhendislik.html`     | Muhendislik Destekleri         | `/muhendislik.html`         | 3 kart + ozellikler ile muhendislik detay sayfasi       |
-| `contact.html`         | Iletisim                       | `/contact.html`             | Iletisim formu + kaynak sayfa tespiti (?source= param)  |
-| `admin.html`           | Yonetici Paneli                | `/admin.html`               | Mesajlar, projeler, site ayarlari, bildirimler (bkz. degisiklik-rehberi §12) |
-| `about.html`           | Hakkimizda                     | `/about.html`               | Sirket hikayesi, ekip, sertifikalar                     |
+| Dosya Adi                  | Sayfa Adi                 | URL                         | Aciklama                                                                     |
+| -------------------------- | ------------------------- | --------------------------- | ---------------------------------------------------------------------------- |
+| `index.html`               | Ana Sayfa                 | `/`                         | 3 hizmeti tanitan hub sayfa (hero, istatistikler, kartlar)                   |
+| `gunes-enerjisi.html`      | Gunes Enerjisi Sistemleri | `/gunes-enerjisi.html`      | 6 alt hizmet karti ile gunes enerjisi detay sayfasi                          |
+| `guvenlik-sistemleri.html` | Kamera Kurulumu           | `/guvenlik-sistemleri.html` | 4 kart + ozellikler ile kamera kurulumu detay sayfasi                        |
+| `muhendislik.html`         | Muhendislik Destekleri    | `/muhendislik.html`         | 3 kart + ozellikler ile muhendislik detay sayfasi                            |
+| `contact.html`             | Iletisim                  | `/contact.html`             | Iletisim formu + kaynak sayfa tespiti (?source= param)                       |
+| `admin.html`               | Yonetici Paneli           | `/admin.html`               | Mesajlar, projeler, site ayarlari, bildirimler (bkz. degisiklik-rehberi §12) |
+| `about.html`               | Hakkimizda                | `/about.html`               | Sirket hikayesi, ekip, sertifikalar                                          |
 
 ### Sayfa Akisi
 
@@ -167,29 +167,29 @@ Projedeki 3 hizmet kolunun her biri icin ayri renk paleti tanimlanmistir (`css/v
 
 ### Gunes Enerjisi -- Gold/Amber
 
-| Degisken               | Deger     | Kullanim                          |
-|------------------------|-----------|-----------------------------------|
-| `--color-accent`       | `#f59e0b` | Ana vurgu rengi, CTA butonlari   |
-| `--color-accent-light` | `#fbbf24` | Hover durumlari, acik tonlar     |
-| `--color-accent-dark`  | `#d97706` | Koyu vurgu, aktif durumlar       |
+| Degisken               | Deger     | Kullanim                       |
+| ---------------------- | --------- | ------------------------------ |
+| `--color-accent`       | `#f59e0b` | Ana vurgu rengi, CTA butonlari |
+| `--color-accent-light` | `#fbbf24` | Hover durumlari, acik tonlar   |
+| `--color-accent-dark`  | `#d97706` | Koyu vurgu, aktif durumlar     |
 
 ### Kamera Kurulumu -- Mavi
 
-| Degisken               | Deger                      | Kullanim                          |
-|------------------------|----------------------------|-----------------------------------|
-| `--color-camera`       | `#3b82f6`                  | Ana kamera rengi                 |
-| `--color-camera-light` | `#60a5fa`                  | Hover, acik tonlar               |
-| `--color-camera-dark`  | `#2563eb`                  | Koyu vurgu, aktif durumlar       |
-| `--color-camera-bg`    | `rgba(59, 130, 246, 0.1)`  | Arka plan, kartlarin ic kismi    |
+| Degisken               | Deger                     | Kullanim                      |
+| ---------------------- | ------------------------- | ----------------------------- |
+| `--color-camera`       | `#3b82f6`                 | Ana kamera rengi              |
+| `--color-camera-light` | `#60a5fa`                 | Hover, acik tonlar            |
+| `--color-camera-dark`  | `#2563eb`                 | Koyu vurgu, aktif durumlar    |
+| `--color-camera-bg`    | `rgba(59, 130, 246, 0.1)` | Arka plan, kartlarin ic kismi |
 
 ### Muhendislik Destekleri -- Mor
 
-| Degisken                     | Deger                       | Kullanim                          |
-|------------------------------|-----------------------------|-----------------------------------|
-| `--color-engineering`        | `#8b5cf6`                   | Ana muhendislik rengi            |
-| `--color-engineering-light`  | `#a78bfa`                   | Hover, acik tonlar               |
-| `--color-engineering-dark`   | `#7c3aed`                   | Koyu vurgu, aktif durumlar       |
-| `--color-engineering-bg`     | `rgba(139, 92, 246, 0.1)`   | Arka plan, kartlarin ic kismi    |
+| Degisken                    | Deger                     | Kullanim                      |
+| --------------------------- | ------------------------- | ----------------------------- |
+| `--color-engineering`       | `#8b5cf6`                 | Ana muhendislik rengi         |
+| `--color-engineering-light` | `#a78bfa`                 | Hover, acik tonlar            |
+| `--color-engineering-dark`  | `#7c3aed`                 | Koyu vurgu, aktif durumlar    |
+| `--color-engineering-bg`    | `rgba(139, 92, 246, 0.1)` | Arka plan, kartlarin ic kismi |
 
 ---
 
@@ -197,27 +197,27 @@ Projedeki 3 hizmet kolunun her biri icin ayri renk paleti tanimlanmistir (`css/v
 
 Asagidaki dosyalar proje yapisinin yenilenmesi sirasinda kaldirilmistir:
 
-| Silinen Dosya              | Aciklama                                      |
-|----------------------------|-----------------------------------------------|
-| `services.html`            | Eski tek-hizmet sayfasi (yerine 3 ayri sayfa) |
-| `projects.html`            | Eski projeler sayfasi (artik gerekli degil)   |
-| `css/pages/services.css`   | Eski hizmetler sayfasi stilleri               |
-| `css/pages/projects.css`   | Eski projeler sayfasi stilleri                |
-| `rapor.md`                 | Eski 5 sayfalik yapiya ait gecersiz rapor     |
-| `nul`                      | Windows artifact dosyasi                      |
+| Silinen Dosya            | Aciklama                                      |
+| ------------------------ | --------------------------------------------- |
+| `services.html`          | Eski tek-hizmet sayfasi (yerine 3 ayri sayfa) |
+| `projects.html`          | Eski projeler sayfasi (artik gerekli degil)   |
+| `css/pages/services.css` | Eski hizmetler sayfasi stilleri               |
+| `css/pages/projects.css` | Eski projeler sayfasi stilleri                |
+| `rapor.md`               | Eski 5 sayfalik yapiya ait gecersiz rapor     |
+| `nul`                    | Windows artifact dosyasi                      |
 
 ---
 
 ## 7. Teknolojiler
 
-| Teknoloji                   | Versiyon / Detay                   | Kullanim                                        |
-|-----------------------------|------------------------------------|-------------------------------------------------|
-| **HTML5**                   | Semantic HTML                      | Sayfa yapisi (`<main>`, `<section>`, `<nav>`)   |
-| **CSS3**                    | Custom Properties (CSS Variables)  | Tema, renk, bosluk ve tipografi yonetimi        |
-| **Vanilla JavaScript**      | ES5 uyumlu, IIFE pattern          | Tum interaktif ozellikler (framework kullanilmaz)|
-| **Font Awesome**            | 6.5                               | Ikon seti (butonlar, kartlar, sosyal medya)     |
-| **Google Fonts**            | Inter (400-800 agirliklar)         | Yazi tipi ailesi                                |
-| **Formspree**               | AJAX JSON API                      | Form backend (sunucu tarafli islem gerektirmez) |
+| Teknoloji              | Versiyon / Detay                  | Kullanim                                          |
+| ---------------------- | --------------------------------- | ------------------------------------------------- |
+| **HTML5**              | Semantic HTML                     | Sayfa yapisi (`<main>`, `<section>`, `<nav>`)     |
+| **CSS3**               | Custom Properties (CSS Variables) | Tema, renk, bosluk ve tipografi yonetimi          |
+| **Vanilla JavaScript** | ES5 uyumlu, IIFE pattern          | Tum interaktif ozellikler (framework kullanilmaz) |
+| **Font Awesome**       | 6.5                               | Ikon seti (butonlar, kartlar, sosyal medya)       |
+| **Google Fonts**       | Inter (400-800 agirliklar)        | Yazi tipi ailesi                                  |
+| **Formspree**          | AJAX JSON API                     | Form backend (sunucu tarafli islem gerektirmez)   |
 
 ### Tarayici Destegi
 

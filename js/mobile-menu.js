@@ -24,7 +24,9 @@
       document.body.style.overflow = open ? 'hidden' : '';
     }
 
-    function close() { setOpen(false); }
+    function close() {
+      setOpen(false);
+    }
 
     hamburger.addEventListener('click', function () {
       setOpen(!hamburger.classList.contains('hamburger--active'));

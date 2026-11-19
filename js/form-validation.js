@@ -69,7 +69,9 @@
         date: new Date().toISOString(),
         status: 'new'
       };
-      FIELDS.forEach(function (f) { msg[f] = formData.get(f) || ''; });
+      FIELDS.forEach(function (f) {
+        msg[f] = formData.get(f) || '';
+      });
       messages.push(msg);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
     } catch (e) {
@@ -94,7 +96,9 @@
     var service = form.querySelector('[name="service"]');
     var serviceText = service && service.value ? service.options[service.selectedIndex].text : '';
     var lines = ['Merhaba, web sitenizdeki iletişim formundan yazıyorum.', ''];
-    var add = function (label, value) { if (value && String(value).trim()) lines.push('*' + label + ':* ' + String(value).trim()); };
+    var add = function (label, value) {
+      if (value && String(value).trim()) lines.push('*' + label + ':* ' + String(value).trim());
+    };
     add('Konu', formData.get('subject'));
     add('Hizmet', serviceText);
     add('Ad Soyad', formData.get('name'));
@@ -133,13 +137,18 @@
       btn.classList.add('btn--whatsapp'); /* yeşil — css/cart.css */
       var hint = document.createElement('p');
       hint.className = 'contact-form__hint';
-      hint.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> Gönder\'e basınca mesajınız WhatsApp\'ta hazır açılır, göndermeniz yeterli.';
+      hint.innerHTML =
+        '<i class="fas fa-circle-info" aria-hidden="true"></i> Gönder\'e basınca mesajınız WhatsApp\'ta hazır açılır, göndermeniz yeterli.';
       btn.insertAdjacentElement('afterend', hint);
-      if (successMsg) successMsg.innerHTML = '<i class="fas fa-check-circle"></i> WhatsApp açıldı. Mesajı orada göndermeyi unutmayın; en kısa sürede dönüş yapacağız.';
+      if (successMsg)
+        successMsg.innerHTML =
+          '<i class="fas fa-check-circle"></i> WhatsApp açıldı. Mesajı orada göndermeyi unutmayın; en kısa sürede dönüş yapacağız.';
     }
 
     inputs.forEach(function (input) {
-      input.addEventListener('blur', function () { validateField(input); });
+      input.addEventListener('blur', function () {
+        validateField(input);
+      });
       input.addEventListener('input', function () {
         if (input.classList.contains('error')) validateField(input);
       });
@@ -177,7 +186,7 @@
       fetch(form.action, {
         method: 'POST',
         body: formData,
-        headers: { 'Accept': 'application/json' }
+        headers: { Accept: 'application/json' }
       })
         .then(function (response) {
           if (!response.ok) throw new Error('Form gönderilemedi');
@@ -189,8 +198,11 @@
           /* E-posta gönderilemedi: mesaj kaybolmasın, WhatsApp ile gönderme seçeneği sun */
           if (errorMsg) {
             var url = whatsappUrl(form, formData);
-            errorMsg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Mesaj e-postayla gönderilemedi. ' +
-              '<a href="' + url + '" target="_blank" rel="noopener">WhatsApp ile gönderin</a> ya da bizi arayın.';
+            errorMsg.innerHTML =
+              '<i class="fas fa-exclamation-circle"></i> Mesaj e-postayla gönderilemedi. ' +
+              '<a href="' +
+              url +
+              '" target="_blank" rel="noopener">WhatsApp ile gönderin</a> ya da bizi arayın.';
             errorMsg.classList.add('visible');
           }
         })

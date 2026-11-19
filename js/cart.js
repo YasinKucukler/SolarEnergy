@@ -31,7 +31,17 @@
   var CART_KEY = 'kck_cart';
   var REMEMBER_KEY = 'kck_order_contact'; /* ad/telefon/konum bir sonraki talep için hatırlanır */
   var MAX_QTY = 99;
-  var LOCATIONS = ['Ortaca', 'Dalyan', 'Dalaman', 'Köyceğiz', 'Fethiye', 'Göcek', 'Menteşe', 'Muğla (diğer)', 'Muğla dışı'];
+  var LOCATIONS = [
+    'Ortaca',
+    'Dalyan',
+    'Dalaman',
+    'Köyceğiz',
+    'Fethiye',
+    'Göcek',
+    'Menteşe',
+    'Muğla (diğer)',
+    'Muğla dışı'
+  ];
 
   var RULES = {
     name: function (v) {
@@ -60,7 +70,9 @@
   /* 05436194898 / 5436194898 / +90 543 ... → 0543 619 48 98 */
   function prettyPhone(v) {
     var d = digits10(v);
-    return d.length === 10 ? '0' + d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6, 8) + ' ' + d.slice(8) : v.trim();
+    return d.length === 10
+      ? '0' + d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6, 8) + ' ' + d.slice(8)
+      : v.trim();
   }
 
   function waNumber() {
@@ -73,7 +85,11 @@
       404 sayfası /a/b/ gibi iç içe bir adreste açılsa da doğru yere gider. */
   function productsUrl() {
     var logo = document.querySelector('.header .logo');
-    try { return new URL('urunler.html', logo ? logo.href : location.href).href; } catch (e) { return 'urunler.html'; }
+    try {
+      return new URL('urunler.html', logo ? logo.href : location.href).href;
+    } catch (e) {
+      return 'urunler.html';
+    }
   }
 
   function esc(s) {
@@ -81,90 +97,105 @@
   }
 
   function load(key) {
-    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+    try {
+      return JSON.parse(localStorage.getItem(key) || 'null');
+    } catch (e) {
+      return null;
+    }
   }
   function save(key, value) {
     try {
       if (value === null) localStorage.removeItem(key);
       else localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) { /* gizli sekme vb. — sepet sadece bu sayfa açıkken yaşar */ }
+    } catch (e) {
+      /* gizli sekme vb. — sepet sadece bu sayfa açıkken yaşar */
+    }
   }
 
   function readCart() {
     var list = load(CART_KEY);
     if (!Array.isArray(list)) return [];
-    return list.filter(function (it) {
-      return it && /^[a-z0-9-]+$/.test(it.id || '') && it.title && it.qty >= 1;
-    }).map(function (it) {
-      return { id: it.id, title: String(it.title), type: String(it.type || 'Ürün'), qty: Math.min(MAX_QTY, Math.floor(it.qty)) };
-    });
+    return list
+      .filter(function (it) {
+        return it && /^[a-z0-9-]+$/.test(it.id || '') && it.title && it.qty >= 1;
+      })
+      .map(function (it) {
+        return {
+          id: it.id,
+          title: String(it.title),
+          type: String(it.type || 'Ürün'),
+          qty: Math.min(MAX_QTY, Math.floor(it.qty))
+        };
+      });
   }
 
   /* ---- Sayfaya eklenen HTML (pencere + alt çubuk) ---- */
   var MARKUP =
     '<div class="cart-bar" id="cart-bar" hidden>' +
-      '<button type="button" class="cart-bar__btn" id="cart-open-bar">' +
-        '<span class="cart-bar__icon"><i class="fas fa-cart-shopping" aria-hidden="true"></i></span>' +
-        '<span class="cart-bar__text"><strong>Sepetim</strong> <span id="cart-bar-count">0 ürün</span></span>' +
-        '<span class="cart-bar__cta">Fiyat Al <i class="fas fa-arrow-right" aria-hidden="true"></i></span>' +
-      '</button>' +
+    '<button type="button" class="cart-bar__btn" id="cart-open-bar">' +
+    '<span class="cart-bar__icon"><i class="fas fa-cart-shopping" aria-hidden="true"></i></span>' +
+    '<span class="cart-bar__text"><strong>Sepetim</strong> <span id="cart-bar-count">0 ürün</span></span>' +
+    '<span class="cart-bar__cta">Fiyat Al <i class="fas fa-arrow-right" aria-hidden="true"></i></span>' +
+    '</button>' +
     '</div>' +
     '<div class="sr-only" id="cart-live" aria-live="polite"></div>' +
     /* data-lenis-prevent: yumuşak kaydırma (js/smooth-scroll.js) pencerenin kendi kaydırmasına karışmasın */
     '<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title" data-lenis-prevent>' +
-      /* Adım 1: Sepet */
-      '<div class="order-step" id="cart-step">' +
-        '<div class="order-dialog__head">' +
-          '<div><span class="order-dialog__label">Sepetim</span>' +
-          '<h2 class="order-dialog__title" id="order-title">Seçtiğiniz ürünler</h2></div>' +
-          '<button type="button" class="order-dialog__close" data-close aria-label="Kapat"><i class="fas fa-xmark"></i></button>' +
-        '</div>' +
-        '<div class="order-dialog__body">' +
-          '<ul class="cart-list" id="cart-list"></ul>' +
-          '<div class="cart-empty" id="cart-empty" hidden>' +
-            '<i class="fas fa-cart-shopping" aria-hidden="true"></i>' +
-            '<p>Sepetiniz boş. <a href="urunler.html" id="cart-products-link">Ürünler</a> sayfasındaki <strong>Sepete Ekle</strong> ile başlayın.</p>' +
-          '</div>' +
-          '<p class="order-dialog__hint"><i class="fas fa-circle-info" aria-hidden="true"></i> ' +
-            'Sitede ödeme alınmaz. Sepetiniz WhatsApp\'tan bize ulaşır; fiyat ve kurulumu sizinle netleştiririz.</p>' +
-        '</div>' +
-        '<div class="order-dialog__foot order-dialog__foot--split">' +
-          '<button type="button" class="btn btn--outline" id="cart-continue">Alışverişe devam</button>' +
-          '<button type="button" class="btn btn--primary" id="cart-next">Fiyat Al <i class="fas fa-arrow-right" aria-hidden="true"></i></button>' +
-        '</div>' +
-      '</div>' +
-      /* Adım 2: Bilgiler */
-      '<form class="order-form order-step" id="order-form" method="dialog" novalidate hidden>' +
-        '<div class="order-dialog__head">' +
-          '<button type="button" class="order-dialog__back" id="order-back" aria-label="Sepete dön"><i class="fas fa-arrow-left"></i></button>' +
-          '<div><span class="order-dialog__label">Teklif talebi</span>' +
-          '<h2 class="order-dialog__title" id="order-form-title">Bilgileriniz</h2></div>' +
-          '<button type="button" class="order-dialog__close" data-close aria-label="Kapat"><i class="fas fa-xmark"></i></button>' +
-        '</div>' +
-        '<div class="order-dialog__body">' +
-          '<p class="order-summary" id="order-summary"></p>' +
-          '<div class="form-group"><label class="form-label" for="order-name">Ad Soyad *</label>' +
-            '<input class="form-input" id="order-name" name="name" type="text" autocomplete="name" required>' +
-            '<div class="form-error" role="alert"></div></div>' +
-          '<div class="form-group"><label class="form-label" for="order-phone">Telefon *</label>' +
-            '<input class="form-input" id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required>' +
-            '<div class="form-error" role="alert"></div></div>' +
-          '<div class="form-group"><label class="form-label" for="order-location">Konum *</label>' +
-            '<select class="form-select form-input" id="order-location" name="location" required><option value="">Seçin</option>' +
-            LOCATIONS.map(function (l) { return '<option>' + esc(l) + '</option>'; }).join('') +
-            '</select><div class="form-error" role="alert"></div></div>' +
-          '<div class="form-group"><label class="form-label" for="order-note">Not <span class="form-optional">(isteğe bağlı)</span></label>' +
-            '<textarea class="form-textarea form-input" id="order-note" name="note" rows="3" maxlength="500"></textarea>' +
-            '<div class="form-error" role="alert"></div></div>' +
-          '<p class="order-dialog__hint"><i class="fas fa-circle-info" aria-hidden="true"></i> ' +
-            'Gönder\'e basınca WhatsApp bu bilgilerle hazır bir mesaj açar. Mesajı göndermeniz yeterli. ' +
-            'Bilgileriniz sadece size dönüş yapmak için kullanılır.</p>' +
-        '</div>' +
-        '<div class="order-dialog__foot">' +
-          '<button type="submit" class="btn btn--whatsapp btn--lg order-dialog__submit">' +
-            '<i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp\'tan Gönder</button>' +
-        '</div>' +
-      '</form>' +
+    /* Adım 1: Sepet */
+    '<div class="order-step" id="cart-step">' +
+    '<div class="order-dialog__head">' +
+    '<div><span class="order-dialog__label">Sepetim</span>' +
+    '<h2 class="order-dialog__title" id="order-title">Seçtiğiniz ürünler</h2></div>' +
+    '<button type="button" class="order-dialog__close" data-close aria-label="Kapat"><i class="fas fa-xmark"></i></button>' +
+    '</div>' +
+    '<div class="order-dialog__body">' +
+    '<ul class="cart-list" id="cart-list"></ul>' +
+    '<div class="cart-empty" id="cart-empty" hidden>' +
+    '<i class="fas fa-cart-shopping" aria-hidden="true"></i>' +
+    '<p>Sepetiniz boş. <a href="urunler.html" id="cart-products-link">Ürünler</a> sayfasındaki <strong>Sepete Ekle</strong> ile başlayın.</p>' +
+    '</div>' +
+    '<p class="order-dialog__hint"><i class="fas fa-circle-info" aria-hidden="true"></i> ' +
+    "Sitede ödeme alınmaz. Sepetiniz WhatsApp'tan bize ulaşır; fiyat ve kurulumu sizinle netleştiririz.</p>" +
+    '</div>' +
+    '<div class="order-dialog__foot order-dialog__foot--split">' +
+    '<button type="button" class="btn btn--outline" id="cart-continue">Alışverişe devam</button>' +
+    '<button type="button" class="btn btn--primary" id="cart-next">Fiyat Al <i class="fas fa-arrow-right" aria-hidden="true"></i></button>' +
+    '</div>' +
+    '</div>' +
+    /* Adım 2: Bilgiler */
+    '<form class="order-form order-step" id="order-form" method="dialog" novalidate hidden>' +
+    '<div class="order-dialog__head">' +
+    '<button type="button" class="order-dialog__back" id="order-back" aria-label="Sepete dön"><i class="fas fa-arrow-left"></i></button>' +
+    '<div><span class="order-dialog__label">Teklif talebi</span>' +
+    '<h2 class="order-dialog__title" id="order-form-title">Bilgileriniz</h2></div>' +
+    '<button type="button" class="order-dialog__close" data-close aria-label="Kapat"><i class="fas fa-xmark"></i></button>' +
+    '</div>' +
+    '<div class="order-dialog__body">' +
+    '<p class="order-summary" id="order-summary"></p>' +
+    '<div class="form-group"><label class="form-label" for="order-name">Ad Soyad *</label>' +
+    '<input class="form-input" id="order-name" name="name" type="text" autocomplete="name" required>' +
+    '<div class="form-error" role="alert"></div></div>' +
+    '<div class="form-group"><label class="form-label" for="order-phone">Telefon *</label>' +
+    '<input class="form-input" id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required>' +
+    '<div class="form-error" role="alert"></div></div>' +
+    '<div class="form-group"><label class="form-label" for="order-location">Konum *</label>' +
+    '<select class="form-select form-input" id="order-location" name="location" required><option value="">Seçin</option>' +
+    LOCATIONS.map(function (l) {
+      return '<option>' + esc(l) + '</option>';
+    }).join('') +
+    '</select><div class="form-error" role="alert"></div></div>' +
+    '<div class="form-group"><label class="form-label" for="order-note">Not <span class="form-optional">(isteğe bağlı)</span></label>' +
+    '<textarea class="form-textarea form-input" id="order-note" name="note" rows="3" maxlength="500"></textarea>' +
+    '<div class="form-error" role="alert"></div></div>' +
+    '<p class="order-dialog__hint"><i class="fas fa-circle-info" aria-hidden="true"></i> ' +
+    "Gönder'e basınca WhatsApp bu bilgilerle hazır bir mesaj açar. Mesajı göndermeniz yeterli. " +
+    'Bilgileriniz sadece size dönüş yapmak için kullanılır.</p>' +
+    '</div>' +
+    '<div class="order-dialog__foot">' +
+    '<button type="submit" class="btn btn--whatsapp btn--lg order-dialog__submit">' +
+    '<i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp\'tan Gönder</button>' +
+    '</div>' +
+    '</form>' +
     '</dialog>';
 
   /* ==========================================================
@@ -172,7 +203,9 @@
      ========================================================== */
   var cart = readCart();
   var listeners = [];
-  var $ = function (id) { return document.getElementById(id); };
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
   var ready = false;
 
   function find(id) {
@@ -180,7 +213,9 @@
     return -1;
   }
   function totalQty() {
-    return cart.reduce(function (s, it) { return s + it.qty; }, 0);
+    return cart.reduce(function (s, it) {
+      return s + it.qty;
+    }, 0);
   }
 
   function commit() {
@@ -192,11 +227,15 @@
     var live = $('cart-live');
     if (!live) return;
     live.textContent = '';
-    setTimeout(function () { live.textContent = text; }, 30);
+    setTimeout(function () {
+      live.textContent = text;
+    }, 30);
   }
 
   function render() {
-    listeners.forEach(function (fn) { fn(); });
+    listeners.forEach(function (fn) {
+      fn();
+    });
     if (!ready) return;
     var n = cart.length;
     var qty = totalQty();
@@ -210,17 +249,36 @@
     $('cart-bar').hidden = n === 0;
     $('cart-bar-count').textContent = n + ' ürün' + (qty !== n ? ' · ' + qty + ' adet' : '');
 
-    $('cart-list').innerHTML = cart.map(function (it) {
-      return '<li class="cart-item" data-id="' + it.id + '">' +
-        '<div class="cart-item__info"><span class="cart-item__type">' + esc(it.type) + '</span>' +
-        '<span class="cart-item__title">' + esc(it.title) + '</span></div>' +
-        '<div class="cart-qty" role="group" aria-label="' + esc(it.title) + ' adedi">' +
-          '<button type="button" data-act="dec" aria-label="' + (it.qty === 1 ? 'Sepetten çıkar' : 'Azalt') + '">' +
-            (it.qty === 1 ? '<i class="fas fa-trash-can"></i>' : '<i class="fas fa-minus"></i>') + '</button>' +
-          '<span class="cart-qty__value">' + it.qty + '</span>' +
-          '<button type="button" data-act="inc" aria-label="Artır"' + (it.qty >= MAX_QTY ? ' disabled' : '') + '><i class="fas fa-plus"></i></button>' +
-        '</div></li>';
-    }).join('');
+    $('cart-list').innerHTML = cart
+      .map(function (it) {
+        return (
+          '<li class="cart-item" data-id="' +
+          it.id +
+          '">' +
+          '<div class="cart-item__info"><span class="cart-item__type">' +
+          esc(it.type) +
+          '</span>' +
+          '<span class="cart-item__title">' +
+          esc(it.title) +
+          '</span></div>' +
+          '<div class="cart-qty" role="group" aria-label="' +
+          esc(it.title) +
+          ' adedi">' +
+          '<button type="button" data-act="dec" aria-label="' +
+          (it.qty === 1 ? 'Sepetten çıkar' : 'Azalt') +
+          '">' +
+          (it.qty === 1 ? '<i class="fas fa-trash-can"></i>' : '<i class="fas fa-minus"></i>') +
+          '</button>' +
+          '<span class="cart-qty__value">' +
+          it.qty +
+          '</span>' +
+          '<button type="button" data-act="inc" aria-label="Artır"' +
+          (it.qty >= MAX_QTY ? ' disabled' : '') +
+          '><i class="fas fa-plus"></i></button>' +
+          '</div></li>'
+        );
+      })
+      .join('');
     $('cart-empty').hidden = n > 0;
     $('cart-next').disabled = n === 0;
     $('order-title').textContent = n ? n + ' ürün seçtiniz' : 'Sepetiniz boş';
@@ -251,9 +309,13 @@
   /** Ürünler sayfası açılınca: adları/türleri güncelle, siteden kalkan ürünleri düşür */
   function sync(catalog) {
     var before = JSON.stringify(cart);
-    cart = cart.filter(function (it) { return catalog[it.id]; }).map(function (it) {
-      return { id: it.id, title: catalog[it.id].title, type: catalog[it.id].type, qty: it.qty };
-    });
+    cart = cart
+      .filter(function (it) {
+        return catalog[it.id];
+      })
+      .map(function (it) {
+        return { id: it.id, title: catalog[it.id].title, type: catalog[it.id].type, qty: it.qty };
+      });
     if (JSON.stringify(cart) !== before) commit();
     else render();
   }
@@ -289,7 +351,11 @@
       $('order-form-title').textContent = customOnly ? 'Özel teklif talebi' : 'Bilgileriniz';
       $('order-summary').textContent = customOnly
         ? 'Listede olmayan bir ürün ya da size özel bir sistem için, ihtiyacınızı not kısmına yazın.'
-        : cart.map(function (it) { return it.title + ' × ' + it.qty; }).join(' · ');
+        : cart
+            .map(function (it) {
+              return it.title + ' × ' + it.qty;
+            })
+            .join(' · ');
       fields.note.placeholder = customOnly
         ? 'Ör. Bağ evime 2 kW güneş sistemi ve 2 kamera istiyorum'
         : 'Nerede kullanacaksınız, ne zaman aranmak istersiniz?';
@@ -299,9 +365,17 @@
         if (!fields.phone.value) fields.phone.value = saved.phone || '';
         if (!fields.location.value) fields.location.value = saved.location || '';
       }
-      Object.keys(RULES).forEach(function (k) { setError(fields[k], ''); });
-      var first = customOnly && fields.name.value && fields.phone.value ? fields.note
-        : !fields.name.value ? fields.name : !fields.phone.value ? fields.phone : null;
+      Object.keys(RULES).forEach(function (k) {
+        setError(fields[k], '');
+      });
+      var first =
+        customOnly && fields.name.value && fields.phone.value
+          ? fields.note
+          : !fields.name.value
+            ? fields.name
+            : !fields.phone.value
+              ? fields.phone
+              : null;
       (first || form.querySelector('[type="submit"]')).focus();
     } else {
       var focusEl = dialog.querySelector('#cart-list button');
@@ -324,7 +398,10 @@
   function close() {
     if (!dialog.open) return;
     if (typeof dialog.close === 'function') dialog.close();
-    else { dialog.removeAttribute('open'); onClosed(); }
+    else {
+      dialog.removeAttribute('open');
+      onClosed();
+    }
   }
 
   function onClosed() {
@@ -340,7 +417,7 @@
     } else {
       lines.push('*Sepetim:*');
       cart.forEach(function (it, i) {
-        lines.push((i + 1) + '. ' + it.title + ' (' + it.type + ') × ' + it.qty);
+        lines.push(i + 1 + '. ' + it.title + ' (' + it.type + ') × ' + it.qty);
       });
     }
     lines.push('');
@@ -355,18 +432,31 @@
 
   function onSubmit(e) {
     e.preventDefault();
-    if (!customOnly && !cart.length) { showStep('cart'); return; }
+    if (!customOnly && !cart.length) {
+      showStep('cart');
+      return;
+    }
     var firstBad = null;
     Object.keys(RULES).forEach(function (k) {
       if (!check(k) && !firstBad) firstBad = fields[k];
     });
-    if (firstBad) { firstBad.focus(); return; }
+    if (firstBad) {
+      firstBad.focus();
+      return;
+    }
 
-    save(REMEMBER_KEY, { name: fields.name.value.trim(), phone: fields.phone.value.trim(), location: fields.location.value });
+    save(REMEMBER_KEY, {
+      name: fields.name.value.trim(),
+      phone: fields.phone.value.trim(),
+      location: fields.location.value
+    });
     var url = 'https://wa.me/' + waNumber() + '?text=' + encodeURIComponent(buildMessage());
 
     /* Talep WhatsApp'a aktarıldı: sepet boşalır, not temizlenir */
-    if (!customOnly) { cart = []; commit(); }
+    if (!customOnly) {
+      cart = [];
+      commit();
+    }
     fields.note.value = '';
     close();
 
@@ -389,12 +479,20 @@
     }
     dialog = $('order-dialog');
     form = $('order-form');
-    fields = { name: form.elements.name, phone: form.elements.phone, location: form.elements.location, note: form.elements.note };
+    fields = {
+      name: form.elements.name,
+      phone: form.elements.phone,
+      location: form.elements.location,
+      note: form.elements.note
+    };
     ready = true;
 
     dialog.addEventListener('close', onClosed);
     dialog.addEventListener('click', function (e) {
-      if (e.target === dialog || e.target.closest('[data-close]')) { close(); return; }
+      if (e.target === dialog || e.target.closest('[data-close]')) {
+        close();
+        return;
+      }
       var btn = e.target.closest('.cart-qty button');
       if (!btn) return;
       var id = btn.closest('.cart-item').getAttribute('data-id');
@@ -418,17 +516,30 @@
       else window.location.href = productsUrl();
     });
     $('cart-products-link').href = productsUrl();
-    $('cart-next').addEventListener('click', function () { if (cart.length) showStep('form'); });
-    $('order-back').addEventListener('click', function () { showStep('cart'); });
-    $('cart-open-bar').addEventListener('click', function () { open('cart', this); });
+    $('cart-next').addEventListener('click', function () {
+      if (cart.length) showStep('form');
+    });
+    $('order-back').addEventListener('click', function () {
+      showStep('cart');
+    });
+    $('cart-open-bar').addEventListener('click', function () {
+      open('cart', this);
+    });
     var headerBtn = $('cart-open-header');
-    if (headerBtn) headerBtn.addEventListener('click', function () { open('cart', this); });
+    if (headerBtn)
+      headerBtn.addEventListener('click', function () {
+        open('cart', this);
+      });
 
     Object.keys(RULES).forEach(function (key) {
       var input = fields[key];
-      input.addEventListener('blur', function () { if (key !== 'note' || input.value) check(key); });
+      input.addEventListener('blur', function () {
+        if (key !== 'note' || input.value) check(key);
+      });
       ['input', 'change'].forEach(function (ev) {
-        input.addEventListener(ev, function () { if (input.classList.contains('error')) check(key); });
+        input.addEventListener(ev, function () {
+          if (input.classList.contains('error')) check(key);
+        });
       });
     });
     form.addEventListener('submit', onSubmit);
@@ -445,11 +556,19 @@
 
   window.KCKCart = {
     add: add,
-    has: function (id) { return find(id) !== -1; },
+    has: function (id) {
+      return find(id) !== -1;
+    },
     open: open,
-    openCustom: function (trigger) { customOnly = true; open('form', trigger); },
+    openCustom: function (trigger) {
+      customOnly = true;
+      open('form', trigger);
+    },
     sync: sync,
-    onChange: function (fn) { listeners.push(fn); fn(); }
+    onChange: function (fn) {
+      listeners.push(fn);
+      fn();
+    }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

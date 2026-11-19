@@ -17,7 +17,7 @@
    - Gölge yoğunlukları
    ============================================ */
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   /* Arka plan renkleri — koyu tonlar */
   --bg-body: #0f0f0f;
   --bg-surface: #1a1a1a;
@@ -46,99 +46,103 @@
 
 /* ---- Tema İkonu Değişimi ---- */
 /* Light modda ay ikonu görünür, dark modda güneş ikonu */
-[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
+}
+[data-theme='dark'] .theme-toggle .icon-sun {
+  display: block;
+}
 
 /* ---- Bileşen Tweaks ---- */
 /* Kartlar — hover'da yeşil kenarlık */
-[data-theme="dark"] .card:hover {
+[data-theme='dark'] .card:hover {
   border-color: var(--color-green-dark);
 }
 
-[data-theme="dark"] .icon-card:hover {
+[data-theme='dark'] .icon-card:hover {
   border-color: var(--color-green-dark);
 }
 
 /* Image card — hover'da kenarlık */
-[data-theme="dark"] .image-card:hover {
+[data-theme='dark'] .image-card:hover {
   border-color: var(--color-green-dark);
 }
 
 /* Testimonial — kenarlık uyumu */
-[data-theme="dark"] .testimonial {
+[data-theme='dark'] .testimonial {
   border-color: var(--border-color);
 }
 
 /* Form elemanları — koyu arka plan */
-[data-theme="dark"] .form-input,
-[data-theme="dark"] .form-textarea,
-[data-theme="dark"] .form-select {
+[data-theme='dark'] .form-input,
+[data-theme='dark'] .form-textarea,
+[data-theme='dark'] .form-select {
   background-color: #1a1a1a;
   border-color: var(--border-color);
 }
 
 /* Trust bar — düşük opaklık */
-[data-theme="dark"] .trust-bar {
+[data-theme='dark'] .trust-bar {
   opacity: 0.5;
 }
 
 /* Process adımları — kenarlık uyumu */
-[data-theme="dark"] .process__step {
+[data-theme='dark'] .process__step {
   border-color: var(--border-color);
 }
 
 /* Arka planlı bölümler */
-[data-theme="dark"] .section--bg {
+[data-theme='dark'] .section--bg {
   background-color: var(--bg-surface);
 }
 
 /* Navbar — yarı saydam koyu */
-[data-theme="dark"] .header {
+[data-theme='dark'] .header {
   background-color: rgba(10, 25, 41, 0.95);
 }
 
 /* ---- Hizmet Kartları Dark Mode ---- */
 /* Feature card (kamera, mühendislik sayfalarında) */
-[data-theme="dark"] .feature-card {
+[data-theme='dark'] .feature-card {
   border-color: var(--border-color);
 }
 
-[data-theme="dark"] .feature-card:hover {
+[data-theme='dark'] .feature-card:hover {
   border-color: var(--color-green-dark);
 }
 
 /* Service image card */
-[data-theme="dark"] .service-image-card {
+[data-theme='dark'] .service-image-card {
   border-color: var(--border-color);
 }
 
-[data-theme="dark"] .service-image-card:hover {
+[data-theme='dark'] .service-image-card:hover {
   border-color: var(--color-green-dark);
 }
 
 /* ---- Admin Panel Dark Mode ---- */
-[data-theme="dark"] .admin-login {
+[data-theme='dark'] .admin-login {
   border-color: var(--border-color);
 }
 
-[data-theme="dark"] .admin-messages {
+[data-theme='dark'] .admin-messages {
   border-color: var(--border-color);
 }
 
-[data-theme="dark"] .admin-stat-card {
+[data-theme='dark'] .admin-stat-card {
   border-color: var(--border-color);
 }
 
-[data-theme="dark"] .admin-message-detail__content {
+[data-theme='dark'] .admin-message-detail__content {
   border: 1px solid var(--border-color);
 }
 
 /* ---- Proje Kartları (Dark Mode) ---- */
-[data-theme="dark"] .project-card {
+[data-theme='dark'] .project-card {
   border-color: var(--border-color);
 }
 
-[data-theme="dark"] .project-card__tag {
+[data-theme='dark'] .project-card__tag {
   background-color: rgba(255, 255, 255, 0.08);
   color: var(--text-secondary);
 }

@@ -11,13 +11,13 @@
 
 /* prefix(tw): sınıflar `tw:flex`, `tw:md:grid-cols-3` şeklinde yazılır.
  * Böylece mevcut .container, .hidden, .grid vb. sınıflarla çakışma olmaz. */
-@import "tailwindcss/theme.css" layer(theme) prefix(tw);
-@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
 /* Yalnızca sitenin kendi dosyalarını tara (node_modules, raporlar vb. hariç) */
-@source "../*.html";
-@source "../js/**/*.js";
-@source "../data/**/*.json";
+@source '../*.html';
+@source '../js/**/*.js';
+@source '../data/**/*.json';
 
 /* Mevcut tasarım değişkenleri (css/variables.css) için örnek köprü:
  * @theme { --color-brand: var(--primary-color); }

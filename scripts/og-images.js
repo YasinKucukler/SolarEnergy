@@ -27,18 +27,77 @@ const AREAS = 'Ortaca · Dalyan · Köyceğiz · Dalaman · Fethiye';
 
 /* [dosya, üst etiket, başlık (| = satır sonu), alt yazı, Font Awesome ikonu, vurgu rengi] */
 const PAGES = [
-  ['home', 'Ortaca · Muğla', 'Güneş Enerjisi,|Güvenlik ve Mühendislik', 'Solar panel, kamera, elektrikli çit, 3D baskı ve web tasarım', 'fa-solar-panel', '#f59e0b'],
-  ['gunes-enerjisi', 'Güneş Enerjisi', 'Güneş Paneli ve|Solar Sistem Kurulumu', 'Ev, bağ evi, karavan ve bahçe için — ücretsiz keşif', 'fa-sun', '#f59e0b'],
-  ['guvenlik-sistemleri', 'Güvenlik Sistemleri', 'Güvenlik Kamerası ve|Elektrikli Çit', 'Telefondan izleme, gece görüşü, domuz teli', 'fa-video', '#3b82f6'],
-  ['muhendislik', 'Mühendislik', '3D Printer, Web Tasarım|ve Mühendislik', '3D modelleme, baskı, web sitesi ve teknik destek', 'fa-cube', '#a855f7'],
-  ['urunler', 'Ürünler', 'Hazır Paketler|ve Ürünler', "Sepete ekleyin, WhatsApp'tan fiyat alın", 'fa-box-open', '#f59e0b'],
-  ['hizmet-bolgeleri', 'Hizmet Bölgeleri', 'Ortaca ve Muğla|Genelinde Hizmet', 'Yerinize gelerek keşif, kurulum ve teknik destek', 'fa-map-location-dot', '#14b8a6'],
-  ['about', 'Hakkımızda', 'Küçükler Mühendislik|KCK Tech', 'Ortaca merkezli enerji, güvenlik ve mühendislik', 'fa-users', '#14b8a6'],
-  ['contact', 'İletişim', 'Ücretsiz Keşif|ve Teklif', "WhatsApp, telefon veya form ile bize ulaşın", 'fa-paper-plane', '#f59e0b']
+  [
+    'home',
+    'Ortaca · Muğla',
+    'Güneş Enerjisi,|Güvenlik ve Mühendislik',
+    'Solar panel, kamera, elektrikli çit, 3D baskı ve web tasarım',
+    'fa-solar-panel',
+    '#f59e0b'
+  ],
+  [
+    'gunes-enerjisi',
+    'Güneş Enerjisi',
+    'Güneş Paneli ve|Solar Sistem Kurulumu',
+    'Ev, bağ evi, karavan ve bahçe için — ücretsiz keşif',
+    'fa-sun',
+    '#f59e0b'
+  ],
+  [
+    'guvenlik-sistemleri',
+    'Güvenlik Sistemleri',
+    'Güvenlik Kamerası ve|Elektrikli Çit',
+    'Telefondan izleme, gece görüşü, domuz teli',
+    'fa-video',
+    '#3b82f6'
+  ],
+  [
+    'muhendislik',
+    'Mühendislik',
+    '3D Printer, Web Tasarım|ve Mühendislik',
+    '3D modelleme, baskı, web sitesi ve teknik destek',
+    'fa-cube',
+    '#a855f7'
+  ],
+  [
+    'urunler',
+    'Ürünler',
+    'Hazır Paketler|ve Ürünler',
+    "Sepete ekleyin, WhatsApp'tan fiyat alın",
+    'fa-box-open',
+    '#f59e0b'
+  ],
+  [
+    'hizmet-bolgeleri',
+    'Hizmet Bölgeleri',
+    'Ortaca ve Muğla|Genelinde Hizmet',
+    'Yerinize gelerek keşif, kurulum ve teknik destek',
+    'fa-map-location-dot',
+    '#14b8a6'
+  ],
+  [
+    'about',
+    'Hakkımızda',
+    'Küçükler Mühendislik|KCK Tech',
+    'Ortaca merkezli enerji, güvenlik ve mühendislik',
+    'fa-users',
+    '#14b8a6'
+  ],
+  [
+    'contact',
+    'İletişim',
+    'Ücretsiz Keşif|ve Teklif',
+    'WhatsApp, telefon veya form ile bize ulaşın',
+    'fa-paper-plane',
+    '#f59e0b'
+  ]
 ];
 
 function html([, label, title, sub, icon, accent]) {
-  const t = title.split('|').map((s) => `<span>${s}</span>`).join('');
+  const t = title
+    .split('|')
+    .map((s) => `<span>${s}</span>`)
+    .join('');
   return `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=block" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -91,4 +150,7 @@ function html([, label, title, sub, icon, accent]) {
     console.log(`  img/og/${p[0]}.jpg`.padEnd(32), Math.round(fs.statSync(file).size / 1024) + ' KB');
   }
   await browser.close();
-})().catch((e) => { console.error('\n✖ ' + e.message + '\n'); process.exit(1); });
+})().catch((e) => {
+  console.error('\n✖ ' + e.message + '\n');
+  process.exit(1);
+});

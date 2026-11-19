@@ -3,6 +3,13 @@ node_modules/
 package-lock.json
 css/tailwind.css
 
+# Dışarıdan kopyalanan kütüphane (küçültülmüş, elle düzenlenmez)
+js/vendor/
+
+# npm run content her çalıştığında kendi biçiminde yeniden yazar — biçimlendirilirse her seferinde geri döner
+data/site-content.json
+data/site-content.js
+
 # Test çıktıları
 test-results/
 playwright-report/

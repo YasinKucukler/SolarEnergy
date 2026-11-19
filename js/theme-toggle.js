@@ -16,8 +16,9 @@
     localStorage.setItem(STORAGE_KEY, theme);
   }
 
-  apply(localStorage.getItem(STORAGE_KEY) ||
-    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  apply(
+    localStorage.getItem(STORAGE_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  );
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.theme-toggle').forEach(function (btn) {

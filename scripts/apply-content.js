@@ -30,8 +30,8 @@ const DATA_FILE = path.join(ROOT, 'data', 'site-content.json');
 
 const CATEGORIES = {
   'gunes-enerjisi': { cls: 'solar', fallbackIcon: 'fa-solar-panel' },
-  'kamera': { cls: 'camera', fallbackIcon: 'fa-video' },
-  'muhendislik': { cls: 'engineering', fallbackIcon: 'fa-cube' }
+  kamera: { cls: 'camera', fallbackIcon: 'fa-video' },
+  muhendislik: { cls: 'engineering', fallbackIcon: 'fa-cube' }
 };
 const ALLOWED_ICONS = /^fa-[a-z0-9-]+$/;
 const PRODUCT_TYPES = { paket: 'Paket', urun: 'Ürün' };
@@ -67,8 +67,10 @@ function validate(c) {
     ['phone1', 'phone2'].forEach((k) => {
       if (c.contact[k] && !/^\+90\d{10}$/.test(c.contact[k])) errs.push(`contact.${k} +90XXXXXXXXXX biçiminde olmalı`);
     });
-    if (c.contact.email && !/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(c.contact.email)) errs.push('contact.email geçersiz');
-    if (c.contact.instagram && !/^[A-Za-z0-9._]+$/.test(c.contact.instagram)) errs.push('contact.instagram yalnızca kullanıcı adı olmalı');
+    if (c.contact.email && !/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(c.contact.email))
+      errs.push('contact.email geçersiz');
+    if (c.contact.instagram && !/^[A-Za-z0-9._]+$/.test(c.contact.instagram))
+      errs.push('contact.instagram yalnızca kullanıcı adı olmalı');
     ['mapsLat', 'mapsLng'].forEach((k) => {
       if (c.contact[k] && !/^-?\d{1,3}(\.\d+)?$/.test(String(c.contact[k]))) errs.push(`contact.${k} sayı olmalı`);
     });
@@ -76,12 +78,14 @@ function validate(c) {
   if (c.formspreeId && !/^[A-Za-z0-9]+$/.test(c.formspreeId)) errs.push('formspreeId yalnızca harf/rakam olmalı');
   if (!Array.isArray(c.stats) || c.stats.length !== 4) errs.push('stats 4 elemanlı olmalı');
   if (!Array.isArray(c.projects)) errs.push('projects dizi olmalı');
-  else c.projects.forEach((p, i) => {
-    if (!CATEGORIES[p.category]) errs.push(`projects[${i}].category geçersiz`);
-    if (!p.id || !/^[a-z0-9-]+$/i.test(p.id)) errs.push(`projects[${i}].id geçersiz`);
-    if (p.icon && !ALLOWED_ICONS.test(p.icon)) errs.push(`projects[${i}].icon geçersiz`);
-    if (p.image && !/^img\/projeler\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(p.image)) errs.push(`projects[${i}].image yolu geçersiz`);
-  });
+  else
+    c.projects.forEach((p, i) => {
+      if (!CATEGORIES[p.category]) errs.push(`projects[${i}].category geçersiz`);
+      if (!p.id || !/^[a-z0-9-]+$/i.test(p.id)) errs.push(`projects[${i}].id geçersiz`);
+      if (p.icon && !ALLOWED_ICONS.test(p.icon)) errs.push(`projects[${i}].icon geçersiz`);
+      if (p.image && !/^img\/projeler\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(p.image))
+        errs.push(`projects[${i}].image yolu geçersiz`);
+    });
   if (c.products !== undefined) {
     if (!Array.isArray(c.products)) errs.push('products dizi olmalı');
     else {
@@ -108,8 +112,12 @@ const errors = validate(newContent);
 if (errors.length) fail('İçerik dosyasında hatalar var:\n  - ' + errors.join('\n  - '));
 
 /* ---- Yardımcılar ---- */
-const esc = (s) => String(s == null ? '' : s)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const esc = (s) =>
+  String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** +905436194898 → +90 (543) 619 48 98 */
@@ -123,6 +131,13 @@ function note(file, what, n) {
   if (n) report.push(`  ${file.padEnd(26)} ${what} (${n})`);
 }
 
+/* Prettier uyumu: HTML biçimlendirilince uzun etiketler birden fazla satıra bölünebilir.
+   Aramalar öznitelikler arasında \s+ kullanır; yazarken de yeni metin eskisiyle yalnızca
+   boşluk farkı taşıyorsa dosyaya dokunulmaz (Prettier ile bu betik birbirini geri almasın). */
+/* Etiketlerin iç kenarındaki boşluklar da yok sayılır: Prettier "<p>metin</p>"yi "<p>\n  metin\n</p>" yapabilir */
+const ws = (s) => s.replace(/\s+/g, ' ').replace(/>\s+/g, '>').replace(/\s+</g, '<').replace(/\s+>/g, '>').trim();
+const keep = (old, next) => (ws(old) === ws(next) ? old : next);
+
 /** Tüm eşleşmeleri değiştirir, kaç tane değiştiğini döner */
 function replaceAll(html, pattern, replacement) {
   let n = 0;
@@ -134,7 +149,10 @@ function replaceAll(html, pattern, replacement) {
 }
 
 /* ---- 1. Görseller (panelde yüklenen, JSON'a gömülü) → img/projeler/ ve img/urunler/ ---- */
-[['projects', 'projeler', 'projesinin'], ['products', 'urunler', 'ürününün']].forEach(([key, dir, label]) => {
+[
+  ['projects', 'projeler', 'projesinin'],
+  ['products', 'urunler', 'ürününün']
+].forEach(([key, dir, label]) => {
   (newContent[key] || []).forEach((p) => {
     if (!p.imageData) return;
     const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(p.imageData);
@@ -161,7 +179,9 @@ function renderProjects(category) {
     const visual = p.image
       ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" width="800" height="533" loading="lazy" decoding="async">`
       : `<i class="fas ${icon}" aria-hidden="true"></i>`;
-    const tag = p.tag ? `\n${pad}    <span class="project-card__tag"><i class="fas fa-tag"></i> ${esc(p.tag)}</span>` : '';
+    const tag = p.tag
+      ? `\n${pad}    <span class="project-card__tag"><i class="fas fa-tag"></i> ${esc(p.tag)}</span>`
+      : '';
     const desc = p.desc ? `\n${pad}    <p class="project-card__desc">${esc(p.desc)}</p>` : '';
     return [
       `${pad}<div class="project-card" data-animate="fade-up" data-delay="${((i % 3) + 1) * 100}">`,
@@ -194,9 +214,10 @@ function renderProducts() {
         feats.map((f) => `${pad}      <li><i class="fas fa-check" aria-hidden="true"></i> ${esc(f)}</li>`).join('\n') +
         `\n${pad}    </ul>`
       : '';
-    const price = p.price && String(p.price).trim()
-      ? `<span class="product-card__price">${esc(p.price)}</span>`
-      : '<span class="product-card__price product-card__price--quote">Fiyat için teklif alın</span>';
+    const price =
+      p.price && String(p.price).trim()
+        ? `<span class="product-card__price">${esc(p.price)}</span>`
+        : '<span class="product-card__price product-card__price--quote">Fiyat için teklif alın</span>';
     return [
       `${pad}<article class="product-card" id="${p.id}" data-type="${p.type}" data-category="${p.category}" data-animate="fade-up" data-delay="${((i % 3) + 1) * 100}">`,
       `${pad}  <div class="product-card__image project-card__image--${cat.cls}">`,
@@ -233,7 +254,11 @@ htmlFiles.forEach((file) => {
   /* Telefonlar — görünen biçim, tel:/JSON-LD (+90...) ve wa.me (90...) */
   ['phone1', 'phone2'].forEach((k) => {
     if (!oc[k] || !nc[k] || oc[k] === nc[k]) return;
-    [html, n] = replaceAll(html, new RegExp(reEsc(displayPhone(oc[k])), 'g'), displayPhone(nc[k]));
+    [html, n] = replaceAll(
+      html,
+      new RegExp(reEsc(displayPhone(oc[k])).replace(/ /g, '\\s+'), 'g'),
+      displayPhone(nc[k])
+    );
     let total = n;
     [html, n] = replaceAll(html, new RegExp(reEsc(oc[k]), 'g'), nc[k]);
     total += n;
@@ -249,7 +274,11 @@ htmlFiles.forEach((file) => {
 
   /* Instagram — URL ve @kullanıcı */
   if (oc.instagram && nc.instagram && oc.instagram !== nc.instagram) {
-    [html, n] = replaceAll(html, new RegExp('instagram\\.com/' + reEsc(oc.instagram) + '/', 'g'), `instagram.com/${nc.instagram}/`);
+    [html, n] = replaceAll(
+      html,
+      new RegExp('instagram\\.com/' + reEsc(oc.instagram) + '/', 'g'),
+      `instagram.com/${nc.instagram}/`
+    );
     let total = n;
     [html, n] = replaceAll(html, new RegExp('@' + reEsc(oc.instagram) + '(?![A-Za-z0-9._])', 'g'), '@' + nc.instagram);
     note(file, 'instagram', total + n);
@@ -262,26 +291,33 @@ htmlFiles.forEach((file) => {
     const tag = safe
       ? `<a href="${esc(safe)}" class="footer__social-link" aria-label="${label}" target="_blank" rel="noopener">`
       : `<a href="#" class="footer__social-link" aria-label="${label}">`;
-    const re = new RegExp(`<a href="[^"]*" class="footer__social-link" aria-label="${label}"[^>]*>`, 'g');
+    const re = new RegExp(`<a\\s+href="[^"]*"\\s+class="footer__social-link"\\s+aria-label="${label}"[^>]*>`, 'g');
     const prev = html;
-    [html] = replaceAll(html, re, tag);
+    [html] = replaceAll(html, re, (m) => keep(m, tag));
     if (prev !== html) note(file, label.toLowerCase(), 1);
   });
 
   /* Harita konum butonu */
   {
-    const href = nc.mapsLat && nc.mapsLng
-      ? `https://www.google.com/maps?q=${nc.mapsLat},${nc.mapsLng}`
-      : 'https://www.google.com/maps/search/?api=1&amp;query=Ortaca%2C%20Mu%C4%9Fla'; /* koordinat yokken ilçe araması */
+    const href =
+      nc.mapsLat && nc.mapsLng
+        ? `https://www.google.com/maps?q=${nc.mapsLat},${nc.mapsLng}`
+        : 'https://www.google.com/maps/search/?api=1&amp;query=Ortaca%2C%20Mu%C4%9Fla'; /* koordinat yokken ilçe araması */
     const prev = html;
-    [html] = replaceAll(html, /<a href="[^"]*"( class="floating-btn floating-btn--location")/g, (m, cls) => `<a href="${href}"${cls}`);
+    [html] = replaceAll(html, /<a\s+href="[^"]*"(\s+class="floating-btn floating-btn--location")/g, (m, cls) =>
+      keep(m, `<a href="${href}"${cls}`)
+    );
     if (prev !== html) note(file, 'harita konumu', 1);
   }
 
   /* Formspree */
   if (newContent.formspreeId) {
     const prev = html;
-    [html] = replaceAll(html, /action="https:\/\/formspree\.io\/f\/[^"]*"/g, `action="https://formspree.io/f/${newContent.formspreeId}"`);
+    [html] = replaceAll(
+      html,
+      /action="https:\/\/formspree\.io\/f\/[^"]*"/g,
+      `action="https://formspree.io/f/${newContent.formspreeId}"`
+    );
     if (prev !== html) note(file, 'formspree ID', 1);
   }
 
@@ -290,13 +326,15 @@ htmlFiles.forEach((file) => {
     let ci = 0;
     let li = 0;
     const prev = body;
-    body = body.replace(/<span class="counter" data-target="[^"]*" data-suffix="[^"]*">/g, (s) => {
+    body = body.replace(/<span\s+class="counter"\s+data-target="[^"]*"\s+data-suffix="[^"]*"\s*>/g, (s) => {
       const st = newContent.stats[ci++];
-      return st ? `<span class="counter" data-target="${Number(st.value) || 0}" data-suffix="${esc(st.suffix)}">` : s;
+      return st
+        ? keep(s, `<span class="counter" data-target="${Number(st.value) || 0}" data-suffix="${esc(st.suffix)}">`)
+        : s;
     });
     body = body.replace(/<div class="stat__label">[^<]*<\/div>/g, (s) => {
       const st = newContent.stats[li++];
-      return st ? `<div class="stat__label">${esc(st.label)}</div>` : s;
+      return st ? keep(s, `<div class="stat__label">${esc(st.label)}</div>`) : s;
     });
     if (prev !== body) note(file, 'sayaçlar', 1);
     return open + body + close;
@@ -309,7 +347,7 @@ htmlFiles.forEach((file) => {
       if (!CATEGORIES[cat]) return m;
       seenProjectMarkers.add(cat);
       const eol = before.includes('\r\n') ? '\r\n' : '\n';
-      const next = renderProjects(cat).replace(/\n/g, eol);
+      const next = keep(body, renderProjects(cat).replace(/\n/g, eol));
       if (next !== body) note(file, `projeler (${cat})`, newContent.projects.filter((p) => p.category === cat).length);
       return start + next + end;
     }
@@ -319,31 +357,72 @@ htmlFiles.forEach((file) => {
      Sayfada görünen <details class="faq__item"> soru/cevaplarından üretilir; ikisi asla ayrışmaz.
      Cevap sonundaki "devamı" linki (.faq__more) Google'a verilen metne girmez. */
   {
-    const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-    const clean = (s) => decode(s.replace(/<a [^>]*class="faq__more"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
-    const items = [...html.matchAll(/<details class="faq__item"[^>]*>\s*<summary class="faq__question">([\s\S]*?)<\/summary>\s*<p class="faq__answer">([\s\S]*?)<\/p>\s*<\/details>/g)]
-      .map((m) => ({ '@type': 'Question', name: clean(m[1]), acceptedAnswer: { '@type': 'Answer', text: clean(m[2]) } }));
+    const decode = (s) =>
+      s
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&');
+    const clean = (s) =>
+      decode(s.replace(/<a [^>]*class="faq__more"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ''))
+        .replace(/\s+/g, ' ')
+        .trim();
+    const items = [
+      ...html.matchAll(
+        /<details class="faq__item"[^>]*>\s*<summary class="faq__question">([\s\S]*?)<\/summary>\s*<p class="faq__answer">([\s\S]*?)<\/p>\s*<\/details>/g
+      )
+    ].map((m) => ({
+      '@type': 'Question',
+      name: clean(m[1]),
+      acceptedAnswer: { '@type': 'Answer', text: clean(m[2]) }
+    }));
     if (items.length) {
       const eol = before.includes('\r\n') ? '\r\n' : '\n';
       const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items }, null, 2)
-        .split('\n').map((l) => '  ' + l).join(eol);
-      const block = '  <!-- JSON-LD: Sık sorulan sorular — npm run content sayfadaki SSS bölümünden otomatik üretir, elle düzenlemeyin -->' + eol +
-        '  <script type="application/ld+json">' + eol + json + eol + '  </script>';
-      const re = /[ \t]*<!-- JSON-LD: Sık sorulan sorular[^>]*-->\r?\n[ \t]*<script type="application\/ld\+json">\s*\{\s*"@context": "https:\/\/schema\.org",\s*"@type": "FAQPage"[\s\S]*?<\/script>/;
+        .split('\n')
+        .map((l) => '  ' + l)
+        .join(eol);
+      const block =
+        '  <!-- JSON-LD: Sık sorulan sorular — npm run content sayfadaki SSS bölümünden otomatik üretir, elle düzenlemeyin -->' +
+        eol +
+        '  <script type="application/ld+json">' +
+        eol +
+        json +
+        eol +
+        '  </script>';
+      const re =
+        /[ \t]*<!-- JSON-LD: Sık sorulan sorular[^>]*-->\r?\n[ \t]*<script type="application\/ld\+json">\s*(\{\s*"@context":\s*"https:\/\/schema\.org",\s*"@type":\s*"FAQPage"[\s\S]*?)<\/script>/;
       const prev = html;
-      if (re.test(html)) html = html.replace(re, () => block);
+      const found = re.exec(html);
+      const sameData = (text) => {
+        try {
+          return (
+            JSON.stringify(JSON.parse(text)) ===
+            JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items })
+          );
+        } catch (e) {
+          return false;
+        }
+      };
+      if (found && sameData(found[1])) {
+        /* veri aynı — biçimine dokunma */
+      } else if (found) html = html.replace(re, () => block);
       else html = html.replace(/<\/head>/, () => block + eol + '</head>');
       if (prev !== html) note(file, 'SSS (Google verisi)', items.length);
     }
   }
 
   /* Ürün kartları — <!-- cms:products:start --> ... <!-- cms:products:end --> */
-  html = html.replace(/(<!-- cms:products:start[^>]*-->)([\s\S]*?)(<!-- cms:products:end -->)/, (m, start, body, end) => {
-    const eol = before.includes('\r\n') ? '\r\n' : '\n';
-    const next = renderProducts().replace(/\n/g, eol);
-    if (next !== body) note(file, 'ürünler', (newContent.products || []).length);
-    return start + next + end;
-  });
+  html = html.replace(
+    /(<!-- cms:products:start[^>]*-->)([\s\S]*?)(<!-- cms:products:end -->)/,
+    (m, start, body, end) => {
+      const eol = before.includes('\r\n') ? '\r\n' : '\n';
+      const next = keep(body, renderProducts().replace(/\n/g, eol));
+      if (next !== body) note(file, 'ürünler', (newContent.products || []).length);
+      return start + next + end;
+    }
+  );
 
   if (html !== before && !dryRun) fs.writeFileSync(full, html, 'utf8');
 });
@@ -360,7 +439,9 @@ if (!dryRun) {
   fs.writeFileSync(
     DATA_FILE.replace(/\.json$/, '.js'),
     '/* Otomatik üretilir (npm run content) — elle düzenlemeyin. Kaynak: data/site-content.json */\n' +
-      'window.SITE_CONTENT = ' + JSON.stringify(newContent, null, 2) + ';\n',
+      'window.SITE_CONTENT = ' +
+      JSON.stringify(newContent, null, 2) +
+      ';\n',
     'utf8'
   );
 }

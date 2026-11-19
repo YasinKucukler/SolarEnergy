@@ -15,17 +15,19 @@ Site yapı ve tasarım olarak tamamlanmış durumda. Eksikler büyük ölçüde 
 ## 2. Tamamlananlar
 
 ### Sayfalar
-| Dosya | Sayfa |
-|---|---|
-| `index.html` | Ana sayfa (hub: hero, istatistik sayaçları, 3 hizmet kartı, müşteri yorumları) |
-| `gunes-enerjisi.html` | Güneş Enerjisi (6 hizmet kartı + proje galerisi) |
-| `guvenlik-sistemleri.html` | Güvenlik Sistemleri (4 kart + özellikler + proje galerisi) |
-| `muhendislik.html` | Mühendislik Destekleri (3 kart + özellikler + proje galerisi) |
-| `contact.html` | İletişim formu + `?source=` ile kaynak sayfa tespiti |
-| `about.html` | Hakkımızda |
-| `admin.html` | localStorage tabanlı demo yönetim paneli |
+
+| Dosya                      | Sayfa                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| `index.html`               | Ana sayfa (hub: hero, istatistik sayaçları, 3 hizmet kartı, müşteri yorumları) |
+| `gunes-enerjisi.html`      | Güneş Enerjisi (6 hizmet kartı + proje galerisi)                               |
+| `guvenlik-sistemleri.html` | Güvenlik Sistemleri (4 kart + özellikler + proje galerisi)                     |
+| `muhendislik.html`         | Mühendislik Destekleri (3 kart + özellikler + proje galerisi)                  |
+| `contact.html`             | İletişim formu + `?source=` ile kaynak sayfa tespiti                           |
+| `about.html`               | Hakkımızda                                                                     |
+| `admin.html`               | localStorage tabanlı demo yönetim paneli                                       |
 
 ### CSS
+
 - Modüler yapı: `variables`, `reset`, `base`, `layout`, `navigation`, `footer`, `components`, `animations`, `dark-mode`, `responsive` + `css/pages/` altında 7 sayfa dosyası
 - Hizmet bazlı renk sistemi (güneş: amber, kamera: mavi, mühendislik: mor)
 - Dark mode (inline script ile tema flaşı önleniyor)
@@ -33,6 +35,7 @@ Site yapı ve tasarım olarak tamamlanmış durumda. Eksikler büyük ölçüde 
 - `prefers-reduced-motion` desteği
 
 ### JavaScript (vanilla, ES5, IIFE)
+
 - `main.js` — sticky header, aktif nav linki
 - `theme-toggle.js` — tema geçişi, localStorage tercihi
 - `mobile-menu.js` — hamburger menü / drawer
@@ -44,15 +47,18 @@ Site yapı ve tasarım olarak tamamlanmış durumda. Eksikler büyük ölçüde 
 - `admin.js` — giriş, mesaj listeleme/detay/durum/silme
 
 ### SEO
+
 - Her sayfada title, meta description, canonical, Open Graph, Twitter Card
 - JSON-LD: `index.html` (LocalBusiness), hizmet sayfaları (Service)
 - `admin.html` noindex/nofollow
 
 ### Görseller
+
 - `img/sample1.jpg` – `sample5.jpg` (Pexels/Unsplash, ticari kullanıma açık)
 - sample1-3 ana sayfa kartlarında, sample5 ana sayfa og:image olarak kullanılıyor
 
 ### Dokümanlar
+
 - `docs/structure.md`, `docs/degisiklik-rehberi.md`, `docs/hosting-rehberi.md`, `docs/performans-raporu.md`
 - `tests/test-cases.md` (test senaryoları)
 
@@ -60,39 +66,40 @@ Site yapı ve tasarım olarak tamamlanmış durumda. Eksikler büyük ölçüde 
 
 ## 3. Kodda Hâlâ Örnek / Eksik Olanlar
 
-| # | Konu | Mevcut durum | Etkilenen dosyalar |
-|---|---|---|---|
-| 1 | **Formspree form ID** | `YOUR_FORM_ID` — form e-posta göndermiyor, sadece localStorage'a kaydediyor | `contact.html` |
-| 2 | **Alan adı** | Canonical ve `og:image` adresleri `orneksite.com` | Tüm public sayfalar |
-| 3 | **Telefon / WhatsApp** | `+90 555 123 45 67` / `905551234567` örnek numara | Tüm sayfalar (footer + floating butonlar) |
-| 4 | **Sosyal medya** | Her sayfada 4 adet `href="#"` (toplam 24) | `index`, `gunes-enerjisi`, `guvenlik-sistemleri`, `muhendislik`, `contact`, `about` |
-| 5 | **Konum butonu** | `https://www.google.com/maps?q=ENLEM,BOYLAM` — koordinat girilmemiş | Tüm public sayfalar (floating konum butonu) |
-| 6 | **Admin şifresi** | `admin123`; istemci tarafında, tarayıcı araçlarıyla görülebilir | `js/admin.js` |
-| 7 | **Fotoğraflar** | Hepsi stok görsel; `sample4.jpg` hiçbir yere bağlı değil; `img/projeler/` boş (sadece README.txt) | `about.html`, proje galerileri |
-| 8 | **sitemap.xml / robots.txt** | Yok | Proje kökü |
-| 9 | **Google Analytics / Search Console** | Eklenmemiş | — |
-| 10 | **Lighthouse ölçümü** | Yapılmamış; `performans-raporu.md` içindeki skorlar tahmini | — |
+| #   | Konu                                  | Mevcut durum                                                                                      | Etkilenen dosyalar                                                                  |
+| --- | ------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 1   | **Formspree form ID**                 | `YOUR_FORM_ID` — form e-posta göndermiyor, sadece localStorage'a kaydediyor                       | `contact.html`                                                                      |
+| 2   | **Alan adı**                          | Canonical ve `og:image` adresleri `orneksite.com`                                                 | Tüm public sayfalar                                                                 |
+| 3   | **Telefon / WhatsApp**                | `+90 555 123 45 67` / `905551234567` örnek numara                                                 | Tüm sayfalar (footer + floating butonlar)                                           |
+| 4   | **Sosyal medya**                      | Her sayfada 4 adet `href="#"` (toplam 24)                                                         | `index`, `gunes-enerjisi`, `guvenlik-sistemleri`, `muhendislik`, `contact`, `about` |
+| 5   | **Konum butonu**                      | `https://www.google.com/maps?q=ENLEM,BOYLAM` — koordinat girilmemiş                               | Tüm public sayfalar (floating konum butonu)                                         |
+| 6   | **Admin şifresi**                     | `admin123`; istemci tarafında, tarayıcı araçlarıyla görülebilir                                   | `js/admin.js`                                                                       |
+| 7   | **Fotoğraflar**                       | Hepsi stok görsel; `sample4.jpg` hiçbir yere bağlı değil; `img/projeler/` boş (sadece README.txt) | `about.html`, proje galerileri                                                      |
+| 8   | **sitemap.xml / robots.txt**          | Yok                                                                                               | Proje kökü                                                                          |
+| 9   | **Google Analytics / Search Console** | Eklenmemiş                                                                                        | —                                                                                   |
+| 10  | **Lighthouse ölçümü**                 | Yapılmamış; `performans-raporu.md` içindeki skorlar tahmini                                       | —                                                                                   |
 
 Örnek değer içeren satır sayıları (`YOUR_FORM_ID|orneksite|gerceksite|admin123|5551234567|555 123 45 67`):
 
-| Dosya | Adet |
-|---|---|
-| `index.html` | 4 |
-| `gunes-enerjisi.html` | 4 |
-| `guvenlik-sistemleri.html` | 4 |
-| `muhendislik.html` | 4 |
-| `contact.html` | 3 |
-| `about.html` | 2 |
-| `admin.html` | 1 |
-| `js/admin.js` | 1 |
-| `tests/test-runner.html` | 7 |
-| `js/solar-enerji.spec.js` | 4 |
+| Dosya                      | Adet |
+| -------------------------- | ---- |
+| `index.html`               | 4    |
+| `gunes-enerjisi.html`      | 4    |
+| `guvenlik-sistemleri.html` | 4    |
+| `muhendislik.html`         | 4    |
+| `contact.html`             | 3    |
+| `about.html`               | 2    |
+| `admin.html`               | 1    |
+| `js/admin.js`              | 1    |
+| `tests/test-runner.html`   | 7    |
+| `js/solar-enerji.spec.js`  | 4    |
 
 ---
 
 ## 4. Test Altyapısı Sorunları
 
 > ✅ **Çözüldü (09.11.2026):** `npm test` → 196/196 test geçiyor (masaüstü + mobil, ~1,5 dk). Yapılanlar:
+>
 > - Spec dosyası `tests/solar-enerji.spec.js` konumuna taşındı, `npm install` + `npx playwright install chromium` yapıldı.
 > - Test sunucusu `serve -s` her adrese `index.html` döndürüyordu; `-s` kaldırıldı, `tests/serve.json` ile `.html` yönlendirmesi ve klasör listesi kapatıldı (bilinmeyen adres artık 404).
 > - 3D sahne otomasyonlu tarayıcıda (`navigator.webdriver`) açılmıyor — paralel testlerde WebGL işlemciyi kilitliyordu. Testte 3D'yi görmek için adrese `?3d=1` eklenebilir.

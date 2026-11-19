@@ -61,7 +61,9 @@
 
     /* Kendi içinde kayan alanlar: tekerlek oraya gitsin, sayfaya değil */
     ['.mobile-nav', '.order-dialog', '.admin-message-detail'].forEach(function (sel) {
-      document.querySelectorAll(sel).forEach(function (el) { el.setAttribute('data-lenis-prevent', ''); });
+      document.querySelectorAll(sel).forEach(function (el) {
+        el.setAttribute('data-lenis-prevent', '');
+      });
     });
 
     document.addEventListener('click', function (e) {
@@ -70,7 +72,11 @@
       var href = link.getAttribute('href');
       if (href === '#' || href.length < 2) return;
       var target;
-      try { target = document.querySelector(href); } catch (err) { return; }
+      try {
+        target = document.querySelector(href);
+      } catch (err) {
+        return;
+      }
       if (!target) return;
 
       e.preventDefault();

@@ -11,22 +11,22 @@ module.exports = defineConfig({
   use: {
     baseURL: 'http://localhost:3000',
     screenshot: 'only-on-failure',
-    trace: 'on-first-retry',
+    trace: 'on-first-retry'
   },
   webServer: {
     /* -s (SPA modu) KULLANMAYIN: her adrese index.html döner. cleanUrls kapalı: .html adresleri yönlendirilmez */
     command: 'npx serve . -l 3000 --no-clipboard -c tests/serve.json',
     port: 3000,
-    reuseExistingServer: true,
+    reuseExistingServer: true
   },
   projects: [
     {
       name: 'desktop-chrome',
-      use: { browserName: 'chromium', viewport: { width: 1280, height: 720 } },
+      use: { browserName: 'chromium', viewport: { width: 1280, height: 720 } }
     },
     {
       name: 'mobile',
-      use: { browserName: 'chromium', viewport: { width: 375, height: 667 } },
-    },
-  ],
+      use: { browserName: 'chromium', viewport: { width: 375, height: 667 } }
+    }
+  ]
 });

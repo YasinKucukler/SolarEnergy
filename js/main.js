@@ -22,7 +22,10 @@
 
     /* Bulunulan sayfanın linkini vurgula (masaüstü + mobil menü) */
     var currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    [['.nav__link', 'nav__link--active'], ['.mobile-nav__link', 'mobile-nav__link--active']].forEach(function (pair) {
+    [
+      ['.nav__link', 'nav__link--active'],
+      ['.mobile-nav__link', 'mobile-nav__link--active']
+    ].forEach(function (pair) {
       document.querySelectorAll(pair[0]).forEach(function (link) {
         link.classList.toggle(pair[1], link.getAttribute('href') === currentPage);
       });

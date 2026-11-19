@@ -38,9 +38,11 @@
   z-index: var(--z-sticky);
   height: var(--nav-height);
   background-color: var(--bg-nav);
-  backdrop-filter: blur(10px);           /* Arka plan bulanıklığı */
-  -webkit-backdrop-filter: blur(10px);   /* Safari desteği */
-  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+  backdrop-filter: blur(10px); /* Arka plan bulanıklığı */
+  -webkit-backdrop-filter: blur(10px); /* Safari desteği */
+  transition:
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 /* Kaydırıldığında gölge eklenir — JS tarafından .header--scrolled class'ı eklenir */
@@ -65,12 +67,12 @@
   gap: var(--space-3);
   color: var(--color-white);
   text-decoration: none;
-  flex-shrink: 0;                /* Daraltılamaz, sabit genişlik */
+  flex-shrink: 0; /* Daraltılamaz, sabit genişlik */
 }
 
 /* Amblem (img/logo.png) — arka planı şeffaf, header zemininde durur */
 .logo__img {
-  height: 56px;                  /* Header 72px (--nav-height) */
+  height: 56px; /* Header 72px (--nav-height) */
   width: auto;
 }
 
@@ -111,7 +113,7 @@
   color: var(--color-gray-300);
   transition: color var(--transition-fast);
   border-radius: var(--radius-md);
-  white-space: nowrap;           /* "Ana Sayfa" gibi linkler iki satıra kırılmasın */
+  white-space: nowrap; /* "Ana Sayfa" gibi linkler iki satıra kırılmasın */
 }
 
 /* Hover durumu — beyaz renk */
@@ -169,9 +171,13 @@
 }
 
 /* Varsayılan: Ay ikonu görünür (açık tema) */
-.theme-toggle .icon-moon { display: block; }
+.theme-toggle .icon-moon {
+  display: block;
+}
 /* Güneş ikonu gizli — dark-mode.css'te override edilir */
-.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-sun {
+  display: none;
+}
 
 /* ---- Navbar CTA Butonu ---- */
 /* Mobilde gizli, 992px'te görünür (responsive.css'te) */
@@ -193,7 +199,7 @@
   border: none;
   cursor: pointer;
   padding: 0;
-  z-index: calc(var(--z-overlay) + 1);     /* Overlay'in üstünde kalır */
+  z-index: calc(var(--z-overlay) + 1); /* Overlay'in üstünde kalır */
 }
 
 /* Hamburger çizgisi — beyaz, yuvarlak uçlu */
@@ -232,15 +238,15 @@
 .mobile-nav {
   position: fixed;
   top: 0;
-  right: -100%;                  /* Başlangıçta ekran dışında */
+  right: -100%; /* Başlangıçta ekran dışında */
   width: 300px;
-  max-width: 80vw;               /* Ekranın %80'inden geniş olamaz */
+  max-width: 80vw; /* Ekranın %80'inden geniş olamaz */
   height: 100vh;
   background-color: var(--color-primary);
   z-index: var(--z-overlay);
   padding: calc(var(--nav-height) + var(--space-8)) var(--space-6) var(--space-6);
   transition: right var(--transition-slow);
-  overflow-y: auto;              /* İçerik uzunsa kaydırılabilir */
+  overflow-y: auto; /* İçerik uzunsa kaydırılabilir */
 }
 
 /* Açık durum — sağdan 0'a kayar */

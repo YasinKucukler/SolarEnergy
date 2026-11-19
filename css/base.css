@@ -157,7 +157,9 @@ a {
 }
 
 /* ---- Yardımcı Sınıflar (Utility) ---- */
-.text-center { text-align: center; }
+.text-center {
+  text-align: center;
+}
 
 /* Screen Reader Only — görsel olarak gizli ama ekran okuyucu erişebilir */
 .sr-only {

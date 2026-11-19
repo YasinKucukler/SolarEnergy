@@ -30,12 +30,12 @@
 /* ---- Section (Bölüm Boşlukları) ---- */
 /* Varsayılan section padding — responsive.css'te override edilir */
 .section {
-  padding: var(--space-16) 0;     /* 64px üst/alt */
+  padding: var(--space-16) 0; /* 64px üst/alt */
 }
 
 /* Küçük section — az boşluk (trust bar vb.) */
 .section--sm {
-  padding: var(--space-10) 0;     /* 40px üst/alt */
+  padding: var(--space-10) 0; /* 40px üst/alt */
 }
 
 /* Arka planlı section — açık gri zemin */
@@ -62,5 +62,5 @@
 }
 
 .page-wrapper > main {
-  flex: 1;    /* Main alanı genişler, footer alta itilir */
+  flex: 1; /* Main alanı genişler, footer alta itilir */
 }
