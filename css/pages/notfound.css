@@ -1,0 +1,127 @@
+/* ============================================
+   404 Sayfası — 404.html
+   ============================================
+
+   Sitede olmayan bir adrese gidilince açılır.
+   "404" yazısının ortasındaki 0 yavaşça dönen bir güneştir.
+
+   DEĞİŞTİRMEK İÇİN:
+   - Metinler: 404.html → .notfound bölümü
+   - Hızlı linkler: 404.html → .notfound__links
+   ============================================ */
+
+.notfound {
+  min-height: calc(100vh - var(--nav-height) - 120px);
+  min-height: calc(100svh - var(--nav-height) - 120px);
+  display: flex;
+  align-items: center;
+  padding: var(--space-16) 0;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.12) 0%, transparent 60%),
+    var(--bg-body);
+}
+
+.notfound__inner {
+  max-width: 720px;
+}
+
+@media (max-width: 767px) {
+  .notfound {
+    padding: var(--space-10) 0;
+    align-items: flex-start;
+  }
+}
+
+.notfound__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08em;
+  font-size: clamp(5rem, 22vw, 9rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+  margin-bottom: var(--space-6);
+}
+
+/* 0 yerine güneş */
+.notfound__sun {
+  display: inline-flex;
+  font-size: 0.82em;
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 24px rgba(245, 158, 11, 0.45));
+  animation: notfound-spin 18s linear infinite;
+}
+
+@keyframes notfound-spin {
+  to { transform: rotate(360deg); }
+}
+
+.notfound__title {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-bottom: var(--space-3);
+}
+
+.notfound__desc {
+  font-size: var(--fs-lg);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  max-width: 520px;
+  margin: 0 auto var(--space-8);
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+
+.notfound__actions .btn {
+  gap: var(--space-2);
+}
+
+.notfound__links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .notfound__links { grid-template-columns: repeat(4, 1fr); }
+}
+
+.notfound__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.notfound__link i {
+  font-size: var(--fs-xl);
+  color: var(--color-green);
+}
+
+.notfound__link:hover {
+  border-color: var(--color-green);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notfound__sun { animation: none; }
+  .notfound__link:hover { transform: none; }
+}

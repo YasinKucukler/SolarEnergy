@@ -69,6 +69,13 @@
     return m ? m[1] : FALLBACK_NUMBER;
   }
 
+  /** Ürünler sayfasının tam adresi. Logodaki bağlantıdan (ana sayfa) türetilir; böylece
+      404 sayfası /a/b/ gibi iç içe bir adreste açılsa da doğru yere gider. */
+  function productsUrl() {
+    var logo = document.querySelector('.header .logo');
+    try { return new URL('urunler.html', logo ? logo.href : location.href).href; } catch (e) { return 'urunler.html'; }
+  }
+
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -103,7 +110,8 @@
       '</button>' +
     '</div>' +
     '<div class="sr-only" id="cart-live" aria-live="polite"></div>' +
-    '<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title">' +
+    /* data-lenis-prevent: yumuşak kaydırma (js/smooth-scroll.js) pencerenin kendi kaydırmasına karışmasın */
+    '<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title" data-lenis-prevent>' +
       /* Adım 1: Sepet */
       '<div class="order-step" id="cart-step">' +
         '<div class="order-dialog__head">' +
@@ -115,7 +123,7 @@
           '<ul class="cart-list" id="cart-list"></ul>' +
           '<div class="cart-empty" id="cart-empty" hidden>' +
             '<i class="fas fa-cart-shopping" aria-hidden="true"></i>' +
-            '<p>Sepetiniz boş. <a href="urunler.html">Ürünler</a> sayfasındaki <strong>Sepete Ekle</strong> ile başlayın.</p>' +
+            '<p>Sepetiniz boş. <a href="urunler.html" id="cart-products-link">Ürünler</a> sayfasındaki <strong>Sepete Ekle</strong> ile başlayın.</p>' +
           '</div>' +
           '<p class="order-dialog__hint"><i class="fas fa-circle-info" aria-hidden="true"></i> ' +
             'Sitede ödeme alınmaz. Sepetiniz WhatsApp\'tan bize ulaşır; fiyat ve kurulumu sizinle netleştiririz.</p>' +
@@ -341,7 +349,7 @@
     lines.push('*Konum:* ' + fields.location.value);
     var note = fields.note.value.trim();
     if (note) lines.push('*Not:* ' + note);
-    if (/^https?:$/.test(location.protocol)) lines.push('', location.origin + location.pathname.replace(/[^/]*$/, '') + 'urunler.html');
+    if (/^https?:$/.test(location.protocol)) lines.push('', productsUrl());
     return lines.join('\n');
   }
 
@@ -407,8 +415,9 @@
     /* "Alışverişe devam": ürünler sayfasındaysa kapat, değilse ürünlere git */
     $('cart-continue').addEventListener('click', function () {
       if (document.getElementById('products-grid')) close();
-      else window.location.href = 'urunler.html';
+      else window.location.href = productsUrl();
     });
+    $('cart-products-link').href = productsUrl();
     $('cart-next').addEventListener('click', function () { if (cart.length) showStep('form'); });
     $('order-back').addEventListener('click', function () { showStep('cart'); });
     $('cart-open-bar').addEventListener('click', function () { open('cart', this); });

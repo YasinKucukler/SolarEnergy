@@ -1,0 +1,4 @@
+# Apache sunucular (Turhost, Natro, İHS vb. paylaşımlı hosting) için.
+# Olmayan bir adrese gidilince 404.html gösterilir.
+# GitHub Pages, Netlify, Cloudflare Pages ve Vercel 404.html'i bu dosya olmadan da kendiliğinden kullanır.
+ErrorDocument 404 /404.html

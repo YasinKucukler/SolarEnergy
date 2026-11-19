@@ -38,6 +38,30 @@ html {
   scroll-behavior: smooth;       /* DEĞİŞTİRMEK İÇİN: 'auto' yaparak anlık geçiş sağlayabilirsiniz */
 }
 
+/* ---- Lenis yumuşak kaydırma (js/smooth-scroll.js) ----
+   Lenis açıkken <html>'e "lenis" sınıfı eklenir. Tarayıcının kendi yumuşatması Lenis'le
+   çakışmasın diye kapatılır. Kurallar lenis/dist/lenis.css'ten alındı. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 /* ---- Body Temel Ayarları ---- */
 /* Font, renk ve arka plan variables.css'ten gelir */
 body {

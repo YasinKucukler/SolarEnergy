@@ -1247,6 +1247,33 @@ test.describe('15. Performans', () => {
 });
 
 // ============================================================================
+// 15b. 404 SAYFASI
+// ============================================================================
+test.describe('15b. 404 Sayfasi', () => {
+  test('NF-01: Olmayan ic ice adres 404 sayfasini stilleri ve linkleriyle gosterir', async ({ page }) => {
+    const res = await page.goto('/olmayan/klasor/sayfa');
+    expect(res.status()).toBe(404);
+    await expect(page.locator('h1')).toHaveText('Aradığınız sayfa bulunamadı');
+    // Stiller yuklendi (iç ice adreste goreli yol olsaydi yuklenmezdi)
+    const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+    expect(font).toContain('Inter');
+    expect(await page.locator('.header .logo__img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    // Tum yerel linkler kokten
+    const rel = await page.evaluate(() => [...document.querySelectorAll('[href],[src]')]
+      .map((e) => e.getAttribute('href') || e.getAttribute('src'))
+      .filter((u) => u && !/^(https?:|#|mailto:|tel:|\/|data:)/.test(u)));
+    expect(rel).toEqual([]);
+    await page.locator('.notfound__actions a', { hasText: 'Ürünler' }).click();
+    await expect(page).toHaveURL(/\/urunler\.html$/);
+  });
+
+  test('NF-02: 404 sayfasi arama motorlarina kapali', async ({ page }) => {
+    await page.goto('/olmayan-sayfa');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  });
+});
+
+// ============================================================================
 // 16. URUNLER SAYFASI — teklif formu WhatsApp'a yonlendirir
 // ============================================================================
 test.describe('16. Urunler', () => {

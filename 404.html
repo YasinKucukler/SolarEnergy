@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 404 — sitede olmayan bir adrese gidilince açılır. Arama motorlarına kapalı (noindex). -->
+  <title>Sayfa Bulunamadı (404) | KCK Tech</title>
+  <meta name="description" content="Aradığınız sayfa bulunamadı. KCK Tech ana sayfasına, ürünlere veya iletişim sayfasına dönün.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0f2440">
+
+
+  <link rel="icon" href="/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/navigation.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/dark-mode.css">
+  <link rel="stylesheet" href="/css/pages/notfound.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/cart.css">
+  <link rel="stylesheet" href="/css/tailwind.css">
+
+</head>
+<!-- 404: hafif sayfa, 3D sahne yok -->
+<body data-page="404">
+  <div class="page-wrapper">
+
+    <!-- HEADER — Tüm sayfalarda aynı yapı -->
+    <header class="header" role="banner">
+      <div class="container">
+        <a href="/" class="logo" aria-label="Ana Sayfa">
+          <img src="/img/logo.png" alt="KCK Tech" width="105" height="56" class="logo__img">
+          <span class="logo__text"><span class="logo__name">KÜÇÜKLER</span><span class="logo__sub">MÜHENDİSLİK</span></span>
+        </a>
+        <nav class="nav" role="navigation" aria-label="Ana menü">
+          <a href="/" class="nav__link">Ana Sayfa</a>
+          <a href="/gunes-enerjisi.html" class="nav__link">Güneş Enerjisi</a>
+          <a href="/guvenlik-sistemleri.html" class="nav__link">Güvenlik Sistemleri</a>
+          <a href="/muhendislik.html" class="nav__link">Mühendislik</a>
+          <a href="/urunler.html" class="nav__link">Ürünler</a>
+          <a href="/contact.html" class="nav__link">İletişim</a>
+        </nav>
+        <div class="header-actions">
+          <!-- Sepet — tüm sayfalarda (js/cart.js); telefonda gizli, orada alttaki sepet çubuğu var -->
+          <button class="header-cart" id="cart-open-header" type="button" aria-label="Sepeti aç">
+            <i class="fas fa-cart-shopping" aria-hidden="true"></i>
+            <span class="header-cart__badge" id="cart-badge" hidden>0</span>
+          </button>
+          <button class="theme-toggle" aria-label="Tema değiştir" type="button">
+            <i class="fas fa-moon icon-moon"></i>
+            <i class="fas fa-sun icon-sun"></i>
+          </button>
+          <a href="/contact.html" class="btn btn--primary btn--sm header-cta">Teklif Al</a>
+          <button class="hamburger" aria-label="Menüyü aç" aria-expanded="false" type="button">
+            <span class="hamburger__line"></span>
+            <span class="hamburger__line"></span>
+            <span class="hamburger__line"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBİL NAVİGASYON -->
+    <div class="nav-overlay" aria-hidden="true"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Mobil menü">
+      <a href="/" class="mobile-nav__link">Ana Sayfa</a>
+      <a href="/gunes-enerjisi.html" class="mobile-nav__link">Güneş Enerjisi</a>
+      <a href="/guvenlik-sistemleri.html" class="mobile-nav__link">Güvenlik Sistemleri</a>
+      <a href="/muhendislik.html" class="mobile-nav__link">Mühendislik</a>
+      <a href="/urunler.html" class="mobile-nav__link">Ürünler</a>
+      <a href="/contact.html" class="mobile-nav__link">İletişim</a>
+      <div class="mobile-nav__cta">
+        <a href="/contact.html" class="btn btn--primary" style="width:100%">Teklif Al</a>
+      </div>
+    </nav>
+
+    <div class="nav-spacer"></div>
+
+    <main>
+      <section class="notfound">
+        <div class="container notfound__inner">
+          <p class="notfound__code" aria-hidden="true">4<span class="notfound__sun"><i class="fas fa-sun"></i></span>4</p>
+          <h1 class="notfound__title">Aradığınız sayfa bulunamadı</h1>
+          <p class="notfound__desc">
+            Bağlantı eskimiş ya da adres yanlış yazılmış olabilir. Aşağıdan devam edebilir
+            veya bize doğrudan yazabilirsiniz.
+          </p>
+          <div class="notfound__actions">
+            <a href="/" class="btn btn--primary btn--lg"><i class="fas fa-house"></i> Ana Sayfa</a>
+            <a href="/urunler.html" class="btn btn--outline btn--lg"><i class="fas fa-box-open"></i> Ürünler</a>
+          </div>
+
+          <nav class="notfound__links" aria-label="Sayfalar">
+            <a href="/gunes-enerjisi.html" class="notfound__link"><i class="fas fa-solar-panel"></i><span>Güneş Enerjisi</span></a>
+            <a href="/guvenlik-sistemleri.html" class="notfound__link"><i class="fas fa-video"></i><span>Güvenlik Sistemleri</span></a>
+            <a href="/muhendislik.html" class="notfound__link"><i class="fas fa-cube"></i><span>Mühendislik</span></a>
+            <a href="/contact.html" class="notfound__link"><i class="fas fa-envelope"></i><span>İletişim</span></a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+
+    <!-- FOOTER — Tüm sayfalarda aynı yapı -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <div class="footer__logo">
+              <img src="/img/logo.png" alt="KCK Tech" width="90" height="48" class="footer__logo-img">
+              <span class="footer__logo-text"><span class="footer__logo-name">KÜÇÜKLER</span><span class="footer__logo-sub">MÜHENDİSLİK</span></span>
+            </div>
+            <p>Enerji, güvenlik ve mühendislik alanlarında profesyonel çözümler sunarak teknolojik bir gelecek inşa ediyoruz.</p>
+            <div class="footer__social">
+              <a href="https://www.instagram.com/kucukler_muh/" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="footer__social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="footer__social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="footer__social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer__heading">Hızlı Linkler</h4>
+            <div class="footer__links">
+              <a href="/" class="footer__link">Ana Sayfa</a>
+              <a href="/about.html" class="footer__link">Hakkımızda</a>
+              <a href="/gunes-enerjisi.html" class="footer__link">Güneş Enerjisi</a>
+              <a href="/guvenlik-sistemleri.html" class="footer__link">Güvenlik Sistemleri</a>
+              <a href="/muhendislik.html" class="footer__link">Mühendislik</a>
+              <a href="/urunler.html" class="footer__link">Ürünler</a>
+              <a href="/contact.html" class="footer__link">İletişim</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer__heading">Hizmetlerimiz</h4>
+            <div class="footer__links">
+              <a href="/gunes-enerjisi.html" class="footer__link">Güneş Enerjisi Sistemleri</a>
+              <a href="/guvenlik-sistemleri.html" class="footer__link">Güvenlik Sistemleri</a>
+              <a href="/muhendislik.html" class="footer__link">Mühendislik Destekleri</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer__heading">İletişim</h4>
+            <div class="footer__contact-item"><i class="fas fa-map-marker-alt"></i><a href="https://www.google.com/maps/search/?api=1&amp;query=Ortaca%2C%20Mu%C4%9Fla" class="footer__link" target="_blank" rel="noopener">Ortaca, Muğla</a></div>
+            <div class="footer__contact-item"><i class="fas fa-phone"></i><span><a href="tel:+905436194898" class="footer__link">+90 (543) 619 48 98</a><br><a href="tel:+905436398913" class="footer__link">+90 (543) 639 89 13</a></span></div>
+            <div class="footer__contact-item"><i class="fas fa-envelope"></i><a href="mailto:kcktech48@gmail.com?subject=Web%20Sitesi%20-%20Bilgi%20Talebi" class="footer__link">kcktech48@gmail.com</a></div>
+            <div class="footer__contact-item"><i class="fab fa-instagram"></i><a href="https://www.instagram.com/kucukler_muh/" class="footer__link" target="_blank" rel="noopener">@kucukler_muh</a></div>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>&copy; 2025 KCK Tech — Küçükler Mühendislik. Tüm hakları saklıdır.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Buttons — WhatsApp numarası sepet / teklif formu için de buradan okunur (js/cart.js) -->
+    <div class="floating-buttons">
+      <a href="https://wa.me/905436194898?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum.%20Bilgi%20almak%20istiyorum." class="floating-btn floating-btn--whatsapp" aria-label="WhatsApp ile iletişim" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+      <a href="tel:+905436194898" class="floating-btn floating-btn--phone" aria-label="Telefon ile arayın"><i class="fas fa-phone"></i></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Ortaca%2C%20Mu%C4%9Fla" class="floating-btn floating-btn--location" aria-label="Konumumuzu haritada görün" target="_blank" rel="noopener"><i class="fas fa-map-marker-alt"></i></a>
+    </div>
+  </div>
+
+  <script src="/js/theme-toggle.js"></script>
+  <script src="/js/mobile-menu.js"></script>
+  <script src="/js/scroll-animations.js"></script>
+  <script src="/js/vendor/lenis.min.js"></script>
+  <script src="/js/smooth-scroll.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -44,8 +44,9 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 
 ## 5. Teknik
 
-- [ ] **Kullanılmayan kütüphaneler.** GSAP, Lenis, Lottie kurulu ama kullanılmıyor. Ya kullanılacak (yumuşak kaydırma, sayaç animasyonları) ya da kaldırılacak.
+- [x] **Yumuşak kaydırma (Lenis).** Bilgisayarda tekerlek/touchpad kaydırması ataletle akıyor, anchor linkleri de yumuşak (`js/smooth-scroll.js`, `js/vendor/lenis.min.js`). Telefonda ve "hareketi azalt" açıkken kapalı.
+- [ ] **Kullanılmayan kütüphaneler.** GSAP ve Lottie kurulu ama kullanılmıyor. Ya kullanılacak (sayaç/giriş animasyonları) ya da kaldırılacak.
 - [ ] **SEO.** Hizmet verilen ilçeler (Dalaman, Köyceğiz, Fethiye, Dalyan…) için içerik; sosyal medya önizleme görselleri (`og:image`) kontrol edilecek.
-- [ ] **404 sayfası** yok, eklenecek.
+- [x] **404 sayfası** eklendi (`404.html`, `css/pages/notfound.css`). İçindeki tüm yollar kökten (`/css/...`) olduğu için iç içe adreslerde de düzgün açılır. Site bir alt klasörde yayınlanırsa (ör. `kullanici.github.io/SolarEnergy/`) bu yollar güncellenmeli. Apache hostingler için `.htaccess` var.
 - [ ] **Prettier ile kod biçimlendirme.** `npm run format` (ayrı bir commit olarak).
 - [ ] `img/logo.svg` kullanılmıyorsa silinecek (geri alınan logo denemesinden kalmış olabilir).
