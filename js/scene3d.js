@@ -59,14 +59,24 @@ const SHOTS = {
 /* Kaydırırken kameranın hedefe yetişme hızı — küçük = daha ağır, sinematik (eski değer 3) */
 const SCROLL_FOLLOW = 1.1;
 
+/* ---- Kamera rotası — tüm sayfalar bu sırayı izler ----
+   1. genel bakış
+   2. yakın geçiş, maketin önünden SOLDAN SAĞA: ev → paneller → atölye → ahır/karavan
+   3. geri çekilip uzaktan SAĞDAN SOLA dönüş: gün batımı → kuşbakışı → alçak açı
+   Yakın ve uzak geçiş farklı mesafede olduğu için kamera aynı yerden iki kez geçmez.
+   Bir sayfa rotadaki açıların istediğini seçebilir ama SIRAYI bozamaz ve bir açıyı tekrar kullanamaz;
+   kurala uymayan satır atlanır ve konsola uyarı yazılır. */
+const ROUTE = ['overview', 'houseLit', 'panels', 'solar', 'house', 'printer', 'web', 'workshop',
+  'poleCam', 'barn', 'caravan', 'sunset', 'aerial', 'low'];
+
 /* ---- Sayfa senaryoları: [açı, saat] — <main> içindeki her <section> için bir satır, null = atla ---- */
 const PAGES = {
-  home:        [['overview', 0.04], null, ['solar', 0.28], ['workshop', 0.45], ['overview', 0.52], ['aerial', 0.6], ['barn', 0.84], ['sunset', 0.9], ['low', 0.96]],
-  solar:       [['houseLit', 0.12], ['panels', 0.28], ['solar', 0.42], ['overview', 0.6], ['aerial', 0.67], ['sunset', 0.74]],
-  camera:      [['poleCam', 0.9], ['barn', 0.9], ['caravan', 0.95], ['overview', 0.97], ['aerial', 0.98], ['low', 1]],
-  engineering: [['printer', 0.6], ['web', 0.62], ['workshop', 0.66], ['overview', 0.7], ['aerial', 0.74], ['workshop', 0.76], ['sunset', 0.78]],
+  home:        [['overview', 0.04], null, ['solar', 0.28], ['workshop', 0.45], ['barn', 0.6], ['caravan', 0.7], ['sunset', 0.84], ['aerial', 0.9], ['low', 0.96]],
+  solar:       [['houseLit', 0.12], ['panels', 0.28], ['solar', 0.42], ['sunset', 0.6], ['aerial', 0.67], ['low', 0.74]],
+  camera:      [['poleCam', 0.9], ['barn', 0.9], ['caravan', 0.95], ['sunset', 0.97], ['aerial', 0.98], ['low', 1]],
+  engineering: [['printer', 0.6], ['web', 0.62], ['workshop', 0.66], ['sunset', 0.7], ['aerial', 0.74], ['low', 0.78], null],
   about:       [['overview', 0.1], ['solar', 0.3], ['workshop', 0.5], ['barn', 0.82], ['sunset', 0.9], ['low', 0.95]],
-  contact:     [['sunset', 0.72], ['overview', 0.76], ['aerial', 0.8]]
+  contact:     [['sunset', 0.72], ['aerial', 0.78], ['low', 0.82]]
 };
 
 /* Açılış turu yapılan sayfalar
@@ -178,7 +188,9 @@ async function start() {
       LOW ? null : import(ADDON('postprocessing/EffectComposer.js')),
       LOW ? null : import(ADDON('postprocessing/RenderPass.js')),
       LOW ? null : import(ADDON('postprocessing/UnrealBloomPass.js')),
-      LOW ? null : import(ADDON('postprocessing/OutputPass.js'))
+      LOW ? null : import(ADDON('postprocessing/OutputPass.js')),
+      /* Ortam kapatması (AO): nesnelerin birleştiği köşelerde yumuşak gölge — gerçekçiliğin anahtarı */
+      LOW ? null : import(ADDON('postprocessing/GTAOPass.js')).catch(function () { return null; })
     ]);
     A.RoomEnvironment = mods[0].RoomEnvironment;
     if (mods[1]) {
@@ -186,6 +198,7 @@ async function start() {
       A.RenderPass = mods[2].RenderPass;
       A.UnrealBloomPass = mods[3].UnrealBloomPass;
       A.OutputPass = mods[4].OutputPass;
+      A.GTAOPass = mods[5] && mods[5].GTAOPass;
     }
   } catch (e) {
     console.warn('[scene3d] Efekt eklentileri yüklenemedi, sade kalite kullanılıyor.', e);
@@ -244,16 +257,54 @@ function boot(THREE, A) {
   }
 
   /* Parlama (bloom) + kenar yumuşatma (MSAA) — sadece masaüstü */
-  let composer = null, bloomPass = null;
+  let composer = null, bloomPass = null, aoPass = null, gradePass = null;
   if (A.EffectComposer) {
     try {
       const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
       composer = new A.EffectComposer(renderer, rt);
       composer.addPass(new A.RenderPass(scene, camera));
+      /* Ortam kapatması — duvar dipleri, çatı altı, ağaç gövdeleri yere "oturur" */
+      if (A.GTAOPass) {
+        try {
+          aoPass = new A.GTAOPass(scene, camera, 1, 1, undefined,
+            { radius: 0.9, distanceExponent: 1.2, thickness: 1.2, scale: 1, samples: 12 },
+            { lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+          aoPass.blendIntensity = 0.85;
+          /* yarım çözünürlükte hesaplanır (AO yumuşak bir efekt, fark edilmez; maliyet ~1/4) */
+          const aoSetSize = aoPass.setSize.bind(aoPass);
+          aoPass.setSize = function (w, h) { aoSetSize(Math.max(1, Math.round(w / 2)), Math.max(1, Math.round(h / 2))); };
+          /* Kapalı başlar: cihaz yeterince hızlıysa checkPerf açar → ilk izlenim hiç takılmaz */
+          aoPass.enabled = FORCE_HQ;
+          composer.addPass(aoPass);
+        } catch (e) { aoPass = null; }
+      }
       /* eşik yüksek: sadece gerçekten ışık saçan şeyler (pencere, kıvılcım, güneş, ekran) parlar */
       bloomPass = new A.UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.5, 0.97);
       composer.addPass(bloomPass);
-      composer.addPass(new A.OutputPass());
+      /* Sinematik renk: hafif kontrast eğrisi, kenar karartma (vignette) ve ince film greni.
+         Ayrı bir geçiş yerine son geçişin (OutputPass) içine eklenir → ek maliyeti yok denecek kadar az. */
+      const outPass = new A.OutputPass();
+      try {
+        const om = outPass.material;
+        om.uniforms.gTime = { value: 0 };
+        om.uniforms.gRes = { value: new THREE.Vector2(1, 1) };
+        const fs = om.fragmentShader, end = fs.lastIndexOf('}');
+        if (end > 0 && fs.indexOf('varying vec2 vUv;') >= 0) {
+          /* uniform'lar precision satırından sonra gelmeli → vUv bildiriminin arkasına eklenir */
+          om.fragmentShader = fs.slice(0, end).replace('varying vec2 vUv;', 'varying vec2 vUv;\nuniform float gTime; uniform vec2 gRes;') + [
+            '  vec3 gc = clamp(gl_FragColor.rgb, 0.0, 1.0);',
+            '  gc = mix(gc, gc * gc * (3.0 - 2.0 * gc), 0.16);',
+            '  gc = mix(vec3(dot(gc, vec3(0.2126, 0.7152, 0.0722))), gc, 1.07);',
+            '  vec2 gq = vUv - 0.5; gq.x *= gRes.x / gRes.y;',
+            '  gc *= mix(0.84, 1.0, smoothstep(1.1, 0.35, length(gq)));',
+            '  float gn = fract(sin(dot(floor(vUv * gRes) + fract(gTime * 7.0) * 61.0, vec2(12.9898, 78.233))) * 43758.5453);',
+            '  gl_FragColor.rgb = clamp(gc + (gn - 0.5) * 0.022, 0.0, 1.0);',
+            '}'
+          ].join('\n');
+          gradePass = { uniforms: { time: om.uniforms.gTime, res: om.uniforms.gRes } };
+        }
+      } catch (e) { gradePass = null; }
+      composer.addPass(outPass);
     } catch (e) { composer = null; }
   }
   function draw() {
@@ -350,14 +401,116 @@ function boot(THREE, A) {
     return t;
   }
 
+  /* Kodla boyanan doku: fn(g, rnd, w, h) canvas'a çizer. Aynı doku kabartma (bumpMap) olarak da kullanılabilir */
+  function paintTexture(w, h, fn, rx, ry) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    let seed = 987654;
+    const rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    fn(g, rnd, w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(rx || 1, ry || 1);
+    t.anisotropy = 8;
+    return t;
+  }
+  function speckle(g, rnd, w, h, n, colors, rMax, alpha) {
+    for (let i = 0; i < n; i++) {
+      g.globalAlpha = alpha * (0.3 + rnd() * 0.7);
+      g.fillStyle = colors[Math.floor(rnd() * colors.length)];
+      const r = 0.5 + rnd() * rMax;
+      g.fillRect(rnd() * w, rnd() * h, r, r);
+    }
+    g.globalAlpha = 1;
+  }
+
+  /* Sıva: ince tanecik + dipte toprak/yağmur lekesi (UV'de v = 0 duvarın dibi) */
+  const plasterTex = paintTexture(256, 256, function (g, rnd, w, h) {
+    g.fillStyle = '#efe7d6'; g.fillRect(0, 0, w, h);
+    speckle(g, rnd, w, h, 9000, ['#e2d8c4', '#f7f1e4', '#d9cfba'], 1.6, 0.5);
+    for (let i = 0; i < 40; i++) {           /* yağmur izi */
+      g.globalAlpha = 0.04 + rnd() * 0.05;
+      g.fillStyle = '#9b8b70';
+      g.fillRect(rnd() * w, rnd() * h * 0.4, 1 + rnd() * 3, 20 + rnd() * 90);
+    }
+    const gr = g.createLinearGradient(0, h, 0, h * 0.72);
+    gr.addColorStop(0, 'rgba(110, 88, 60, 0.55)');
+    gr.addColorStop(1, 'rgba(110, 88, 60, 0)');
+    g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(0, h * 0.7, w, h * 0.3);
+  });
+
+  /* Kiremit: sıralar (u yönünde) + tek tek kiremitler (v yönünde), her sıranın altı gölgeli */
+  const tileTex = paintTexture(256, 256, function (g, rnd, w, h) {
+    const rows = 8, cols = 8, rw = w / rows, ch = h / cols;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const off = (r % 2) * ch / 2;
+        const shade = 0.85 + rnd() * 0.3;
+        g.fillStyle = 'rgb(' + Math.round(158 * shade) + ',' + Math.round(70 * shade) + ',' + Math.round(48 * shade) + ')';
+        g.fillRect(r * rw, c * ch + off - ch, rw, ch);
+        g.fillRect(r * rw, c * ch + off, rw, ch);
+        const gr = g.createLinearGradient(r * rw, 0, (r + 1) * rw, 0);
+        gr.addColorStop(0, 'rgba(40, 14, 8, 0.55)');
+        gr.addColorStop(0.18, 'rgba(40, 14, 8, 0)');
+        gr.addColorStop(0.5, 'rgba(255, 220, 190, 0.12)');
+        gr.addColorStop(0.82, 'rgba(40, 14, 8, 0)');
+        gr.addColorStop(1, 'rgba(40, 14, 8, 0.55)');
+        g.fillStyle = gr; g.fillRect(r * rw, c * ch + off, rw, ch);
+        g.fillStyle = 'rgba(40, 14, 8, 0.45)'; g.fillRect(r * rw, c * ch + off, rw, 1.5);
+      }
+    }
+    speckle(g, rnd, w, h, 3000, ['#5a2a1a', '#c98a62', '#3a3020'], 1.5, 0.35);
+  }, 0.42, 0.42);
+
+  /* Ahır tahtası: dikey tahtalar, aralarda koyu derz, damar ve düğümler */
+  const plankTex = paintTexture(256, 256, function (g, rnd, w, h) {
+    const n = 8, pw = w / n;
+    for (let i = 0; i < n; i++) {
+      const s = 0.8 + rnd() * 0.35;
+      g.fillStyle = 'rgb(' + Math.round(128 * s) + ',' + Math.round(84 * s) + ',' + Math.round(54 * s) + ')';
+      g.fillRect(i * pw, 0, pw, h);
+      for (let k = 0; k < 14; k++) {
+        g.globalAlpha = 0.12 + rnd() * 0.15;
+        g.fillStyle = rnd() > 0.5 ? '#3d2516' : '#a8774f';
+        g.fillRect(i * pw + rnd() * pw, 0, 1, h);
+      }
+      g.globalAlpha = 0.5; g.fillStyle = '#2a170c';
+      g.beginPath(); g.ellipse(i * pw + rnd() * pw, rnd() * h, 2 + rnd() * 2, 4 + rnd() * 4, 0, 0, 6.29); g.fill();
+      g.globalAlpha = 1; g.fillStyle = '#1e120a'; g.fillRect(i * pw, 0, 2, h);
+    }
+    const gr = g.createLinearGradient(0, h, 0, h * 0.75);
+    gr.addColorStop(0, 'rgba(30, 20, 10, 0.5)'); gr.addColorStop(1, 'rgba(30, 20, 10, 0)');
+    g.fillStyle = gr; g.fillRect(0, h * 0.75, w, h * 0.25);
+  });
+
+  /* Oluklu sac çatı: eğim boyunca dalgalar + pas lekeleri */
+  const tinTex = paintTexture(256, 256, function (g, rnd, w, h) {
+    for (let y = 0; y < h; y++) {
+      const v = 0.5 + 0.5 * Math.sin(y / h * Math.PI * 2 * 16);
+      const c = Math.round(118 + v * 50);
+      g.fillStyle = 'rgb(' + c + ',' + (c + 6) + ',' + (c + 12) + ')';
+      g.fillRect(0, y, w, 1);
+    }
+    for (let i = 0; i < 26; i++) {
+      g.globalAlpha = 0.08 + rnd() * 0.14;
+      g.fillStyle = rnd() > 0.4 ? '#7a4a28' : '#4a4f55';
+      g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 6 + rnd() * 24, 4 + rnd() * 14, 0, 0, 6.29); g.fill();
+    }
+    g.globalAlpha = 1;
+  }, 0.35, 0.35);
+
   const M = {
     grass: mat('#ffffff', { map: noiseTexture('#84874a', ['#929452', '#777b41', '#9c9a5a', '#6f793c', '#a69f63'], 5000, 1, 4, 0.4, 0.7, 12, 8) }),
     soil: mat('#ffffff', { map: noiseTexture('#6b4b33', ['#5c3f2a', '#7a573c', '#4f3524'], 600, 3, 16, 0.5, 0.3, 8, 1,
       [[0.22, '#58402c'], [0.5, '#7d5a3e'], [0.78, '#4d3423']]) }),
     rock: mat('#ffffff', { map: noiseTexture('#4a3c32', ['#3f332b', '#5a4a3c', '#625549'], 700, 2, 12, 0.6, 0.6, 8, 1) }),
     path: mat('#ffffff', { map: noiseTexture('#c9b48a', ['#b8a277', '#d8c69e', '#a99268'], 1200, 1, 4, 0.6, 1, 8, 1) }),
-    wall: mat('#ece4d4'),
-    tile: mat('#9a4430', { roughness: 0.7 }),
+    wall: mat('#ffffff', { map: plasterTex, bumpMap: plasterTex, bumpScale: 0.6, roughness: 0.92 }),
+    tile: mat('#ffffff', { map: tileTex, bumpMap: tileTex, bumpScale: 2.2, roughness: 0.75 }),
+    barnWood: mat('#ffffff', { map: plankTex, bumpMap: plankTex, bumpScale: 1.2, roughness: 0.9 }),
+    tin: mat('#ffffff', { map: tinTex, bumpMap: tinTex, bumpScale: 1.6, metalness: 0.45, roughness: 0.5 }),
     wood: mat('#7a5236'),
     darkWood: mat('#4a3020'),
     metal: mat('#b9c2cc', { metalness: 0.6, roughness: 0.4 }),
@@ -419,7 +572,8 @@ function boot(THREE, A) {
   house.position.set(-9, 0, 4);
   world.add(house);
   addBox(house, [5, 2.8, 4], [0, 0, 0], M.wall);
-  const roof = gableRoof(house, 5, 4, 1.5, 0.3, [0, 2.8, 0], M.tile);
+  /* [kalkan duvarı (üçgen uçlar), kiremit (eğimli yüzler)] */
+  const roof = gableRoof(house, 5, 4, 1.5, 0.3, [0, 2.8, 0], [M.wall, M.tile]);
   addBox(house, [0.8, 1.5, 0.06], [0.6, 0, 2.02], M.darkWood);
   addBox(house, [0.9, 0.75, 0.06], [-1.4, 1.2, 2.02], M.houseWindow);
   addBox(house, [0.9, 0.75, 0.06], [1.8, 1.2, 2.02], M.houseWindow);
@@ -559,8 +713,8 @@ function boot(THREE, A) {
   const barn = new THREE.Group();
   barn.position.set(9, 0, -5);
   world.add(barn);
-  addBox(barn, [6, 3.2, 4.5], [0, 0, 0], M.wood);
-  gableRoof(barn, 6, 4.5, 1.8, 0.3, [0, 3.2, 0], M.steel);
+  addBox(barn, [6, 3.2, 4.5], [0, 0, 0], M.barnWood);
+  gableRoof(barn, 6, 4.5, 1.8, 0.3, [0, 3.2, 0], [M.barnWood, M.tin]);
   addBox(barn, [2.2, 2.4, 0.06], [0, 0, 2.27], M.darkWood);
   addBox(barn, [0.8, 0.6, 0.06], [-2.1, 1.9, 2.27], M.window);
   const dome = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.glass);
@@ -960,20 +1114,192 @@ function boot(THREE, A) {
   webLight.position.set(2.25, 2.3, 0);
   shop.add(webLight);
 
-  /* ---- Ağaçlar: arka kenarda kavaklar, aralarda yuvarlak ağaçlar ---- */
+  /* ---- Ağaçlar: arka kenarda servi sırası, aralarda zeytin ağaçları ----
+     Yapraklar "öbek" (blob) kümeleriyle yapılır: girintili çıkıntılı, yumuşak ışıklı taç.
+     Her taç rüzgârda hafifçe salınır (treeSway). */
+  function blobGeo(seed) {
+    const g = new THREE.IcosahedronGeometry(1, 1);   /* 80 üçgen — yumuşak normallerle yeterince yuvarlak */
+    const p = g.attributes.position, nrm = g.attributes.normal;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      /* konuma bağlı gürültü: aynı köşe her yüzde aynı yere gider → çatlak oluşmaz */
+      const d = 1 + 0.16 * Math.sin(3.1 * x + 1.7 * y + seed) * Math.sin(2.3 * z + 0.9 * x + seed * 2)
+        + 0.07 * Math.sin(7.3 * x + 5.1 * z - 4.2 * y + seed * 3);
+      p.setXYZ(i, x * d, y * d, z * d);
+      nrm.setXYZ(i, x, y, z);               /* yumuşak, küre benzeri ışık */
+    }
+    return g;
+  }
+  const blobs = [blobGeo(1.3), blobGeo(4.7), blobGeo(8.1)];
+  /* Öbeklerin renkleri (köşe rengi olarak işlenir) */
+  const cypressMats = [{ color: new THREE.Color('#2f4a24') }, { color: new THREE.Color('#3a5a2a') }, { color: new THREE.Color('#27401f') }];
+  const oliveMats = [{ color: new THREE.Color('#6f7d4c') }, { color: new THREE.Color('#7f8c5a') }, { color: new THREE.Color('#5d6b40') }];
+  const leafMat = mat('#ffffff', { vertexColors: true, roughness: 0.95 });
+  const bark = mat('#5a4636', { roughness: 1 });
+  const treeSway = [];
+  /* Bir tacın tüm öbeklerini TEK geometride birleştirir: ağaç başına 1 çizim çağrısı (önceden ~13) */
+  function bakeCrown(tmp) {
+    tmp.updateMatrixWorld(true);
+    const P = [], N = [], C = [], v = new THREE.Vector3(), nm = new THREE.Matrix3();
+    tmp.children.forEach(function (m) {
+      nm.getNormalMatrix(m.matrix);
+      const p = m.geometry.attributes.position, n = m.geometry.attributes.normal, c = m.material.color;
+      for (let i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i).applyMatrix4(m.matrix); P.push(v.x, v.y, v.z);
+        v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z);
+        C.push(c.r, c.g, c.b);
+      }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+    g.computeBoundingSphere();
+    return new THREE.Mesh(g, leafMat);
+  }
+
+  /* Servi: ince uzun sütun — aşağıdan yukarı daralan öbekler */
   [-16.5, -13.5, -10.5, -7.5, -4.5, -1.5, 14.5, 16.5].forEach(function (x, i) {
     const z = -11.8 + (i % 2) * 0.6;
-    addCyl(world, 0.12, 0.8, [x, 0, z], M.wood, 6);
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.75, 4.6 + (i % 3) * 0.6, 7), M.leaf);
-    cone.position.set(x, 0.8 + 2.3 + (i % 3) * 0.3, z);
-    world.add(cone);
+    const H = 4.6 + (i % 3) * 0.7;
+    addCyl(world, 0.1, 0.7, [x, 0, z], bark, 6);
+    const crown = new THREE.Group();
+    crown.position.set(x, 0.4, z);
+    const tmp = new THREE.Group();
+    const n = 13, step = (H - 0.9) / (n - 1);
+    for (let k = 0; k < n; k++) {
+      const f = k / (n - 1);
+      /* iğ biçimi: altta dolgun, ortada en geniş, uca doğru sivri — öbekler birbirine karışır */
+      const r = 0.68 * Math.sin(Math.PI * (0.18 + f * 0.8)) * (0.92 + ((i * 7 + k * 3) % 5) * 0.03) + 0.08;
+      const b = new THREE.Mesh(blobs[(i + k) % 3], cypressMats[(i + k) % 3]);
+      b.scale.set(r, Math.max(r * 1.3, step * 1.4), r);
+      b.position.set(Math.sin(k * 2.4 + i) * 0.06, 0.6 + f * (H - 0.9), Math.cos(k * 2.4 + i) * 0.06);
+      b.rotation.y = k * 1.3;
+      tmp.add(b);
+    }
+    crown.add(bakeCrown(tmp));
+    world.add(crown);
+    treeSway.push({ g: crown, ph: i * 1.7, amp: 0.022 });
   });
+
+  /* Zeytin: kısa, eğri gövde + geniş, gümüşi-yeşil, düzensiz taç */
   [[-16, 7], [-15.5, -1.5], [15.5, 9], [0.5, -9.5], [16, -5]].forEach(function (p, i) {
-    addCyl(world, 0.12, 0.9, [p[0], 0, p[1]], M.wood, 6);
-    const top = new THREE.Mesh(new THREE.IcosahedronGeometry(1 + (i % 2) * 0.3, 0), M.leaf2);
-    top.position.set(p[0], 1.9, p[1]);
-    world.add(top);
+    const s = 1 + (i % 2) * 0.25;
+    const trunk = addCyl(world, 0.14, 1.2 * s, [p[0], 0, p[1]], bark, 7);
+    trunk.rotation.z = 0.12 * (i % 2 ? 1 : -1);
+    const crown = new THREE.Group();
+    crown.position.set(p[0] + 0.1 * (i % 2 ? -1 : 1), 1.25 * s, p[1]);
+    const tmp = new THREE.Group();
+    for (let k = 0; k < 7; k++) {
+      const a = k * 2.39 + i;
+      const rr = k === 0 ? 0 : 0.55 * s;
+      const b = new THREE.Mesh(blobs[(i + k) % 3], oliveMats[(i + k) % 3]);
+      const r = (k === 0 ? 0.85 : 0.55 + (k % 3) * 0.08) * s;
+      b.scale.set(r, r * 0.72, r);
+      b.position.set(Math.cos(a) * rr, 0.55 * s + (k % 2) * 0.25 * s, Math.sin(a) * rr);
+      b.rotation.y = a;
+      tmp.add(b);
+    }
+    crown.add(bakeCrown(tmp));
+    world.add(crown);
+    treeSway.push({ g: crown, ph: i * 2.3 + 0.5, amp: 0.035 });
   });
+
+  /* ---- Çim: rüzgârda dalgalanan binlerce çim öbeği (tek InstancedMesh, tek çizim çağrısı) ----
+     Rüzgâr ekran kartında hesaplanır (vertex shader) → işlemciye yük bindirmez. */
+  const grassTime = { value: 0 };
+  let grassMesh = null;
+  (function () {
+    /* Sayı tümleşik ekran kartlarında ölçülerek seçildi; zayıf cihazda checkPerf yarıya indirir */
+    const N = LOW ? (isSmall ? 7000 : 10000) : 22000;
+    /* Bir öbek = 3 yaprak; her yaprak 3 üçgen (taban → orta → uç), uçlar dışa doğru eğik */
+    const pos = [], hgt = [], col = [];
+    const base = new THREE.Color('#4b5627'), tip = new THREE.Color('#a4ad5e'), cc = new THREE.Color();
+    for (let b = 0; b < 3; b++) {
+      const ang = b * 1.047 + (b % 2) * 0.3;
+      const dx = Math.cos(ang), dz = Math.sin(ang), px = -dz, pz = dx;
+      const ox = dx * 0.03, oz = dz * 0.03, w = 0.03, lean = 0.12 + (b % 2) * 0.08;
+      const v = [
+        [ox - px * w, 0, oz - pz * w], [ox + px * w, 0, oz + pz * w],
+        [ox + dx * lean * 0.35 + px * w * 0.6, 0.5, oz + dz * lean * 0.35 + pz * w * 0.6],
+        [ox + dx * lean * 0.35 - px * w * 0.6, 0.5, oz + dz * lean * 0.35 - pz * w * 0.6],
+        [ox + dx * lean, 1, oz + dz * lean]
+      ];
+      [[0, 1, 2], [0, 2, 3], [3, 2, 4]].forEach(function (tri) {
+        tri.forEach(function (k) {
+          pos.push(v[k][0], v[k][1], v[k][2]);
+          hgt.push(v[k][1]);
+          cc.copy(base).lerp(tip, Math.pow(v[k][1], 1.3));
+          col.push(cc.r, cc.g, cc.b);
+        });
+      });
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('aH', new THREE.Float32BufferAttribute(hgt, 1));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const nrm = new Float32Array(pos.length);
+    for (let i = 1; i < nrm.length; i += 3) nrm[i] = 1;   /* normal yukarı: zeminle aynı ışığı alır */
+    geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+
+    const gm = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    gm.onBeforeCompile = function (sh) {
+      sh.uniforms.uTime = grassTime;
+      sh.vertexShader = 'uniform float uTime;\nattribute float aH;\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+        '#include <begin_vertex>',
+        'vec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);',
+        'float w1 = sin(uTime * 1.9 + ip.x * 0.55 + ip.z * 0.35);',
+        'float w2 = sin(uTime * 0.75 + ip.x * 0.11 - ip.z * 0.17);',
+        'float gust = smoothstep(-0.3, 1.0, sin(uTime * 0.42 - ip.x * 0.09 + ip.z * 0.05));',
+        'float amt = aH * aH * (0.05 + 0.2 * gust) * (0.7 + 0.35 * w1 + 0.25 * w2);',
+        'vec3 wd = vec3(amt, 0.0, amt * 0.35);',
+        'float s2 = dot(instanceMatrix[0].xyz, instanceMatrix[0].xyz);',
+        'transformed += (wd * mat3(instanceMatrix)) / s2;',
+        'transformed.y -= amt * amt * 2.0;'
+      ].join('\n'));
+      /* çift yüzlü yaprağın arka yüzü kararmasın */
+      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>',
+        '#include <normal_fragment_begin>\nnormal = normalize( vNormal );');
+    };
+
+    const free = function (x, z) {
+      if (x > -12 && x < -6 && z > 1.5 && z < 6.5) return false;         /* ev */
+      if (x > -13 && x < 11 && z > 0.25 && z < 1.75) return false;       /* patika */
+      if (x > 4.25 && x < 5.75 && z > 1.5 && z < 7.3) return false;      /* atölye patikası */
+      if (x > -6.15 && x < -5.05 && z > 5 && z < 5.85) return false;     /* inverter */
+      if (x > 5.7 && x < 12.3 && z > -7.6 && z < -2.4) return false;     /* ahır */
+      if (x > 0.3 && x < 9.7 && z > 6 && z < 10) return false;           /* atölye */
+      if ((x - 13) * (x - 13) + (z - 3) * (z - 3) < 5.3) return false;   /* karavan */
+      return true;
+    };
+    const grass = new THREE.InstancedMesh(geo, gm, N);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3();
+    const yAxis = new THREE.Vector3(0, 1, 0), tint = new THREE.Color();
+    let seed = 424242;
+    const rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    let n = 0, guard = 0;
+    while (n < N && guard++ < N * 3) {
+      const x = -17.9 + rnd() * 35.8, z = -12.9 + rnd() * 25.8;
+      if (!free(x, z)) continue;
+      /* öbekleşme: bazı yerler gür ve uzun, bazı yerler seyrek ve kısa */
+      const patch = 0.7 + 0.35 * Math.sin(x * 0.47 + 1.3) * Math.cos(z * 0.41 - 0.7) + 0.15 * Math.sin(x * 1.7 + z * 1.3);
+      if (rnd() > 0.35 + patch * 0.6) continue;
+      const sxz = 0.8 + rnd() * 0.6, sy = 0.36 * (0.55 + rnd() * 0.7) * Math.max(0.4, patch);
+      q.setFromAxisAngle(yAxis, rnd() * 6.283);
+      m4.compose(pv.set(x, 0, z), q, sv.set(sxz, sy, sxz));
+      grass.setMatrixAt(n, m4);
+      tint.setRGB(0.85 + rnd() * 0.25, 0.88 + rnd() * 0.2, 0.75 + rnd() * 0.2);
+      grass.setColorAt(n, tint);
+      n++;
+    }
+    grass.count = n;
+    grass.receiveShadow = !LOW;
+    grass.castShadow = false;
+    grass.userData.noShadow = true;
+    grass.frustumCulled = false;
+    world.add(grass);
+    grassMesh = grass;
+  })();
 
   /* ---- Koyunlar: çitin içinde otlayan küçük sürü ---- */
   const woolMat = mat('#f1ede4', { roughness: 0.95, flatShading: true });
@@ -1016,8 +1342,9 @@ function boot(THREE, A) {
   });
 
   /* Gölge ayarları — tüm katı nesneler */
+  const isStd = function (m) { return Array.isArray(m) ? m.some(isStd) : !!(m && m.isMeshStandardMaterial); };
   world.traverse(function (o) {
-    if (o.isMesh && o.material && o.material.isMeshStandardMaterial) {
+    if (o.isMesh && !o.userData.noShadow && isStd(o.material)) {
       o.castShadow = true;
       o.receiveShadow = true;
     }
@@ -1027,7 +1354,10 @@ function boot(THREE, A) {
   /* Ortam yansıması alan malzemeler — şiddeti günün saatine göre ayarlanır */
   const envMats = [];
   world.traverse(function (o) {
-    if (o.isMesh && o.material && o.material.isMeshStandardMaterial && envMats.indexOf(o.material) < 0) envMats.push(o.material);
+    if (!o.isMesh || !o.material) return;
+    [].concat(o.material).forEach(function (m) {
+      if (m.isMeshStandardMaterial && envMats.indexOf(m) < 0) envMats.push(m);
+    });
   });
   let lastEnv = -1;
 
@@ -1081,6 +1411,39 @@ function boot(THREE, A) {
   });
   world.add(new THREE.Points(sparkGeo, sparkMat));
 
+  /* ---- Kuşlar: gündüz arazinin üstünde süzülen küçük sürü ---- */
+  const birdMat = new THREE.MeshBasicMaterial({ color: '#2a2725', side: THREE.DoubleSide, transparent: true, opacity: 1 });
+  const wingGeo = new THREE.BufferGeometry();
+  wingGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.13, 0, 0, -0.08, 0.5, 0, -0.06], 3));
+  const birds = [];
+  for (let i = 0; i < (LOW ? 4 : 7); i++) {
+    const g = new THREE.Group();
+    const l = new THREE.Mesh(wingGeo, birdMat), r = new THREE.Mesh(wingGeo, birdMat);
+    r.scale.x = -1;
+    g.add(l, r);
+    g.scale.setScalar(0.9 + (i % 3) * 0.15);
+    world.add(g);
+    birds.push({ g: g, l: l, r: r, ph: i * 0.23, rad: 15 + (i % 3) * 1.4, h: 11 + (i % 4) * 0.8, fl: i * 1.9 });
+  }
+
+  /* ---- Ateş böcekleri: gece çimenlerin üstünde yanıp sönen ışıklar ---- */
+  const FLY_N = LOW ? 30 : 70;
+  const flyBase = [], flyPos = new Float32Array(FLY_N * 3), flyCol = new Float32Array(FLY_N * 3);
+  for (let i = 0; i < FLY_N; i++) {
+    const a = i * 2.399, rr = 4 + (i * 37 % 100) / 100 * 12;
+    flyBase.push([Math.cos(a) * rr * 1.3, 0.35 + (i * 53 % 100) / 100 * 1.4, Math.sin(a) * rr * 0.8, i * 0.77]);
+  }
+  const flyGeo = new THREE.BufferGeometry();
+  flyGeo.setAttribute('position', new THREE.BufferAttribute(flyPos, 3));
+  flyGeo.setAttribute('color', new THREE.BufferAttribute(flyCol, 3));
+  const flies = new THREE.Points(flyGeo, new THREE.PointsMaterial({
+    size: 0.22, map: glow, vertexColors: true, transparent: true, depthWrite: false,
+    blending: THREE.AdditiveBlending, toneMapped: false
+  }));
+  flies.frustumCulled = false;
+  flies.visible = false;
+  world.add(flies);
+
   /* ---- Gökyüzü ve yıldızlar ---- */
   const skyUniforms = {
     top: { value: new THREE.Color() },
@@ -1106,10 +1469,19 @@ function boot(THREE, A) {
         'void main(){',
         '  vec3 d = normalize(vDir); float h = d.y;',
         '  vec3 col = h > 0.0 ? mix(horizon, top, pow(h, 0.5)) : mix(horizon, bottom, pow(-h, 0.35));',
-        '  float s = max(dot(d, normalize(sunDir)), 0.0);',
-        '  col += sunColor * pow(s, 14.0) * 0.35 * sunVis;',
+        /* ufuk pusu: ufka yaklaştıkça hava daha açık ve puslu */
+        '  float hz = 1.0 - abs(h);',
+        '  col = mix(col, horizon * 1.12, pow(hz, 10.0) * 0.45);',
+        '  vec3 sd = normalize(sunDir);',
+        '  float s = max(dot(d, sd), 0.0);',
+        /* güneş halesi: alçak güneşte (şafak / gün batımı) daha geniş ve sıcak */
+        '  float low = 1.0 - clamp(sd.y * 2.2, 0.0, 1.0);',
+        '  col += sunColor * (pow(s, 5.0) * 0.16 * (0.35 + low) + pow(s, 40.0) * 0.35 + pow(s, 600.0) * 1.4) * sunVis;',
+        /* güneşin olduğu yönde ufuk boyunca turuncu kuşak */
+        '  float az = max(dot(normalize(d.xz + 1e-4), normalize(sd.xz + 1e-4)), 0.0);',
+        '  col += sunColor * pow(az, 4.0) * pow(hz, 7.0) * 0.4 * low * sunVis;',
         '  float disc = smoothstep(0.9990, 0.9995, s) * sunVis;',
-        '  col = mix(col, vec3(1.0, 0.93, 0.78), disc);',
+        '  col = mix(col, vec3(4.0, 3.5, 2.7), disc);',
         '  float m = max(dot(d, normalize(moonDir)), 0.0);',
         '  col += vec3(0.55, 0.62, 0.8) * pow(m, 60.0) * 0.25 * moonVis;',
         '  col = mix(col, vec3(0.86, 0.9, 1.0), smoothstep(0.99955, 0.9998, m) * moonVis);',
@@ -1241,10 +1613,17 @@ function boot(THREE, A) {
      ============================================ */
   const sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
   const steps = [];
+  let lastStop = -1;
   PAGES[pageKey].forEach(function (s, i) {
-    if (s && sections[i] && SHOTS[s[0]]) {
-      steps.push({ el: sections[i], pos: V(SHOTS[s[0]].pos), look: V(SHOTS[s[0]].look), time: s[1] });
+    if (!s || !sections[i] || !SHOTS[s[0]]) return;
+    const stop = ROUTE.indexOf(s[0]);
+    if (stop <= lastStop) {
+      console.warn('scene3d: "' + pageKey + '" sayfasında ' + (i + 1) + '. bölümdeki "' + s[0] +
+        '" açısı rota sırasına uymuyor (tekrar ya da geri dönüş) — atlandı.');
+      return;
     }
+    lastStop = stop;
+    steps.push({ el: sections[i], pos: V(SHOTS[s[0]].pos), look: V(SHOTS[s[0]].look), time: s[1] });
   });
   if (!steps.length) throw new Error('no steps');
   const hero = sections[0];
@@ -1368,6 +1747,7 @@ function boot(THREE, A) {
     vh = window.innerHeight;
     renderer.setSize(vw, vh, false);
     if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(vw, vh); }
+    if (gradePass) gradePass.uniforms.res.value.set(vw * renderer.getPixelRatio(), vh * renderer.getPixelRatio());
     camera.aspect = vw / vh;
     frameShift = -1;
     camera.updateProjectionMatrix();
@@ -1503,6 +1883,47 @@ function boot(THREE, A) {
       s.head.rotation.x = graze * 0.9;
     });
 
+    /* Rüzgâr: çim (ekran kartında) + ağaç taçları — aynı esinti ritmi */
+    grassTime.value = elapsed;
+    const gustT = 0.6 + 0.4 * Math.sin(elapsed * 0.42);
+    for (let i = 0; i < treeSway.length; i++) {
+      const s = treeSway[i];
+      s.g.rotation.z = Math.sin(elapsed * 1.1 + s.ph) * s.amp * gustT + s.amp * 0.4 * gustT;
+      s.g.rotation.x = Math.sin(elapsed * 0.83 + s.ph * 1.3) * s.amp * 0.6;
+    }
+
+    /* Kuşlar: gündüz süzülür, arada kanat çırpar; gece görünmez */
+    const birdVis = state.day * (1 - state.night);
+    for (let i = 0; i < birds.length; i++) {
+      const b = birds[i];
+      b.g.visible = birdVis > 0.05;
+      if (!b.g.visible) continue;
+      const a = elapsed * 0.07 + b.ph;
+      b.g.position.set(-2 + Math.cos(a) * b.rad, b.h + Math.sin(a * 3 + b.fl) * 0.5, -4 + Math.sin(a) * b.rad * 0.7);
+      b.g.rotation.y = Math.atan2(-Math.sin(a), Math.cos(a) * 0.7);   /* uçuş yönüne bak */
+      b.g.rotation.z = 0.25;   /* dönüşe yatık */
+      const flapOn = Math.sin(elapsed * 0.6 + b.fl) > 0.2 ? 1 : 0.15;
+      const fl = Math.sin(elapsed * 11 + b.fl) * 0.6 * flapOn + 0.1;
+      b.l.rotation.z = fl; b.r.rotation.z = -fl;
+    }
+    birdMat.opacity = Math.min(1, birdVis * 2);
+
+    /* Ateş böcekleri: sadece gece; ağır ağır gezinir, yanıp söner */
+    flies.visible = state.night > 0.02;
+    if (flies.visible) {
+      for (let i = 0; i < FLY_N; i++) {
+        const f = flyBase[i], t = elapsed * 0.35 + f[3];
+        flyPos[i * 3] = f[0] + Math.sin(t * 1.3) * 0.8;
+        flyPos[i * 3 + 1] = f[1] + Math.sin(t * 2.1) * 0.25;
+        flyPos[i * 3 + 2] = f[2] + Math.cos(t * 0.9) * 0.8;
+        const pulse = Math.pow(Math.max(0, Math.sin(elapsed * 1.6 + f[3] * 5)), 3) * state.night * 3;
+        flyCol[i * 3] = 1.6 * pulse; flyCol[i * 3 + 1] = 2.2 * pulse; flyCol[i * 3 + 2] = 0.5 * pulse;
+      }
+      flyGeo.attributes.position.needsUpdate = true;
+      flyGeo.attributes.color.needsUpdate = true;
+    }
+    if (gradePass) gradePass.uniforms.time.value = elapsed;
+
     /* Güvenlik kameraları: masaüstünde fareyi takip eder, aksi halde otomatik tarar */
     const kc = 1 - Math.exp(-dt * 5);
     if (finePointer && performance.now() - pointer.moved < 4000) {
@@ -1572,14 +1993,61 @@ function boot(THREE, A) {
 
   /* Otomatik kalite: ilk saniyelerde kare hızı düşükse parlama, gölge ve çözünürlük düşürülür.
      Böylece zayıf bilgisayarlarda site akıcı kalır. (?hq=1 ile kapatılabilir) */
-  let perfFrames = 0, perfTime = 0, perfDone = FORCE_HQ || LOW;
+  let perfFrames = 0, perfTime = 0, perfDone = FORCE_HQ || LOW, aoTrial = false, grassStep = 0, degradeStep = 0;
+  /* Hafifleme adımları: run() bir şey değiştirdiyse true döner */
+  /* Sıra ölçümle belirlendi (tümleşik Intel GPU): MSAA en pahalı ama gözle en az fark edilen;
+     çim ise sahnenin en "gerçek" görünen parçası, o yüzden en son gider. */
+  const DEGRADE = [
+    { name: 'kenar yumuşatma (MSAA) kapatıldı', run: function () {
+      if (!composer || !composer.renderTarget1.samples) return false;
+      [composer.renderTarget1, composer.renderTarget2].forEach(function (rt) { rt.samples = 0; rt.dispose(); });
+      return true;
+    } },
+    { name: 'çözünürlük düşürüldü', run: function () {
+      if (renderer.getPixelRatio() <= 1) return false;
+      renderer.setPixelRatio(1); resize(); return true;
+    } },
+    { name: 'çim seyreltildi', run: function () {
+      if (!grassMesh || grassStep) return false;
+      grassStep = 1; grassMesh.count = Math.floor(grassMesh.count * 0.45); return true;
+    } },
+    { name: 'çim kaldırıldı', run: function () {
+      if (!grassMesh || grassStep > 1) return false;
+      grassStep = 2; grassMesh.visible = false; return true;
+    } }
+  ];
   function checkPerf(realDt) {
     if (perfDone || elapsed < 1.5 || document.hidden) return;
     perfFrames++;
     perfTime += realDt;
     if (perfTime < 3) return;
+    const fps = perfFrames / perfTime;
+    perfFrames = 0; perfTime = 0;
+    /* AO denemesi: açıldıktan sonra kare hızı düştüyse geri kapat, diğer efektler kalır */
+    if (aoTrial) {
+      perfDone = true;
+      if (fps < 45) {
+        aoPass.enabled = false;
+        console.info('[scene3d] Ortam kapatması (AO) bu cihaz için ağır — kapatıldı.');
+      }
+      return;
+    }
+    /* Cihazın payı varsa en pahalı efekti (AO) aç ve 3 sn daha ölç */
+    if (fps >= 55 && aoPass && composer && degradeStep === 0) {
+      aoPass.enabled = true;
+      aoTrial = true;
+      return;
+    }
+    /* Yavaşsa kademeli hafifle — her adımdan sonra 3 sn daha ölçülür, görüntüyü en az bozan adım önce gelir.
+       Hepsi yetmezse en son sade kaliteye geçilir. */
+    if (fps < 40) {
+      while (degradeStep < DEGRADE.length) {
+        const step = DEGRADE[degradeStep++];
+        if (step.run()) { console.info('[scene3d] Kare hızı düşük — ' + step.name + '.'); return; }
+      }
+    }
     perfDone = true;
-    if (perfFrames / perfTime < 40) {
+    if (fps < 40) {
       composer = null;
       sun.castShadow = false;
       renderer.setPixelRatio(1);
@@ -1591,6 +2059,7 @@ function boot(THREE, A) {
   function renderFeed() {
     const c1 = poleCam.cone.visible;
     poleCam.cone.visible = false;   /* tarama ışını kendi görüntüsünü kapatmasın */
+    if (grassMesh) grassMesh.visible = false;   /* küçük monitörde çim fark edilmez — boşuna çizilmesin */
     const au = renderer.shadowMap.autoUpdate;
     renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(feedRT);
@@ -1598,6 +2067,7 @@ function boot(THREE, A) {
     renderer.setRenderTarget(null);
     renderer.shadowMap.autoUpdate = au;
     poleCam.cone.visible = c1;
+    if (grassMesh) grassMesh.visible = grassStep < 2;
   }
 
   /* İlk kare çizildikten sonra 3D stillerini aç ve sahneyi yumuşakça göster */

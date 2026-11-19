@@ -52,16 +52,27 @@ Tur rotası `[saniye, kamera konumu, bakılan nokta]` satırlarından oluşur. B
 |---|---|---|
 | Parlama (bloom) + kenar yumuşatma (MSAA) | Masaüstü | Sadece ışık saçan şeyler parlar (pencere, kıvılcım, enerji akışı, güneş, ekran). Ayar: `UnrealBloomPass(…, güç 0.42, yarıçap 0.5, eşik 0.97)` |
 | Ortam yansıması | Tüm cihazlar | Panel, metal ve camda belirgin. Bir kez hesaplanır |
-| Pus, bulutlar, ay | Tüm cihazlar | Renkleri günün saatine göre değişir |
+| Pus, bulutlar, ay | Tüm cihazlar | Renkleri günün saatine göre değişir. Gökyüzünde ufuk pusu, güneş halesi ve alçak güneşte turuncu ufuk kuşağı var |
 | Zemin dokuları | Tüm cihazlar | Çim, toprak katmanları, kaya, patika canvas ile üretilir |
+| Rüzgârlı çim | Masaüstü 22.000, telefon 7.000 öbek | Tek çizim çağrısı; rüzgâr ekran kartında hesaplanır. Ev, patika, ahır, atölye ve karavanın altında çim çıkmaz (`free()` fonksiyonu) |
+| Ağaçlar | Tüm cihazlar | Arkada servi sırası, aralarda zeytin ağaçları. Taçlar öbeklerden oluşur, ağaç başına tek mesh'e birleştirilir, rüzgârda salınır (`treeSway`) |
+| Malzeme dokuları | Tüm cihazlar | Evde sıva (dipte toprak lekesi) ve kiremit, ahırda tahta ve oluklu sac. Hepsi kabartmalı (bump), kodla çizilir (`plasterTex`, `tileTex`, `plankTex`, `tinTex`) |
+| Kuşlar, ateş böcekleri | Tüm cihazlar | Gündüz arazinin üstünde süzülen kuşlar, gece çimenin üstünde yanıp sönen ateş böcekleri |
+| Renk ayarı | Masaüstü | Hafif kontrast, kenar karartma ve ince film greni. Ayrı geçiş değil, son geçişin (OutputPass) içinde çalışır |
+| Ortam kapatması (AO) | Sadece güçlü masaüstü | Köşelerde ve temas noktalarında yumuşak gölge. Kapalı başlar, cihaz rahatsa açılır (aşağıya bakın) |
 
-**Otomatik kalite:** Masaüstünde ilk saniyelerde kare hızı 40'ın altındaysa parlama, gölgeler ve yüksek çözünürlük kendiliğinden kapanır. Telefonda bu efektlerin eklentileri hiç indirilmez. Test için en yüksek kaliteyi zorlamak isterseniz adrese `?hq=1` ekleyin (örn. `index.html?hq=1`).
+**Otomatik kalite:** Sahne her zaman akıcı başlar. İlk 3 saniyede kare hızı ölçülür:
+- **55 fps ve üstü:** Ortam kapatması (AO) açılır ve 3 saniye daha ölçülür. 45'in altına düşerse AO geri kapanır.
+- **40 fps'in altı:** Görüntüyü en az bozan adımdan başlayarak hafifler, her adımdan sonra yeniden ölçer. Sıra: kenar yumuşatma (MSAA) → çözünürlük → çimi yarıya indir → çimi kaldır. Bunlar da yetmezse en son parlama ve gölgeler kapanır (sade kalite). Sıra `DEGRADE` listesindedir.
+
+Ölçüm (tümleşik Intel UHD, 1440×900): en pahalı efekt AO, ardından MSAA geliyor. Bu bilgisayarda yeni sahne sadece MSAA'yı kapatıp ~50 fps ile tam kalitede çalışıyor (eski sahne ~41 fps idi). Telefonda efekt eklentileri hiç indirilmez. Test için en yüksek kaliteyi zorlamak isterseniz adrese `?hq=1` ekleyin (örn. `index.html?hq=1`). Bu modda AO de açıktır.
 
 ## Değiştirmek için (`js/scene3d.js`)
 
 - **Kamera açıları:** `SHOTS` → `pos` kamera konumu, `look` bakılan nokta.
 - **Hangi bölümde hangi açı ve saat:** `PAGES` → her satır `<main>` içindeki bir `<section>`'a karşılık gelir, sırası aynıdır. `null` o bölümü atlar. Saat değerleri: `0` şafak, `0.3` öğle, `0.72` gün batımı, `1` gece.
   > Bir sayfaya yeni `<section>` eklerseniz `PAGES` listesine de bir satır ekleyin.
+- **Kamera rotası:** `ROUTE` → tüm sayfaların izlediği sabit sıra: genel bakış → maketin önünden soldan sağa yakın geçiş (ev, paneller, atölye, ahır, karavan) → geri çekilip sağdan sola uzak dönüş (gün batımı, kuşbakışı, alçak açı). `PAGES` içinde açılar bu sırayla yazılmalı ve her açı bir sayfada en fazla bir kez geçmeli. Sırayı bozan ya da tekrar eden satır atlanır, tarayıcı konsoluna uyarı düşer.
 - **Gökyüzü ve ışık renkleri:** `SKY`.
 
 ## Değiştirmek için (`css/scene3d.css`)
