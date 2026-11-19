@@ -60,6 +60,15 @@
   transform: translateX(30px);
 }
 
+/* Telefonda yana kayan animasyonlar sayfayı yatay taşırıyordu (sayfa sağa sola oynuyordu).
+   Dar ekranda bunlar da aşağıdan gelir. */
+@media (max-width: 767px) {
+  [data-animate="fade-left"],
+  [data-animate="fade-right"] {
+    transform: translateY(24px);
+  }
+}
+
 /* Küçükten büyüğe — %95 ölçekle başlar */
 [data-animate="scale-up"] {
   transform: scale(0.95);

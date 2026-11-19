@@ -59,6 +59,27 @@
   .stat__number { font-size: var(--fs-5xl); }
 }
 
+/* ---- 768–1199px — Tablet ve küçük laptop: menü sığsın ----
+   6 menü linki + logo + "Teklif Al" bu aralıkta tek satıra sığmıyordu (linkler iki satıra kırılıyordu).
+   Linkler sıkılaşır, "Teklif Al" gizlenir (menüde İletişim ve sağ alttaki butonlar zaten var).
+   768–991px arasında logonun yanındaki yazı da gizlenir, amblem kalır. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .header-cta { display: none; }
+  .nav { gap: 0; }
+  .nav__link {
+    padding: var(--space-2);
+    font-size: 0.8125rem;
+  }
+  .nav__link--active::after {
+    left: var(--space-2);
+    right: var(--space-2);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .logo__text { display: none; }
+}
+
 /* ---- 992px — Masaüstü ---- */
 @media (min-width: 992px) {
   /* Grid'ler — tam sütun sayısı */

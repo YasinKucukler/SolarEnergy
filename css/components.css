@@ -608,6 +608,53 @@
   background-color: #ea4335;
 }
 
+/* ---- Telefonda: alt iletişim çubuğu ----
+   Yuvarlak butonlar dar ekranda yazının ve "Teklif Al" butonunun üstüne biniyordu.
+   768px altında ekranın altına yazılı, tam genişlik bir çubuk olurlar.
+   Yazılar CSS'ten gelir (HTML'e dokunmaya gerek yok); ekran okuyucular aria-label'ı okur.
+   DEĞİŞTİRMEK İÇİN: Çubuk yüksekliği → --mobile-bar-h, yazılar → aşağıdaki content değerleri */
+@media (max-width: 767px) {
+  :root { --mobile-bar-h: 56px; }
+
+  .floating-buttons {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: row;
+    gap: 1px;
+    padding-bottom: env(safe-area-inset-bottom); /* iPhone alt çizgisi */
+    background-color: var(--color-primary);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+  }
+
+  .floating-btn {
+    flex: 1;
+    width: auto;
+    height: var(--mobile-bar-h);
+    gap: var(--space-2);
+    border-radius: 0;
+    box-shadow: none;
+    font-size: var(--fs-lg);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .floating-btn::after {
+    font-family: var(--font-family);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+  }
+  .floating-btn--whatsapp::after { content: 'WhatsApp'; }
+  .floating-btn--phone::after { content: 'Ara'; }
+  .floating-btn--location::after { content: 'Yol Tarifi'; }
+
+  /* Hover büyütmesi dokunmatikte takılı kalıyor; yerine basınca hafif kararma */
+  .floating-btn:hover { transform: none; box-shadow: none; }
+  .floating-btn:active { filter: brightness(0.9); }
+
+  /* Sayfanın sonu (footer) çubuğun altında kalmasın */
+  body { padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom)); }
+}
+
 /* ============ PROCESS STEPS ============ */
 /* Süreç adımları — numaralı adım kartları */
 .process {

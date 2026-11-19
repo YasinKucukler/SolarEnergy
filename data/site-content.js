@@ -4,6 +4,8 @@ window.SITE_CONTENT = {
   "contact": {
     "phone1": "+905436194898",
     "phone2": "+905436398913",
+    "Whatsapp": "https://wa.me/905436194898",
+    "whatsapp": "https://wa.me/905436398913",
     "email": "kcktech48@gmail.com",
     "instagram": "kucukler_muh",
     "facebook": "",
@@ -61,6 +63,121 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.",
       "tag": "Web Tasarım",
       "icon": "fa-code",
+      "image": ""
+    }
+  ],
+  "products": [
+    {
+      "id": "paket-bag-evi",
+      "type": "paket",
+      "category": "gunes-enerjisi",
+      "title": "Bağ Evi Solar Paketi",
+      "desc": "Şebekesi olmayan bağ evi ve kulübeler için akülü güneş enerjisi sistemi. Aydınlatma, buzdolabı ve küçük ev aletleri için.",
+      "features": [
+        "Güneş paneli",
+        "Akü",
+        "İnverter ve şarj kontrol cihazı",
+        "Kurulum dahil"
+      ],
+      "price": "",
+      "badge": "Çok Tercih Edilen",
+      "icon": "fa-house-chimney",
+      "image": ""
+    },
+    {
+      "id": "paket-karavan",
+      "type": "paket",
+      "category": "gunes-enerjisi",
+      "title": "Karavan Solar Paketi",
+      "desc": "Karavan, minibüs ve kamyonet için çatı paneli, akü ve şarj kontrol sistemi.",
+      "features": [
+        "Esnek veya sabit panel",
+        "Akü",
+        "Şarj kontrol cihazı",
+        "Araç üstü montaj"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-caravan",
+      "image": ""
+    },
+    {
+      "id": "paket-kamera-4",
+      "type": "paket",
+      "category": "kamera",
+      "title": "4 Kameralı Güvenlik Paketi",
+      "desc": "Ev, bahçe ve iş yeri için 4 kamera, kayıt cihazı ve telefondan canlı izleme.",
+      "features": [
+        "4 adet kamera",
+        "Kayıt cihazı ve disk",
+        "Gece görüşü",
+        "Telefondan izleme kurulumu"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-video",
+      "image": ""
+    },
+    {
+      "id": "paket-elektrikli-cit",
+      "type": "paket",
+      "category": "kamera",
+      "title": "Elektrikli Çit Paketi",
+      "desc": "Bahçe, tarla ve ağıllar için güneş enerjili elektrikli çit (domuz teli) sistemi.",
+      "features": [
+        "Enerjileyici",
+        "Tel ve izolatörler",
+        "Güneş paneli ile çalışma",
+        "Uyarı levhası"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-bolt",
+      "image": ""
+    },
+    {
+      "id": "urun-gunes-paneli",
+      "type": "urun",
+      "category": "gunes-enerjisi",
+      "title": "Güneş Paneli",
+      "desc": "Ev, karavan ve bahçe sistemleri için monokristal güneş paneli.",
+      "features": [
+        "Farklı güç seçenekleri",
+        "Garantili"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-solar-panel",
+      "image": ""
+    },
+    {
+      "id": "urun-aku",
+      "type": "urun",
+      "category": "gunes-enerjisi",
+      "title": "Solar Akü",
+      "desc": "Güneş enerjisi sistemleri için derin deşarjlı akü.",
+      "features": [
+        "Farklı kapasite seçenekleri",
+        "Uzun ömürlü"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-car-battery",
+      "image": ""
+    },
+    {
+      "id": "urun-3d-baski",
+      "type": "urun",
+      "category": "muhendislik",
+      "title": "3D Baskı (Özel Parça)",
+      "desc": "Çiziminizi ya da fikrinizi 3D modelleyip basıyoruz. Yedek parça, prototip, maket.",
+      "features": [
+        "3D modelleme",
+        "PLA / PETG malzeme"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-cube",
       "image": ""
     }
   ]

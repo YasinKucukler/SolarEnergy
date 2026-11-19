@@ -111,6 +111,7 @@
   color: var(--color-gray-300);
   transition: color var(--transition-fast);
   border-radius: var(--radius-md);
+  white-space: nowrap;           /* "Ana Sayfa" gibi linkler iki satıra kırılmasın */
 }
 
 /* Hover durumu — beyaz renk */

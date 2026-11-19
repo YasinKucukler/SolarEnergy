@@ -16,6 +16,7 @@ const PAGES = {
   contact: '/contact.html',
   admin: '/admin.html',
   about: '/about.html',
+  products: '/urunler.html',
 };
 
 // Gercek admin sifresi repoda yok (admin.js sadece SHA-256 ozetini tutar).
@@ -37,12 +38,12 @@ test.beforeEach(async ({ page }) => {
 // ============================================================================
 test.describe('1. Navigasyon ve Header', () => {
 
-  test('NAV-01: Header 5 nav linki dogru sayfalara yonlendirir', async ({ page }) => {
+  test('NAV-01: Header 6 nav linki dogru sayfalara yonlendirir', async ({ page }) => {
     await page.goto(PAGES.home);
     const navLinks = page.locator('.nav .nav__link');
-    await expect(navLinks).toHaveCount(5);
+    await expect(navLinks).toHaveCount(6);
 
-    const expectedHrefs = ['index.html', 'gunes-enerjisi.html', 'guvenlik-sistemleri.html', 'muhendislik.html', 'contact.html'];
+    const expectedHrefs = ['index.html', 'gunes-enerjisi.html', 'guvenlik-sistemleri.html', 'muhendislik.html', 'urunler.html', 'contact.html'];
     for (let i = 0; i < expectedHrefs.length; i++) {
       const href = await navLinks.nth(i).getAttribute('href');
       expect(href).toContain(expectedHrefs[i]);
@@ -1195,5 +1196,78 @@ test.describe('15. Performans', () => {
       const response = await page.goto(url);
       expect(response.status()).toBe(200);
     }
+  });
+});
+
+// ============================================================================
+// 16. URUNLER SAYFASI — teklif formu WhatsApp'a yonlendirir
+// ============================================================================
+test.describe('16. Urunler', () => {
+
+  test('PRD-01: Urun kartlari ve Teklif Iste butonlari var', async ({ page }) => {
+    await page.goto(PAGES.products);
+    const cards = page.locator('.product-card');
+    expect(await cards.count()).toBeGreaterThan(0);
+    await expect(page.locator('.product-card .product-card__cta')).toHaveCount(await cards.count());
+  });
+
+  test('PRD-02: Filtre sadece secilen kategoriyi gosterir', async ({ page }) => {
+    await page.goto(PAGES.products);
+    await page.click('[data-filter="category:kamera"]');
+    const visible = page.locator('.product-card:visible');
+    expect(await visible.count()).toBeGreaterThan(0);
+    for (const c of await visible.all()) await expect(c).toHaveAttribute('data-category', 'kamera');
+    await expect(page.locator('[data-filter="category:kamera"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('PRD-03: Bos form gonderilmez, hata mesajlari gorunur', async ({ page }) => {
+    await page.goto(PAGES.products);
+    let waOpened = false;
+    await page.context().route('https://wa.me/**', (r) => { waOpened = true; return r.fulfill({ body: 'ok' }); });
+    await page.locator('.product-card__cta').first().click();
+    await expect(page.locator('#order-dialog')).toBeVisible();
+    await page.click('.order-dialog__submit');
+    expect(await page.locator('#order-dialog .form-error.visible').count()).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('#order-dialog')).toBeVisible();
+    expect(waOpened).toBe(false);
+  });
+
+  test('PRD-04: Dolu form WhatsApp mesajini urun ve musteri bilgisiyle acar', async ({ page }) => {
+    await page.goto(PAGES.products);
+    // Masaustunde yeni sekmede acilir; bu yuzden istek sayfa degil baglam (context) duzeyinde yakalanir
+    await page.context().route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' }));
+    const btn = page.locator('.product-card__cta[data-type="Ürün"]').first();
+    const title = await btn.getAttribute('data-title');
+    await btn.click();
+    await page.fill('#order-name', 'Test Musteri');
+    await page.fill('#order-phone', '05321234567');
+    await page.selectOption('#order-location', 'Ortaca');
+    await page.fill('#order-qty', '3');
+    const [req] = await Promise.all([
+      page.context().waitForEvent('request', (r) => /wa\.me/.test(r.url())),
+      page.click('.order-dialog__submit'),
+    ]);
+    const u = new URL(req.url());
+    expect(u.pathname).toMatch(/^\/90\d{10}$/);
+    const text = u.searchParams.get('text');
+    expect(text).toContain(title);
+    expect(text).toContain('Test Musteri');
+    expect(text).toContain('0532 123 45 67');
+    expect(text).toContain('Ortaca');
+    expect(text).toContain('*Adet:* 3');
+  });
+
+  test('PRD-05: ?urun= linki formu dogrudan acar', async ({ page }) => {
+    await page.goto(PAGES.products);
+    const id = await page.locator('.product-card').first().getAttribute('id');
+    await page.goto(`${PAGES.products}?urun=${id}`);
+    await expect(page.locator('#order-dialog')).toBeVisible();
+  });
+
+  test('PRD-06: 375px genislikte yatay tasma yok', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto(PAGES.products);
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(sw).toBeLessThanOrEqual(375);
   });
 });

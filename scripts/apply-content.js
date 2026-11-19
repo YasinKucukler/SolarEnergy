@@ -35,6 +35,8 @@ const CATEGORIES = {
   'muhendislik': { cls: 'engineering', fallbackIcon: 'fa-cube' }
 };
 const ALLOWED_ICONS = /^fa-[a-z0-9-]+$/;
+const PRODUCT_TYPES = { paket: 'Paket', urun: 'Ürün' };
+const CATEGORY_LABELS = { 'gunes-enerjisi': 'Güneş Enerjisi', kamera: 'Güvenlik', muhendislik: 'Mühendislik' };
 
 /* ---- Argümanlar ---- */
 const args = process.argv.slice(2);
@@ -81,6 +83,26 @@ function validate(c) {
     if (p.icon && !ALLOWED_ICONS.test(p.icon)) errs.push(`projects[${i}].icon geçersiz`);
     if (p.image && !/^img\/projeler\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(p.image)) errs.push(`projects[${i}].image yolu geçersiz`);
   });
+  if (c.products !== undefined) {
+    if (!Array.isArray(c.products)) errs.push('products dizi olmalı');
+    else {
+      const ids = new Set();
+      c.products.forEach((p, i) => {
+        const at = `products[${i}] (${p && p.title})`;
+        if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) errs.push(`${at}.id yalnızca küçük harf, rakam ve tire olmalı`);
+        else if (ids.has(p.id)) errs.push(`${at}.id tekrar ediyor: ${p.id}`);
+        ids.add(p.id);
+        if (!PRODUCT_TYPES[p.type]) errs.push(`${at}.type "paket" veya "urun" olmalı`);
+        if (!CATEGORIES[p.category]) errs.push(`${at}.category geçersiz (gunes-enerjisi, kamera, muhendislik)`);
+        if (!p.title || !String(p.title).trim()) errs.push(`${at}.title boş`);
+        if (p.features !== undefined && (!Array.isArray(p.features) || p.features.some((f) => typeof f !== 'string')))
+          errs.push(`${at}.features yazı listesi olmalı`);
+        if (p.icon && !ALLOWED_ICONS.test(p.icon)) errs.push(`${at}.icon geçersiz`);
+        if (p.image && !/^img\/(urunler|projeler)\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(p.image))
+          errs.push(`${at}.image img/urunler/ altında olmalı`);
+      });
+    }
+  }
   return errs;
 }
 const errors = validate(newContent);
@@ -152,6 +174,47 @@ function renderProjects(category) {
   return '\n\n' + cards.join('\n\n') + (cards.length ? '\n\n' : '') + pad;
 }
 
+/* ---- 2b. Ürün / paket kartları (urunler.html) ---- */
+function renderProducts() {
+  const pad = '          ';
+  const cards = (newContent.products || []).map((p, i) => {
+    const cat = CATEGORIES[p.category];
+    const icon = ALLOWED_ICONS.test(p.icon || '') ? p.icon : cat.fallbackIcon;
+    const visual = p.image
+      ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" width="800" height="600" loading="lazy" decoding="async">`
+      : `<i class="fas ${icon}" aria-hidden="true"></i>`;
+    const badge = p.badge ? `\n${pad}    <span class="product-card__badge">${esc(p.badge)}</span>` : '';
+    const desc = p.desc ? `\n${pad}    <p class="product-card__desc">${esc(p.desc)}</p>` : '';
+    const feats = (p.features || []).filter((f) => f.trim());
+    const list = feats.length
+      ? `\n${pad}    <ul class="product-card__features">\n` +
+        feats.map((f) => `${pad}      <li><i class="fas fa-check" aria-hidden="true"></i> ${esc(f)}</li>`).join('\n') +
+        `\n${pad}    </ul>`
+      : '';
+    const price = p.price && String(p.price).trim()
+      ? `<span class="product-card__price">${esc(p.price)}</span>`
+      : '<span class="product-card__price product-card__price--quote">Fiyat için teklif alın</span>';
+    return [
+      `${pad}<article class="product-card" id="${p.id}" data-type="${p.type}" data-category="${p.category}" data-animate="fade-up" data-delay="${((i % 3) + 1) * 100}">`,
+      `${pad}  <div class="product-card__image project-card__image--${cat.cls}">`,
+      `${pad}    ${visual}${badge}`,
+      `${pad}  </div>`,
+      `${pad}  <div class="product-card__body">`,
+      `${pad}    <span class="product-card__meta">${PRODUCT_TYPES[p.type]} · ${CATEGORY_LABELS[p.category]}</span>`,
+      `${pad}    <h3 class="product-card__title">${esc(p.title)}</h3>${desc}${list}`,
+      `${pad}    <div class="product-card__footer">`,
+      `${pad}      ${price}`,
+      `${pad}      <button type="button" class="btn btn--primary btn--sm product-card__cta" data-product="${p.id}" data-title="${esc(p.title)}" data-type="${PRODUCT_TYPES[p.type]}">`,
+      `${pad}        <i class="fab fa-whatsapp" aria-hidden="true"></i> Teklif İste`,
+      `${pad}      </button>`,
+      `${pad}    </div>`,
+      `${pad}  </div>`,
+      `${pad}</article>`
+    ].join('\n');
+  });
+  return '\n' + cards.join('\n\n') + '\n' + pad;
+}
+
 /* ---- 3. HTML dosyalarını güncelle ---- */
 const oc = oldContent.contact;
 const nc = newContent.contact;
@@ -206,7 +269,7 @@ htmlFiles.forEach((file) => {
   {
     const href = nc.mapsLat && nc.mapsLng
       ? `https://www.google.com/maps?q=${nc.mapsLat},${nc.mapsLng}`
-      : 'https://www.google.com/maps?q=ENLEM,BOYLAM';
+      : 'https://www.google.com/maps/search/?api=1&amp;query=Ortaca%2C%20Mu%C4%9Fla'; /* koordinat yokken ilçe araması */
     const prev = html;
     [html] = replaceAll(html, /<a href="[^"]*"( class="floating-btn floating-btn--location")/g, (m, cls) => `<a href="${href}"${cls}`);
     if (prev !== html) note(file, 'harita konumu', 1);
@@ -248,6 +311,14 @@ htmlFiles.forEach((file) => {
       return start + next + end;
     }
   );
+
+  /* Ürün kartları — <!-- cms:products:start --> ... <!-- cms:products:end --> */
+  html = html.replace(/(<!-- cms:products:start[^>]*-->)([\s\S]*?)(<!-- cms:products:end -->)/, (m, start, body, end) => {
+    const eol = before.includes('\r\n') ? '\r\n' : '\n';
+    const next = renderProducts().replace(/\n/g, eol);
+    if (next !== body) note(file, 'ürünler', (newContent.products || []).length);
+    return start + next + end;
+  });
 
   if (html !== before && !dryRun) fs.writeFileSync(full, html, 'utf8');
 });

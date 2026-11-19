@@ -113,6 +113,18 @@
   color: var(--color-accent);
 }
 
+/* Telefonda linkler parmakla rahat basılsın diye ~44px yüksekliğe çıkar.
+   Boşluk linkin içine alındığı için görünen aralık neredeyse aynı kalır. */
+@media (max-width: 767px) {
+  .footer__links { gap: 0; }
+  .footer__link {
+    display: inline-block;
+    padding: 11px 0;
+  }
+  .footer__contact-item { margin-bottom: 0; }
+  .footer__contact-item i { margin-top: 14px; } /* linkin 11px dolgusu + 3px */
+}
+
 /* ---- İletişim Bilgileri ---- */
 /* İkon + metin satırı */
 .footer__contact-item {
