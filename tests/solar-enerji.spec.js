@@ -17,6 +17,7 @@ const PAGES = {
   admin: '/admin.html',
   about: '/about.html',
   products: '/urunler.html',
+  regions: '/hizmet-bolgeleri.html',
 };
 
 // Gercek admin sifresi repoda yok (admin.js sadece SHA-256 ozetini tutar).
@@ -973,7 +974,7 @@ test.describe('11. SEO ve Meta Etiketler', () => {
   });
 
   test('SEO-02: Her sayfanin meta description etiketi var', async ({ page }) => {
-    const publicPages = [PAGES.home, PAGES.solar, PAGES.camera, PAGES.engineering, PAGES.contact, PAGES.about];
+    const publicPages = [PAGES.home, PAGES.solar, PAGES.camera, PAGES.engineering, PAGES.contact, PAGES.about, PAGES.products, PAGES.regions];
     for (const url of publicPages) {
       await page.goto(url);
       const desc = await page.locator('meta[name="description"]').getAttribute('content');
@@ -1001,18 +1002,68 @@ test.describe('11. SEO ve Meta Etiketler', () => {
     expect(robots).toContain('nofollow');
   });
 
-  test('SEO-07: og:image dogru dosyalari referans ediyor', async ({ page }) => {
+  test('SEO-07: og:image her sayfaya ozel, 1200x630 ve dosya mevcut', async ({ page, request }) => {
     const expected = [
-      { url: PAGES.home, img: 'sample5.jpg' },
-      { url: PAGES.solar, img: 'sample1.jpg' },
-      { url: PAGES.camera, img: 'sample2.jpg' },
-      { url: PAGES.engineering, img: 'sample3.jpg' },
+      { url: PAGES.home, img: 'og/home.jpg' },
+      { url: PAGES.solar, img: 'og/gunes-enerjisi.jpg' },
+      { url: PAGES.camera, img: 'og/guvenlik-sistemleri.jpg' },
+      { url: PAGES.engineering, img: 'og/muhendislik.jpg' },
+      { url: PAGES.products, img: 'og/urunler.jpg' },
+      { url: PAGES.regions, img: 'og/hizmet-bolgeleri.jpg' },
+      { url: PAGES.about, img: 'og/about.jpg' },
+      { url: PAGES.contact, img: 'og/contact.jpg' },
     ];
     for (const { url, img } of expected) {
       await page.goto(url);
       const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
       expect(ogImage).toContain(img);
+      await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+      await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+      // Alan adi henuz yok: dosyanin yerelde var oldugunu ve boyutunu kontrol et
+      const res = await request.get('/img/' + img);
+      expect(res.status()).toBe(200);
+      const buf = await res.body();
+      // JPEG SOF0/SOF2 basligindan boyut oku
+      let w = 0, h = 0;
+      for (let i = 2; i < buf.length - 9; i++) {
+        if (buf[i] === 0xff && (buf[i + 1] === 0xc0 || buf[i + 1] === 0xc2)) { h = buf.readUInt16BE(i + 5); w = buf.readUInt16BE(i + 7); break; }
+      }
+      expect([w, h]).toEqual([1200, 630]);
     }
+  });
+
+  test('SEO-12: SSS olan her sayfada Google FAQPage verisi sayfadaki sorularla birebir ayni', async ({ page }) => {
+    const pages = [PAGES.home, PAGES.solar, PAGES.camera, PAGES.engineering, PAGES.about, PAGES.contact, PAGES.products];
+    for (const url of pages) {
+      await page.goto(url);
+      const r = await page.evaluate(() => {
+        const clean = (el) => {
+          const c = el.cloneNode(true);
+          c.querySelectorAll('.faq__more').forEach((a) => a.remove());
+          return c.textContent.replace(/\s+/g, ' ').trim();
+        };
+        const visible = [...document.querySelectorAll('details.faq__item')].map((d) => [clean(d.querySelector('.faq__question')), clean(d.querySelector('.faq__answer'))]);
+        const blocks = [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
+        const faq = blocks.find((b) => b['@type'] === 'FAQPage');
+        const ld = faq ? faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]) : null;
+        return { visible, ld };
+      });
+      expect(r.visible.length, url).toBeGreaterThan(0);
+      expect(r.ld, url).toEqual(r.visible);
+    }
+  });
+
+  test('SEO-11: Hizmet Bolgeleri sayfasi ilceleri ve hizmet linklerini icerir', async ({ page }) => {
+    await page.goto(PAGES.regions);
+    for (const ilce of ['Ortaca', 'Dalyan', 'Köyceğiz', 'Dalaman', 'Fethiye ve Göcek', 'Menteşe']) {
+      await expect(page.locator('h2.region__name', { hasText: ilce })).toHaveCount(1);
+    }
+    expect(await page.locator('.region__needs a[href="gunes-enerjisi.html"]').count()).toBeGreaterThan(0);
+    expect(await page.locator('.region__needs a[href="guvenlik-sistemleri.html"]').count()).toBeGreaterThan(0);
+    // Diger sayfalardan footer'da link var
+    await page.goto(PAGES.home);
+    await expect(page.locator('.footer a[href="hizmet-bolgeleri.html"]')).toHaveCount(1);
   });
 
   test('SEO-10: Favicon (favicon.png) yukleniyor', async ({ page }) => {

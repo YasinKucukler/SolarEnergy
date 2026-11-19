@@ -18,16 +18,16 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.orneksite.com/urunler.html">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:image" content="https://www.orneksite.com/img/sample1.jpg">
-  <meta property="og:image:width" content="640">
-  <meta property="og:image:height" content="425">
+  <meta property="og:image" content="https://www.orneksite.com/img/og/urunler.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="KCK Tech ürün ve paketleri">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ürünler ve Hazır Paketler | KCK Tech">
   <meta name="twitter:description" content="Solar, güvenlik kamerası ve elektrikli çit paketleri.">
-  <meta name="twitter:image" content="https://www.orneksite.com/img/sample1.jpg">
+  <meta name="twitter:image" content="https://www.orneksite.com/img/og/urunler.jpg">
 
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -60,6 +60,55 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://www.orneksite.com/" },
       { "@type": "ListItem", "position": 2, "name": "Ürünler", "item": "https://www.orneksite.com/urunler.html" }
+    ]
+  }
+  </script>
+  <!-- JSON-LD: Sık sorulan sorular — npm run content sayfadaki SSS bölümünden otomatik üretir, elle düzenlemeyin -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Sitede neden ödeme yapılmıyor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sitede satış ve ödeme yok. Seçtiğiniz ürünleri sepete ekleyip WhatsApp'tan bize gönderirsiniz; ihtiyacınızı, kurulum yerini ve güncel fiyatı sizinle konuşarak netleştiririz. Kart bilgisi istenmez."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ürünlerin fiyatı neden yazmıyor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fiyat; ürünün gücüne veya kapasitesine, adede ve kurulum yerine göre değişir. Sepetinizi gönderdiğinizde size güncel fiyatı iletiyoruz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hazır paket ile tek ürün arasındaki fark nedir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hazır paket, birlikte çalışan ürünlerin bir arada seçildiği settir; örneğin güneş paneli, akü ve inverter. Tek ürün yalnızca o parçadır; mevcut sisteminizi büyütmek ya da bir parçayı yenilemek için uygundur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Listede olmayan bir ürün isteyebilir miyim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Evet. Bu sayfadaki \"Özel Teklif İste\" butonuyla ihtiyacınızı kısaca yazın; size uygun ürünü ya da sistemi birlikte belirleyelim."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Sepetim kaybolur mu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hayır. Sepetiniz bu cihazdaki tarayıcıda saklanır; sayfayı kapatıp sonra açtığınızda yerinde durur. Talebinizi WhatsApp'tan gönderdiğinizde sepet boşalır."
+        }
+      }
     ]
   }
   </script>
@@ -428,6 +477,42 @@
           </div>
         </div>
       </section>
+
+      <!-- ==========================================
+           SIK SORULAN SORULAR — Yerel SEO + Google için FAQPage verisi
+           DEĞİŞTİRMEK İÇİN: soru/cevapları sadece burada düzenleyin, sonra npm run content (Google verisini kendisi üretir)
+           ========================================== -->
+      <section class="section section--bg" id="sss">
+        <div class="container">
+          <div class="text-center" data-animate="fade-up">
+            <span class="section-label">Sık Sorulan Sorular</span>
+            <h2 class="section-title">Sipariş ve Fiyat Hakkında</h2>
+            <p class="section-desc">Ürün ve paketlerle ilgili en çok merak edilenler.</p>
+          </div>
+          <div class="faq" data-animate="fade-up">
+            <details class="faq__item" name="sss">
+              <summary class="faq__question">Sitede neden ödeme yapılmıyor?</summary>
+              <p class="faq__answer">Sitede satış ve ödeme yok. Seçtiğiniz ürünleri sepete ekleyip WhatsApp'tan bize gönderirsiniz; ihtiyacınızı, kurulum yerini ve güncel fiyatı sizinle konuşarak netleştiririz. Kart bilgisi istenmez.</p>
+            </details>
+            <details class="faq__item" name="sss">
+              <summary class="faq__question">Ürünlerin fiyatı neden yazmıyor?</summary>
+              <p class="faq__answer">Fiyat; ürünün gücüne veya kapasitesine, adede ve kurulum yerine göre değişir. Sepetinizi gönderdiğinizde size güncel fiyatı iletiyoruz.</p>
+            </details>
+            <details class="faq__item" name="sss">
+              <summary class="faq__question">Hazır paket ile tek ürün arasındaki fark nedir?</summary>
+              <p class="faq__answer">Hazır paket, birlikte çalışan ürünlerin bir arada seçildiği settir; örneğin güneş paneli, akü ve inverter. Tek ürün yalnızca o parçadır; mevcut sisteminizi büyütmek ya da bir parçayı yenilemek için uygundur.</p>
+            </details>
+            <details class="faq__item" name="sss">
+              <summary class="faq__question">Listede olmayan bir ürün isteyebilir miyim?</summary>
+              <p class="faq__answer">Evet. Bu sayfadaki "Özel Teklif İste" butonuyla ihtiyacınızı kısaca yazın; size uygun ürünü ya da sistemi birlikte belirleyelim.</p>
+            </details>
+            <details class="faq__item" name="sss">
+              <summary class="faq__question">Sepetim kaybolur mu?</summary>
+              <p class="faq__answer">Hayır. Sepetiniz bu cihazdaki tarayıcıda saklanır; sayfayı kapatıp sonra açtığınızda yerinde durur. Talebinizi WhatsApp'tan gönderdiğinizde sepet boşalır.</p>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
 
 
@@ -457,6 +542,7 @@
               <a href="guvenlik-sistemleri.html" class="footer__link">Güvenlik Sistemleri</a>
               <a href="muhendislik.html" class="footer__link">Mühendislik</a>
               <a href="urunler.html" class="footer__link">Ürünler</a>
+              <a href="hizmet-bolgeleri.html" class="footer__link">Hizmet Bölgeleri</a>
               <a href="contact.html" class="footer__link">İletişim</a>
             </div>
           </div>

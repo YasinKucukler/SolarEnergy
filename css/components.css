@@ -784,3 +784,11 @@
   color: var(--text-secondary);
   line-height: 1.7;
 }
+
+/* Cevabın sonundaki "devamı" linki (ör. Hizmet Bölgeleri sayfasına) */
+.faq__more {
+  color: var(--color-green);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

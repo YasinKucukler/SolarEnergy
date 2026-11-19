@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.orneksite.com/about.html">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:image" content="https://www.orneksite.com/img/logo-full.jpg">
-  <meta property="og:image:width" content="600">
-  <meta property="og:image:height" content="510">
+  <meta property="og:image" content="https://www.orneksite.com/img/og/about.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="KCK Tech — Küçükler Mühendislik logosu">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hakkımızda | KCK Tech">
   <meta name="twitter:description" content="Enerji, güvenlik ve mühendislik alanlarında profesyonel ekibimiz.">
-  <meta name="twitter:image" content="https://www.orneksite.com/img/logo-full.jpg">
+  <meta name="twitter:image" content="https://www.orneksite.com/img/og/about.jpg">
 
   <script type="application/ld+json">
   {
@@ -73,7 +73,7 @@
   <!-- 3D sahne stilleri — sadece 3D yüklenince devreye girer -->
   <link rel="stylesheet" href="css/scene3d.css">
   <link rel="stylesheet" href="css/tailwind.css">
-  <!-- JSON-LD: Sık sorulan sorular (sayfadaki SSS bölümüyle aynı olmalı) -->
+  <!-- JSON-LD: Sık sorulan sorular — npm run content sayfadaki SSS bölümünden otomatik üretir, elle düzenlemeyin -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -291,7 +291,7 @@
 
       <!-- ==========================================
            SIK SORULAN SORULAR — Yerel SEO + Google için FAQPage verisi
-           DEĞİŞTİRMEK İÇİN: soru/cevapları burada VE <head> içindeki FAQPage JSON-LD'de aynı şekilde güncelleyin
+           DEĞİŞTİRMEK İÇİN: soru/cevapları sadece burada düzenleyin, sonra npm run content (Google verisini kendisi üretir)
            NOT: <main> içine bölüm eklenip silinirse js/scene3d.js → PAGES satırını da güncelleyin
            ========================================== -->
       <section class="section section--bg" id="sss">
@@ -308,7 +308,7 @@
             </details>
             <details class="faq__item" name="sss">
               <summary class="faq__question">KCK Tech nerede, hangi bölgelere hizmet veriyor?</summary>
-              <p class="faq__answer">Ortaca merkezliyiz; Dalyan, Köyceğiz, Dalaman, Fethiye, Göcek, Menteşe ve Muğla genelinde yerinize gelerek keşif, kurulum ve teknik destek hizmeti veriyoruz.</p>
+              <p class="faq__answer">Ortaca merkezliyiz; Dalyan, Köyceğiz, Dalaman, Fethiye, Göcek, Menteşe ve Muğla genelinde yerinize gelerek keşif, kurulum ve teknik destek hizmeti veriyoruz. <a href="hizmet-bolgeleri.html" class="faq__more">Bölge bölge hizmetlerimiz</a></p>
             </details>
             <details class="faq__item" name="sss">
               <summary class="faq__question">Bireysel müşterilere mi, işletmelere mi hizmet veriyorsunuz?</summary>
@@ -364,6 +364,7 @@
               <a href="guvenlik-sistemleri.html" class="footer__link">Güvenlik Sistemleri</a>
               <a href="muhendislik.html" class="footer__link">Mühendislik</a>
               <a href="urunler.html" class="footer__link">Ürünler</a>
+              <a href="hizmet-bolgeleri.html" class="footer__link">Hizmet Bölgeleri</a>
               <a href="contact.html" class="footer__link">İletişim</a>
             </div>
           </div>

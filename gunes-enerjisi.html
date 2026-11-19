@@ -18,16 +18,16 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.orneksite.com/gunes-enerjisi.html">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:image" content="https://www.orneksite.com/img/sample1.jpg">
-  <meta property="og:image:width" content="640">
-  <meta property="og:image:height" content="425">
+  <meta property="og:image" content="https://www.orneksite.com/img/og/gunes-enerjisi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Güneş enerjisi paneli kurulumu">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ortaca Güneş Enerjisi ve Solar Panel Kurulumu | KCK Tech">
   <meta name="twitter:description" content="Eve, araca, bahçeye güneş paneli kurulumu.">
-  <meta name="twitter:image" content="https://www.orneksite.com/img/sample1.jpg">
+  <meta name="twitter:image" content="https://www.orneksite.com/img/og/gunes-enerjisi.jpg">
 
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -89,7 +89,7 @@
     ]
   }
   </script>
-  <!-- JSON-LD: Sık sorulan sorular (sayfadaki SSS bölümüyle aynı olmalı) -->
+  <!-- JSON-LD: Sık sorulan sorular — npm run content sayfadaki SSS bölümünden otomatik üretir, elle düzenlemeyin -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -133,6 +133,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Paneller az bakım ister. Yüzeylerin dönem dönem temizlenmesi ve bağlantıların kontrol edilmesi verimi korur. Kurulum sonrasında da teknik destek vermeye devam ediyoruz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ürettiğim fazla elektriği şebekeye verebilir miyim? Teşvik var mı?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Şebekeye bağlı çatı sistemlerinde, kendi tüketiminizden artan elektriği mevzuatın izin verdiği ölçüde şebekeye vermek mümkündür. Bunun için bağlı olduğunuz elektrik dağıtım şirketine başvuru ve bağlantı onayı gerekir. Başvuru şartları ve destekler zaman içinde değiştiği için keşifte güncel durumu sizinle birlikte değerlendiriyoruz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bulutlu havada ve kışın güneş paneli elektrik üretir mi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Evet, ama daha az. Panelin ürettiği elektrik güneş ışığının şiddetine bağlıdır; bulutlu günlerde ve kışın kısa günlerde üretim düşer. Akülü sistemlerde bu yüzden panel sayısını ve akü kapasitesini yılın en zayıf aylarını düşünerek planlıyoruz."
         }
       },
       {
@@ -414,7 +430,7 @@
 
       <!-- ==========================================
            SIK SORULAN SORULAR — Yerel SEO + Google için FAQPage verisi
-           DEĞİŞTİRMEK İÇİN: soru/cevapları burada VE <head> içindeki FAQPage JSON-LD'de aynı şekilde güncelleyin
+           DEĞİŞTİRMEK İÇİN: soru/cevapları sadece burada düzenleyin, sonra npm run content (Google verisini kendisi üretir)
            NOT: <main> içine bölüm eklenip silinirse js/scene3d.js → PAGES satırını da güncelleyin
            ========================================== -->
       <section class="section section--bg" id="sss">
@@ -446,8 +462,16 @@
               <p class="faq__answer">Paneller az bakım ister. Yüzeylerin dönem dönem temizlenmesi ve bağlantıların kontrol edilmesi verimi korur. Kurulum sonrasında da teknik destek vermeye devam ediyoruz.</p>
             </details>
             <details class="faq__item" name="sss">
+              <summary class="faq__question">Ürettiğim fazla elektriği şebekeye verebilir miyim? Teşvik var mı?</summary>
+              <p class="faq__answer">Şebekeye bağlı çatı sistemlerinde, kendi tüketiminizden artan elektriği mevzuatın izin verdiği ölçüde şebekeye vermek mümkündür. Bunun için bağlı olduğunuz elektrik dağıtım şirketine başvuru ve bağlantı onayı gerekir. Başvuru şartları ve destekler zaman içinde değiştiği için keşifte güncel durumu sizinle birlikte değerlendiriyoruz.</p>
+            </details>
+            <details class="faq__item" name="sss">
+              <summary class="faq__question">Bulutlu havada ve kışın güneş paneli elektrik üretir mi?</summary>
+              <p class="faq__answer">Evet, ama daha az. Panelin ürettiği elektrik güneş ışığının şiddetine bağlıdır; bulutlu günlerde ve kışın kısa günlerde üretim düşer. Akülü sistemlerde bu yüzden panel sayısını ve akü kapasitesini yılın en zayıf aylarını düşünerek planlıyoruz.</p>
+            </details>
+            <details class="faq__item" name="sss">
               <summary class="faq__question">Hangi bölgelere güneş enerjisi kurulumu yapıyorsunuz?</summary>
-              <p class="faq__answer">Ortaca merkezliyiz; Dalyan, Köyceğiz, Dalaman, Fethiye, Göcek, Menteşe ve Muğla genelinde yerinize gelerek keşif, kurulum ve teknik destek hizmeti veriyoruz.</p>
+              <p class="faq__answer">Ortaca merkezliyiz; Dalyan, Köyceğiz, Dalaman, Fethiye, Göcek, Menteşe ve Muğla genelinde yerinize gelerek keşif, kurulum ve teknik destek hizmeti veriyoruz. <a href="hizmet-bolgeleri.html" class="faq__more">Bölge bölge hizmetlerimiz</a></p>
             </details>
           </div>
         </div>
@@ -497,6 +521,7 @@
               <a href="guvenlik-sistemleri.html" class="footer__link">Güvenlik Sistemleri</a>
               <a href="muhendislik.html" class="footer__link">Mühendislik</a>
               <a href="urunler.html" class="footer__link">Ürünler</a>
+              <a href="hizmet-bolgeleri.html" class="footer__link">Hizmet Bölgeleri</a>
               <a href="contact.html" class="footer__link">İletişim</a>
             </div>
           </div>

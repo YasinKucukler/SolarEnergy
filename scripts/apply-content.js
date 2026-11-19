@@ -315,6 +315,28 @@ htmlFiles.forEach((file) => {
     }
   );
 
+  /* SSS → Google FAQPage verisi (JSON-LD)
+     Sayfada görünen <details class="faq__item"> soru/cevaplarından üretilir; ikisi asla ayrışmaz.
+     Cevap sonundaki "devamı" linki (.faq__more) Google'a verilen metne girmez. */
+  {
+    const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    const clean = (s) => decode(s.replace(/<a [^>]*class="faq__more"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+    const items = [...html.matchAll(/<details class="faq__item"[^>]*>\s*<summary class="faq__question">([\s\S]*?)<\/summary>\s*<p class="faq__answer">([\s\S]*?)<\/p>\s*<\/details>/g)]
+      .map((m) => ({ '@type': 'Question', name: clean(m[1]), acceptedAnswer: { '@type': 'Answer', text: clean(m[2]) } }));
+    if (items.length) {
+      const eol = before.includes('\r\n') ? '\r\n' : '\n';
+      const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items }, null, 2)
+        .split('\n').map((l) => '  ' + l).join(eol);
+      const block = '  <!-- JSON-LD: Sık sorulan sorular — npm run content sayfadaki SSS bölümünden otomatik üretir, elle düzenlemeyin -->' + eol +
+        '  <script type="application/ld+json">' + eol + json + eol + '  </script>';
+      const re = /[ \t]*<!-- JSON-LD: Sık sorulan sorular[^>]*-->\r?\n[ \t]*<script type="application\/ld\+json">\s*\{\s*"@context": "https:\/\/schema\.org",\s*"@type": "FAQPage"[\s\S]*?<\/script>/;
+      const prev = html;
+      if (re.test(html)) html = html.replace(re, () => block);
+      else html = html.replace(/<\/head>/, () => block + eol + '</head>');
+      if (prev !== html) note(file, 'SSS (Google verisi)', items.length);
+    }
+  }
+
   /* Ürün kartları — <!-- cms:products:start --> ... <!-- cms:products:end --> */
   html = html.replace(/(<!-- cms:products:start[^>]*-->)([\s\S]*?)(<!-- cms:products:end -->)/, (m, start, body, end) => {
     const eol = before.includes('\r\n') ? '\r\n' : '\n';

@@ -1,0 +1,158 @@
+/* ============================================
+   Hizmet Bölgeleri — hizmet-bolgeleri.html
+   ============================================
+
+   İÇERİK:
+   - Hero altındaki ilçe kısayolları (.regions-jump)
+   - İlçe kartları (.region): ad, metin, "en çok istenenler" linkleri
+   - Alt CTA butonları
+
+   DEĞİŞTİRMEK İÇİN:
+   - Kart sütun sayısı → .regions-grid
+   - "Merkez" rozeti rengi → .region__badge
+   ============================================ */
+
+/* ---- Hero: ilçeye atla ---- */
+.regions-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.regions-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  transition: background-color var(--transition-fast);
+}
+
+.regions-jump a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+}
+
+/* ---- İlçe kartları ---- */
+.regions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .regions-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+  .regions-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.region {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-card);
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+
+.region:target {
+  box-shadow: 0 0 0 3px var(--color-accent);
+}
+
+.region__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.region__head > i {
+  font-size: var(--fs-xl);
+  color: var(--color-accent);
+}
+
+.region__name {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+}
+
+.region__badge {
+  margin-left: auto;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-green);
+  color: var(--color-white);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.region__text {
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--space-5);
+}
+
+/* En çok istenenler — ilgili hizmet sayfasına iç link (SEO + kullanıcı) */
+.region__needs {
+  list-style: none;
+  margin: auto 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.region__needs a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  transition: color var(--transition-fast);
+}
+
+.region__needs a i {
+  width: 20px;
+  text-align: center;
+  color: var(--color-green);
+}
+
+.region__needs a:hover {
+  color: var(--color-green);
+}
+
+/* ---- Alt CTA ---- */
+.regions-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.regions-cta .btn {
+  gap: var(--space-2);
+}
+
+/* CTA koyu zemin üzerinde: çerçeveli buton beyaz */
+.regions-cta__alt {
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.regions-cta__alt:hover {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}

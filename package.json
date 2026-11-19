@@ -7,6 +7,7 @@
     "test:headed": "npx playwright test --headed",
     "test:report": "npx playwright show-report",
     "content": "node scripts/apply-content.js",
+    "og": "node scripts/og-images.js",
     "serve": "npx serve . -l 3000 --no-clipboard -c tests/serve.json",
     "tw:build": "tailwindcss -i css/tailwind.src.css -o css/tailwind.css --minify",
     "tw:watch": "tailwindcss -i css/tailwind.src.css -o css/tailwind.css --watch",

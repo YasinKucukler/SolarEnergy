@@ -40,13 +40,15 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 
 - [ ] **Güneş enerjisi hesaplayıcı.** Aylık fatura → önerilen sistem gücü (kW), yaklaşık maliyet, geri ödeme süresi.
 - [ ] **Müşteri yorumları / referanslar.** Gerçek müşterilerden 3–4 kısa yorum.
-- [ ] **Sık sorulan sorular (SSS).** Teşvik, kurulum süresi, bakım vb. Google'da öne çıkması için `FAQPage` şeması ile.
+- [x] **Sık sorulan sorular (SSS).** 7 sayfada SSS + Google `FAQPage` verisi. Google verisi artık `npm run content` ile sayfadaki sorulardan otomatik üretiliyor (elle iki yerde güncelleme yok). Eklenenler: Güneş Enerjisi'ne şebekeye satış/teşvik ve bulutlu havada üretim; Ürünler sayfasına 5 soruluk SSS.
 
 ## 5. Teknik
 
 - [x] **Yumuşak kaydırma (Lenis).** Bilgisayarda tekerlek/touchpad kaydırması ataletle akıyor, anchor linkleri de yumuşak (`js/smooth-scroll.js`, `js/vendor/lenis.min.js`). Telefonda ve "hareketi azalt" açıkken kapalı.
 - [ ] **Kullanılmayan kütüphaneler.** GSAP ve Lottie kurulu ama kullanılmıyor. Ya kullanılacak (sayaç/giriş animasyonları) ya da kaldırılacak.
-- [ ] **SEO.** Hizmet verilen ilçeler (Dalaman, Köyceğiz, Fethiye, Dalyan…) için içerik; sosyal medya önizleme görselleri (`og:image`) kontrol edilecek.
+- [x] **SEO — ilçe içeriği.** `hizmet-bolgeleri.html`: Ortaca, Dalyan, Köyceğiz, Dalaman, Fethiye–Göcek, Menteşe için ayrı içerik ve ilgili hizmet sayfalarına iç linkler. Footer'da ve SSS cevaplarında link var, sitemap'te.
+- [x] **SEO — önizleme görselleri.** Her sayfaya özel 1200×630 logolu görsel (`img/og/`). Metni değiştirmek için `scripts/og-images.js` → `npm run serve` açıkken `npm run og`.
+- [ ] **Alan adı.** Tüm canonical, og:url, og:image ve sitemap adresleri hâlâ `www.orneksite.com`. Alan adı alınınca hepsi değiştirilmeli; **o zamana kadar paylaşılan linklerde önizleme görseli çıkmaz.**
 - [x] **404 sayfası** eklendi (`404.html`, `css/pages/notfound.css`). İçindeki tüm yollar kökten (`/css/...`) olduğu için iç içe adreslerde de düzgün açılır. Site bir alt klasörde yayınlanırsa (ör. `kullanici.github.io/SolarEnergy/`) bu yollar güncellenmeli. Apache hostingler için `.htaccess` var.
 - [ ] **Prettier ile kod biçimlendirme.** `npm run format` (ayrı bir commit olarak).
 - [ ] `img/logo.svg` kullanılmıyorsa silinecek (geri alınan logo denemesinden kalmış olabilir).
