@@ -38,6 +38,60 @@
   ],
   "projects": [
     {
+      "id": "p-gunes-1",
+      "category": "gunes-enerjisi",
+      "title": "Lorem Ipsum Projesi",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.",
+      "tag": "Ev Çatısı",
+      "icon": "fa-solar-panel",
+      "image": ""
+    },
+    {
+      "id": "p-gunes-2",
+      "category": "gunes-enerjisi",
+      "title": "Lorem Ipsum Projesi",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
+      "tag": "Karavan",
+      "icon": "fa-sun",
+      "image": ""
+    },
+    {
+      "id": "p-gunes-3",
+      "category": "gunes-enerjisi",
+      "title": "Lorem Ipsum Projesi",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.",
+      "tag": "Bağ Evi",
+      "icon": "fa-bolt",
+      "image": ""
+    },
+    {
+      "id": "p-kamera-1",
+      "category": "kamera",
+      "title": "Lorem Ipsum Projesi",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.",
+      "tag": "Kamera Sistemi",
+      "icon": "fa-video",
+      "image": ""
+    },
+    {
+      "id": "p-kamera-2",
+      "category": "kamera",
+      "title": "Lorem Ipsum Projesi",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
+      "tag": "Elektrikli Çit",
+      "icon": "fa-shield-halved",
+      "image": ""
+    },
+    {
+      "id": "p-kamera-3",
+      "category": "kamera",
+      "title": "Lorem Ipsum Projesi",
+      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.",
+      "tag": "İş Yeri",
+      "icon": "fa-eye",
+      "image": ""
+    },
+    {
       "id": "p-muh-1",
       "category": "muhendislik",
       "title": "Lorem Ipsum Projesi",

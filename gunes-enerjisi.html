@@ -359,10 +359,9 @@
 
       <!-- ==========================================
            TAMAMLANAN PROJELERİMİZ — Güneş enerjisi proje galerisi
-           DEĞİŞTİRMEK İÇİN:
-           - Kart eklemek: Mevcut bir kartı kopyalayıp içeriğini değiştirin
-           - Görsel eklemek: .project-card__image içine <img src="..." alt="..."> ekleyin
-           - Kart silmek: İlgili <div class="project-card"> bloğunu silin
+           DEĞİŞTİRMEK İÇİN: admin.html → Projeler sekmesi → "Yayınla",
+           ardından: npm run content -- <indirilen site-content.json>
+           (cms:projects işaretleri arasındaki kartlar betik tarafından yeniden yazılır)
            ========================================== -->
       <section class="section">
         <div class="container">
@@ -373,45 +372,42 @@
           </div>
 
           <div class="projects-grid" style="margin-top:var(--space-10)">
+            <!-- cms:projects:gunes-enerjisi:start — Bu bölüm admin panelinden yönetilir (npm run content). Elle düzenlemeyin. -->
 
-            <!-- Proje 1 -->
-            <!-- DEĞİŞTİRMEK İÇİN: Başlık, açıklama ve etiketi güncelleyin, gerçek fotoğraf ekleyin -->
             <div class="project-card" data-animate="fade-up" data-delay="100">
               <div class="project-card__image project-card__image--solar">
-                <!-- Gerçek görsel eklemek için: <img src="img/proje1.jpg" alt="Proje açıklaması"> -->
-                <i class="fas fa-solar-panel"></i>
+                <i class="fas fa-solar-panel" aria-hidden="true"></i>
               </div>
               <div class="project-card__body">
                 <h3 class="project-card__title">Lorem Ipsum Projesi</h3>
                 <p class="project-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
-                <span class="project-card__tag"><i class="fas fa-map-marker-alt"></i> Ankara</span>
+                <span class="project-card__tag"><i class="fas fa-tag"></i> Ev Çatısı</span>
               </div>
             </div>
 
-            <!-- Proje 2 -->
             <div class="project-card" data-animate="fade-up" data-delay="200">
               <div class="project-card__image project-card__image--solar">
-                <i class="fas fa-sun"></i>
+                <i class="fas fa-sun" aria-hidden="true"></i>
               </div>
               <div class="project-card__body">
                 <h3 class="project-card__title">Lorem Ipsum Projesi</h3>
                 <p class="project-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.</p>
-                <span class="project-card__tag"><i class="fas fa-map-marker-alt"></i> İstanbul</span>
+                <span class="project-card__tag"><i class="fas fa-tag"></i> Karavan</span>
               </div>
             </div>
 
-            <!-- Proje 3 -->
             <div class="project-card" data-animate="fade-up" data-delay="300">
               <div class="project-card__image project-card__image--solar">
-                <i class="fas fa-bolt"></i>
+                <i class="fas fa-bolt" aria-hidden="true"></i>
               </div>
               <div class="project-card__body">
                 <h3 class="project-card__title">Lorem Ipsum Projesi</h3>
                 <p class="project-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.</p>
-                <span class="project-card__tag"><i class="fas fa-map-marker-alt"></i> Antalya</span>
+                <span class="project-card__tag"><i class="fas fa-tag"></i> Bağ Evi</span>
               </div>
             </div>
 
+            <!-- cms:projects:gunes-enerjisi:end -->
           </div>
         </div>
       </section>

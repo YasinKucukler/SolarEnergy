@@ -376,10 +376,9 @@
 
       <!-- ==========================================
            TAMAMLANAN PROJELERİMİZ — Güvenlik proje galerisi
-           DEĞİŞTİRMEK İÇİN:
-           - Kart eklemek: Mevcut bir kartı kopyalayıp içeriğini değiştirin
-           - Görsel eklemek: .project-card__image içine <img src="..." alt="..."> ekleyin
-           - Kart silmek: İlgili <div class="project-card"> bloğunu silin
+           DEĞİŞTİRMEK İÇİN: admin.html → Projeler sekmesi → "Yayınla",
+           ardından: npm run content -- <indirilen site-content.json>
+           (cms:projects işaretleri arasındaki kartlar betik tarafından yeniden yazılır)
            ========================================== -->
       <section class="section">
         <div class="container">
@@ -390,44 +389,42 @@
           </div>
 
           <div class="projects-grid" style="margin-top:var(--space-10)">
+            <!-- cms:projects:kamera:start — Bu bölüm admin panelinden yönetilir (npm run content). Elle düzenlemeyin. -->
 
-            <!-- Proje 1 -->
-            <!-- DEĞİŞTİRMEK İÇİN: Başlık, açıklama ve etiketi güncelleyin, gerçek fotoğraf ekleyin -->
             <div class="project-card" data-animate="fade-up" data-delay="100">
               <div class="project-card__image project-card__image--camera">
-                <i class="fas fa-video"></i>
+                <i class="fas fa-video" aria-hidden="true"></i>
               </div>
               <div class="project-card__body">
                 <h3 class="project-card__title">Lorem Ipsum Projesi</h3>
                 <p class="project-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
-                <span class="project-card__tag"><i class="fas fa-map-marker-alt"></i> Ankara</span>
+                <span class="project-card__tag"><i class="fas fa-tag"></i> Kamera Sistemi</span>
               </div>
             </div>
 
-            <!-- Proje 2 -->
             <div class="project-card" data-animate="fade-up" data-delay="200">
               <div class="project-card__image project-card__image--camera">
-                <i class="fas fa-shield-halved"></i>
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
               </div>
               <div class="project-card__body">
                 <h3 class="project-card__title">Lorem Ipsum Projesi</h3>
                 <p class="project-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.</p>
-                <span class="project-card__tag"><i class="fas fa-map-marker-alt"></i> İstanbul</span>
+                <span class="project-card__tag"><i class="fas fa-tag"></i> Elektrikli Çit</span>
               </div>
             </div>
 
-            <!-- Proje 3 -->
             <div class="project-card" data-animate="fade-up" data-delay="300">
               <div class="project-card__image project-card__image--camera">
-                <i class="fas fa-eye"></i>
+                <i class="fas fa-eye" aria-hidden="true"></i>
               </div>
               <div class="project-card__body">
                 <h3 class="project-card__title">Lorem Ipsum Projesi</h3>
                 <p class="project-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.</p>
-                <span class="project-card__tag"><i class="fas fa-map-marker-alt"></i> Antalya</span>
+                <span class="project-card__tag"><i class="fas fa-tag"></i> İş Yeri</span>
               </div>
             </div>
 
+            <!-- cms:projects:kamera:end -->
           </div>
         </div>
       </section>

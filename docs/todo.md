@@ -4,10 +4,12 @@
 
 ## 1. Acil
 
-- [ ] **İletişim formu çalışmıyor.** `contact.html` formu hâlâ `formspree.io/f/YOUR_FORM_ID` adresine gidiyor, mesajlar kayboluyor. formspree.io'dan form açıp kimliği `data/site-content.json` → `formspreeId` alanına yazın, sonra `npm run content`.
+- [x] **İletişim formu çalışmıyordu.** Formspree kimliği yokken form artık mesajı WhatsApp'a hazır yazılmış gönderiyor (buton "WhatsApp'tan Gönder"). Formspree e-posta gönderimi başarısız olursa da WhatsApp seçeneği çıkıyor.
+- [ ] *(İsteğe bağlı)* Formun mesajları **e-postayla** da gelsin istenirse: formspree.io'dan ücretsiz form açıp kimliği Yönetici Paneli → Bildirimler'e girin → Yayınla. Form kendiliğinden e-posta yoluna geçer.
 - [ ] **Harita konumu boş.** `data/site-content.json` → `mapsLat` / `mapsLng` doldurulacak (Google Maps linkinden alınabilir).
 - [ ] **Gerçek proje fotoğrafları.** `img/projeler/` boş, sitede 5 örnek görsel var. Fotoğraflar WebP'ye çevrilip küçültülerek galeriye eklenecek.
-- [ ] **Proje etiketlerinde yanlış şehirler.** Güneş Enerjisi ve Güvenlik sayfalarındaki proje kartlarında "Ankara / İstanbul / Antalya" yazıyor; işletme Ortaca/Muğla merkezli, gerçek yerlerle değiştirilmeli.
+- [x] **Proje etiketlerinde yanlış şehirler.** "Ankara / İstanbul / Antalya" kaldırıldı; etiketler iş türü (Ev Çatısı, Karavan, Bağ Evi / Kamera Sistemi, Elektrikli Çit, İş Yeri). Güneş Enerjisi ve Güvenlik galerileri de artık Yönetici Paneli → Projeler'den düzenleniyor.
+- [ ] **Proje kartlarında hâlâ "Lorem Ipsum" var** (3 sayfada, 9 kart). Gerçek projelerin adı, kısa açıklaması, yeri (ör. "Ortaca · 5 kWp") ve fotoğrafıyla panelden değiştirilmeli.
 - [ ] `data/site-content.json` içindeki `"Whatsapp"` / `"whatsapp"` alanları kullanılmıyor (WhatsApp linki `phone1`/`phone2`'den otomatik üretiliyor). Silinebilir.
 
 ## 2. Mobil deneyim (ziyaretçilerin çoğu telefondan)

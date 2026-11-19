@@ -38,7 +38,7 @@
   var CONTENT_URL = 'data/site-content.json';
 
   var PAGE_SIZE = 20;
-  var GALLERY_CATEGORIES = ['muhendislik'];
+  var GALLERY_CATEGORIES = ['gunes-enerjisi', 'kamera', 'muhendislik'];
 
   var SERVICE_NAMES = {
     'gunes-enerjisi': 'Güneş Enerjisi',

@@ -25,6 +25,8 @@ const ADMIN_PASSWORD = 'test-sifre-123';
 const ADMIN_PASSWORD_HASH = require('crypto').createHash('sha256').update(ADMIN_PASSWORD, 'utf8').digest('hex');
 
 test.beforeEach(async ({ page }) => {
+  // WhatsApp'a giden yonlendirmeler gercek siteye gitmesin (iletisim formu ve sepet)
+  await page.context().route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' }));
   await page.route('**/js/admin.js', async (route) => {
     const response = await route.fetch();
     const body = (await response.text())
@@ -490,7 +492,8 @@ test.describe('7. Iletisim Formu', () => {
       await page.locator('#subject').fill('Kayit Konusu');
       await page.locator('#message').fill('Bu mesaj localStorage a kaydedilmeli.');
       await page.locator('#contact-form button[type="submit"]').click();
-      await page.waitForTimeout(2000);
+      await page.waitForTimeout(1000);
+      await page.goto(PAGES.contact); // telefonda form WhatsApp'a gecer; sayfaya donup kaydi oku
 
       const messages = await page.evaluate(() => {
         return JSON.parse(localStorage.getItem('solarenerji_messages') || '[]');
@@ -512,7 +515,8 @@ test.describe('7. Iletisim Formu', () => {
       await page.locator('#service').selectOption('kamera');
       await page.locator('#message').fill('Tum alanlarin kaydedildigini test ediyorum.');
       await page.locator('#contact-form button[type="submit"]').click();
-      await page.waitForTimeout(2000);
+      await page.waitForTimeout(1000);
+      await page.goto(PAGES.contact);
 
       const messages = await page.evaluate(() => {
         return JSON.parse(localStorage.getItem('solarenerji_messages') || '[]');
@@ -526,6 +530,49 @@ test.describe('7. Iletisim Formu', () => {
       expect(msg).toHaveProperty('message');
       expect(msg).toHaveProperty('date');
       expect(msg).toHaveProperty('status');
+    });
+
+    test('FRM-24: Formspree kimligi yokken form mesaji WhatsApp ile gonderir', async ({ page }) => {
+      await page.goto(PAGES.contact);
+      const btn = page.locator('#contact-form button[type="submit"]');
+      await expect(btn).toContainText('WhatsApp');
+      await page.locator('#name').fill('Wp Testi');
+      await page.locator('#email').fill('wp@test.com');
+      await page.locator('#phone').fill('0532 123 45 67');
+      await page.locator('#subject').fill('Kamera teklifi');
+      await page.locator('#service').selectOption('kamera');
+      await page.locator('#message').fill('Bahceye iki kamera istiyorum, fiyat alabilir miyim?');
+      const [req] = await Promise.all([
+        page.context().waitForEvent('request', (r) => /wa\.me/.test(r.url())),
+        btn.click(),
+      ]);
+      const u = new URL(req.url());
+      expect(u.pathname).toMatch(/^\/90\d{10}$/);
+      const text = u.searchParams.get('text');
+      expect(text).toContain('*Konu:* Kamera teklifi');
+      expect(text).toContain('*Hizmet:* Güvenlik Sistemleri');
+      expect(text).toContain('*Ad Soyad:* Wp Testi');
+      expect(text).toContain('*E-posta:* wp@test.com');
+      expect(text).toContain('Bahceye iki kamera istiyorum');
+    });
+
+    test('FRM-25: Formspree kimligi girilince e-posta yoluyla gonderir', async ({ page }) => {
+      await page.route('**/contact.html', async (route) => {
+        const res = await route.fetch();
+        const body = (await res.text()).replace('formspree.io/f/YOUR_FORM_ID', 'formspree.io/f/abc123');
+        await route.fulfill({ response: res, body });
+      });
+      let posted = false;
+      await page.route('https://formspree.io/**', (r) => { posted = true; return r.fulfill({ status: 200, body: '{"ok":true}', contentType: 'application/json' }); });
+      await page.goto(PAGES.contact);
+      await expect(page.locator('#contact-form button[type="submit"]')).toContainText('Mesaj Gönder');
+      await page.locator('#name').fill('Eposta Testi');
+      await page.locator('#email').fill('e@test.com');
+      await page.locator('#subject').fill('Konu');
+      await page.locator('#message').fill('E-posta ile gitmesi gereken mesaj.');
+      await page.locator('#contact-form button[type="submit"]').click();
+      await expect(page.locator('.form-message--success')).toBeVisible();
+      expect(posted).toBe(true);
     });
   });
 
