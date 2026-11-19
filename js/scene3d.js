@@ -146,6 +146,9 @@ function webglAvailable() {
   }
 }
 
+/* NOT: Bu koşulların kopyası her 3D sayfasının <head>'inde küçük bir betik olarak var
+   ("scene-layout"). Buraya koşul eklerseniz oraya da ekleyin; eklemezseniz o cihazlarda
+   hero yazısı bir kez yer değiştirir (başka sorun çıkmaz). */
 function shouldSkip() {
   if (!pageKey || !PAGES[pageKey]) return true;
   /* Otomasyonla yönetilen tarayıcı (Playwright vb.): paralel testlerde WebGL işlemciyi kilitler.
@@ -155,6 +158,13 @@ function shouldSkip() {
   if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return true;
   if ((navigator.deviceMemory || 8) < 2) return true;
   return !webglAvailable();
+}
+
+/* <head>'deki küçük betik 3D açılacak diye tahmin ederse <html>'e "scene-layout" ekler: hero yazısı
+   baştan son yerinde (masaüstünde solda) durur, 3D yüklenince kaymaz. 3D açılmayacaksa bu sınıf
+   kaldırılır ve sayfa düz tasarıma (ortalı yazı) döner. */
+function dropLayout() {
+  document.documentElement.classList.remove('scene-layout', 'has-3d');
 }
 
 /* Sayfa yüklendikten sonra, tarayıcı boşta iken çalıştır */
@@ -170,13 +180,14 @@ function whenIdle() {
 }
 
 async function start() {
-  if (shouldSkip()) return;
+  if (shouldSkip()) { dropLayout(); return; }
   await whenIdle();
   let THREE;
   try {
     THREE = await import(THREE_URL);
   } catch (e) {
     console.warn('[scene3d] Three.js yüklenemedi, düz tasarım kullanılıyor.', e);
+    dropLayout();
     return;
   }
   /* Kalite eklentileri: ortam yansıması (her cihaz) + parlama/kenar yumuşatma (sadece masaüstü).
@@ -207,7 +218,7 @@ async function start() {
     boot(THREE, A);
   } catch (e) {
     console.warn('[scene3d] 3D sahne başlatılamadı, düz tasarım kullanılıyor.', e);
-    document.documentElement.classList.remove('has-3d');
+    dropLayout();
     const c = document.getElementById('scene3d');
     if (c) c.remove();
   }
@@ -1762,7 +1773,7 @@ function boot(THREE, A) {
   /* WebGL bağlamı kaybolursa düz tasarıma dön */
   canvas.addEventListener('webglcontextlost', function (e) {
     e.preventDefault();
-    document.documentElement.classList.remove('has-3d');
+    dropLayout();
     canvas.style.display = 'none';
   });
 

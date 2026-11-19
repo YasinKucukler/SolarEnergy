@@ -51,6 +51,8 @@
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
+  <!-- 3D açılacaksa hero yazısını baştan son yerine koy (3D yüklenince kaymasın). Koşullar js/scene3d.js → shouldSkip() ile aynı -->
+  <script>(function(){var n=navigator,c=n.connection||{},m=function(q){return matchMedia(q).matches};if(m('(prefers-reduced-motion: reduce)')||c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||(n.deviceMemory||8)<2||(n.webdriver&&!/[?&]3d=1\b/.test(location.search)))return;document.documentElement.classList.add('scene-layout');})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

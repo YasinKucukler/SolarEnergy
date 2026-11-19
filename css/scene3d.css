@@ -115,28 +115,36 @@ html.has-3d .scene-window__caption {
 /* ---- Hero'lar — şeffaf, maket arkada ---- */
 html.has-3d main > :is(.hero, .solar-hero, .camera-hero, .eng-hero, .page-hero) {
   background: transparent;
+}
+
+/* ---- Hero yerleşimi: 3D'yi BEKLEMEDEN uygulanır ----
+   html.scene-layout, sayfanın <head>'indeki küçük betikle ilk çizimden önce eklenir
+   (3D'nin açılacağı tahmin edilen cihazlarda). Böylece hero yazısı baştan son yerinde
+   durur; 3D birkaç saniye sonra yüklendiğinde ortadan sola kaymaz.
+   3D açılmazsa js/scene3d.js bu sınıfı kaldırır. Renk/saydamlık kuralları has-3d'de kalır. */
+html:is(.has-3d, .scene-layout) main > :is(.hero, .solar-hero, .camera-hero, .eng-hero, .page-hero) {
   display: flex;
   align-items: center;
 }
 
-html.has-3d main > .hero {
+html:is(.has-3d, .scene-layout) main > .hero {
   min-height: calc(100vh - var(--nav-height));
   min-height: calc(100svh - var(--nav-height));
 }
 
-html.has-3d main > :is(.solar-hero, .camera-hero, .eng-hero) {
+html:is(.has-3d, .scene-layout) main > :is(.solar-hero, .camera-hero, .eng-hero) {
   min-height: calc(88vh - var(--nav-height));
   min-height: calc(88svh - var(--nav-height));
 }
 
-html.has-3d main > .page-hero {
+html:is(.has-3d, .scene-layout) main > .page-hero {
   min-height: 46vh;
   min-height: 46svh;
   justify-content: center;
 }
 
-html.has-3d main > :is(.hero, .page-hero) > .container,
-html.has-3d :is(.solar-hero__content, .camera-hero__content, .eng-hero__content) {
+html:is(.has-3d, .scene-layout) main > :is(.hero, .page-hero) > .container,
+html:is(.has-3d, .scene-layout) :is(.solar-hero__content, .camera-hero__content, .eng-hero__content) {
   width: 100%;
 }
 
@@ -185,18 +193,19 @@ html.has-3d :is(.solar-hero__content, .camera-hero__content, .eng-hero__content)
       rgba(var(--scene-shade), 0) 62%);
   }
 
-  html.has-3d .hero .hero__content,
-  html.has-3d :is(.solar-hero__content, .camera-hero__content, .eng-hero__content) {
+  /* Yerleşim — 3D'den önce de (scene-layout) uygulanır, yazı sonradan kaymaz */
+  html:is(.has-3d, .scene-layout) .hero .hero__content,
+  html:is(.has-3d, .scene-layout) :is(.solar-hero__content, .camera-hero__content, .eng-hero__content) {
     text-align: left;
     max-width: 580px;
     margin-left: 0;
   }
 
-  html.has-3d :is(.solar-hero__content, .camera-hero__content, .eng-hero__content) {
+  html:is(.has-3d, .scene-layout) :is(.solar-hero__content, .camera-hero__content, .eng-hero__content) {
     margin-left: max(var(--container-padding), calc((100% - var(--container-max)) / 2 + var(--container-padding)));
   }
 
-  html.has-3d :is(.hero, .solar-hero, .camera-hero, .eng-hero) .hero__buttons {
+  html:is(.has-3d, .scene-layout) :is(.hero, .solar-hero, .camera-hero, .eng-hero) .hero__buttons {
     justify-content: flex-start;
   }
 }

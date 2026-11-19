@@ -38,6 +38,7 @@ Tur rotası `[saniye, kamera konumu, bakılan nokta]` satırlarından oluşur. B
 ## Hız kuralı
 
 - Sayfa 3D'yi beklemez. Önce normal tasarımla açılır, Three.js (sıkıştırılmış ~170 KB) **sayfa yüklendikten sonra** tarayıcı boştayken CDN'den gelir.
+- **Yazı kaymaz:** 3D'nin açılacağı cihazlarda hero yazısı ilk çizimden itibaren son yerinde durur (masaüstünde solda). Bunu her 3D sayfasının `<head>`'indeki küçük betik yapar: `<html>`'e `scene-layout` ekler. Koşulları `js/scene3d.js` → `shouldSkip()` ile aynıdır; birini değiştirirseniz diğerini de değiştirin. 3D sonradan açılamazsa sınıf kaldırılır ve yazı ortaya döner (nadir).
 - Hiç 3D model veya doku dosyası indirilmez, her şey kodla çizilir.
 - Telefon ve zayıf cihazlarda hafif mod çalışır: gölge yok, düşük çözünürlük, 30 fps.
 - Şu durumlarda 3D **hiç yüklenmez**, site düz tasarımıyla görünür:
