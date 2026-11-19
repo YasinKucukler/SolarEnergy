@@ -30,6 +30,17 @@ https://www.siteniz.com/urunler.html#paket-bag-evi
 
 ## Ürün eklemek / değiştirmek
 
+### Yönetici panelinden (önerilen)
+
+1. `admin.html` → giriş → **Ürünler** sekmesi.
+2. **Yeni ürün** ya da karttaki kalem ile düzenle. Oklarla sıralayın, çöp kutusuyla silin.
+3. Fotoğraf seçerseniz tarayıcıda küçültülür. Yayınlayınca `img/urunler/<id>.jpg` olarak kaydedilir.
+4. Değişiklikler önce **taslak** olur. Üstteki **Yayınla** → `site-content.json` indir → komutu çalıştırın → GitHub Desktop'tan push.
+
+Ürünün linkteki kısa adı (`id`) ilk kayıtta addan üretilir ve sonra değişmez. Adı değiştirseniz de paylaşılmış linkler çalışmaya devam eder.
+
+### Elle (JSON)
+
 Kartları HTML'de elle düzenlemeyin. `data/site-content.json` → `"products"` listesini düzenleyin, sonra:
 
 ```

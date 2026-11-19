@@ -1264,6 +1264,43 @@ test.describe('16. Urunler', () => {
     await expect(page.locator('#order-dialog')).toBeVisible();
   });
 
+  test('PRD-07: Admin Urunler sekmesi — urun ekle, duzenle, taslaga yazilir', async ({ page }) => {
+    await page.goto(PAGES.admin);
+    await page.evaluate(() => localStorage.removeItem('solarenerji_content_draft'));
+    await page.locator('#admin-password').fill(ADMIN_PASSWORD);
+    await page.locator('#login-form button[type="submit"]').click();
+    await page.click('#tab-products');
+    await expect(page.locator('#panel-products')).toBeVisible();
+    const before = await page.locator('#products-list .admin-project').count();
+    expect(before).toBeGreaterThan(0);
+
+    // Yeni urun
+    await page.click('#prod-add');
+    await page.fill('#prod-title', 'Balkon Güneş Kiti');
+    await page.selectOption('#prod-type', 'urun');
+    await page.fill('#prod-price', '12.500 ₺');
+    await page.fill('#prod-features', '• 400 W panel\nMikro inverter\n\n');
+    await page.click('#product-form button[type="submit"]');
+    await expect(page.locator('#products-list .admin-project')).toHaveCount(before + 1);
+    await expect(page.locator('#publish-bar')).toBeVisible();
+    await expect(page.locator('#publish-summary')).toContainText('Ürünler: 1 yeni');
+
+    const draft = await page.evaluate(() => JSON.parse(localStorage.getItem('solarenerji_content_draft')));
+    const p = draft.products.find((x) => x.title === 'Balkon Güneş Kiti');
+    expect(p.id).toBe('balkon-gunes-kiti');
+    expect(p.type).toBe('urun');
+    expect(p.price).toBe('12.500 ₺');
+    expect(p.features).toEqual(['400 W panel', 'Mikro inverter']);
+    // Projeler ve ayarlar korunur
+    expect(draft.projects.length).toBeGreaterThan(0);
+    expect(draft.contact.phone1).toMatch(/^\+90/);
+
+    // Bos ad kabul edilmez
+    await page.click('#prod-add');
+    await page.click('#product-form button[type="submit"]');
+    await expect(page.locator('#product-modal .form-error.visible')).toHaveCount(1);
+  });
+
   test('PRD-06: 375px genislikte yatay tasma yok', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(PAGES.products);

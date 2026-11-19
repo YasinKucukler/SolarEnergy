@@ -30,7 +30,7 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 - [x] Sayfa, filtreler, teklif formu → WhatsApp mesajı, menü ve footer linkleri, testler.
 - [ ] **Gerçek ürünler.** Şu an 7 örnek ürün var. `data/site-content.json` → `products` gerçek ürün, fiyat ve rozetlerle doldurulacak.
 - [ ] **Ürün fotoğrafları.** `img/urunler/` altına (4:3, ~800×600).
-- [ ] **Yönetici panelinden ürün düzenleme.** Şimdilik JSON elle düzenleniyor; panelde projelerdeki gibi bir "Ürünler" sekmesi eklenebilir.
+- [x] **Yönetici panelinden ürün düzenleme.** Panelde "Ürünler" sekmesi: ekle, düzenle, sırala, sil, fotoğraf yükle (taslak → yayınla).
 - [ ] Ana sayfaya "Öne çıkan paketler" bölümü (2–3 kart, Ürünler sayfasına link).
 - [ ] İstenirse: WhatsApp Business API ile mesajın müşteri "gönder"e basmadan düşmesi (ücretli, sunucu gerekir).
 

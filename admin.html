@@ -104,6 +104,9 @@
               <button class="admin-tab" role="tab" type="button" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">
                 <i class="fas fa-images"></i> Projeler
               </button>
+              <button class="admin-tab" role="tab" type="button" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1">
+                <i class="fas fa-box-open"></i> Ürünler
+              </button>
               <button class="admin-tab" role="tab" type="button" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">
                 <i class="fas fa-sliders-h"></i> Site Ayarları
               </button>
@@ -223,6 +226,34 @@
                 <div class="admin-empty" id="projects-empty" hidden>
                   <div class="admin-empty__icon"><i class="fas fa-images"></i></div>
                   <p>Bu kategoride proje yok.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= ÜRÜNLER ================= -->
+            <div class="admin-panel" role="tabpanel" id="panel-products" aria-labelledby="tab-products" hidden>
+              <div class="admin-card">
+                <div class="admin-card__head">
+                  <div>
+                    <h2 class="admin-card__title">Ürünler ve Hazır Paketler</h2>
+                    <p class="admin-card__desc">Sitedeki <a href="urunler.html" target="_blank" rel="noopener">Ürünler</a> sayfasındaki kartlar. Sıralama sitede de aynıdır. Müşteri "Teklif İste" ile WhatsApp'tan yazar.</p>
+                  </div>
+                  <div class="admin-card__actions">
+                    <select id="prod-filter" class="form-input admin-select" aria-label="Ürünleri filtrele">
+                      <option value="">Tümü</option>
+                      <option value="type:paket">Hazır paketler</option>
+                      <option value="type:urun">Tek ürünler</option>
+                      <option value="category:gunes-enerjisi">Güneş Enerjisi</option>
+                      <option value="category:kamera">Güvenlik</option>
+                      <option value="category:muhendislik">Mühendislik</option>
+                    </select>
+                    <button type="button" class="btn btn--primary btn--sm" id="prod-add"><i class="fas fa-plus"></i> Yeni ürün</button>
+                  </div>
+                </div>
+                <div class="admin-projects" id="products-list"></div>
+                <div class="admin-empty" id="products-empty" hidden>
+                  <div class="admin-empty__icon"><i class="fas fa-box-open"></i></div>
+                  <p>Bu filtrede ürün yok.</p>
                 </div>
               </div>
             </div>
@@ -439,6 +470,82 @@
                       <button type="button" class="btn btn--sm admin-btn-ghost" id="proj-image-clear"><i class="fas fa-times"></i> Kaldır</button>
                       <span class="form-hint">Otomatik olarak 1200 px'e küçültülür. Fotoğraf yoksa ikon gösterilir:</span>
                       <select class="form-input admin-select" id="proj-icon" aria-label="Fotoğraf yoksa gösterilecek ikon"></select>
+                    </div>
+                  </div>
+                </div>
+                <div class="admin-detail-actions">
+                  <button type="submit" class="btn btn--primary btn--sm"><i class="fas fa-check"></i> Kaydet</button>
+                  <button type="button" class="btn btn--sm admin-btn-ghost" data-close-modal>Vazgeç</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               ÜRÜN DÜZENLEME MODALI
+               ========================================== -->
+          <div class="admin-message-detail" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+            <div class="admin-message-detail__content">
+              <button class="admin-message-detail__close" type="button" data-close-modal aria-label="Kapat">
+                <i class="fas fa-times"></i>
+              </button>
+              <h2 class="admin-modal__title" id="product-modal-title">Ürün</h2>
+              <form id="product-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="prod-title">Ürün adı *</label>
+                  <input class="form-input" id="prod-title" maxlength="80" required placeholder="Ör. Bağ Evi Solar Paketi">
+                  <span class="form-error"></span>
+                </div>
+                <div class="admin-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="prod-type">Tür</label>
+                    <select class="form-input" id="prod-type">
+                      <option value="paket">Hazır paket</option>
+                      <option value="urun">Tek ürün</option>
+                    </select>
+                    <span class="form-hint">Tek üründe müşteriye adet sorulur.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prod-category">Kategori</label>
+                    <select class="form-input" id="prod-category">
+                      <option value="gunes-enerjisi">Güneş Enerjisi</option>
+                      <option value="kamera">Güvenlik</option>
+                      <option value="muhendislik">Mühendislik</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prod-price">Fiyat</label>
+                    <input class="form-input" id="prod-price" maxlength="40" placeholder="Ör. 24.900 ₺ ya da 15.000 ₺'den başlayan">
+                    <span class="form-hint">Boş bırakılırsa "Fiyat için teklif alın" yazar.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prod-badge">Rozet</label>
+                    <input class="form-input" id="prod-badge" maxlength="24" placeholder="Ör. Çok Tercih Edilen, Yeni">
+                    <span class="form-hint">Görselin köşesinde görünür. İsteğe bağlı.</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prod-desc">Kısa açıklama</label>
+                  <textarea class="form-textarea" id="prod-desc" rows="2" maxlength="220" placeholder="1–2 cümle"></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prod-features">Özellikler</label>
+                  <textarea class="form-textarea" id="prod-features" rows="4" maxlength="600" placeholder="Her satıra bir madde&#10;Ör. 4 adet kamera&#10;Gece görüşü"></textarea>
+                  <span class="form-hint">Kartta tik işaretiyle listelenir. En fazla 8 madde.</span>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <span class="form-label">Görsel</span>
+                  <div class="admin-image-pick">
+                    <div class="admin-image-pick__preview" id="prod-image-preview"></div>
+                    <div class="admin-image-pick__controls">
+                      <label class="btn btn--sm admin-btn-ghost admin-file-btn">
+                        <i class="fas fa-upload"></i> Fotoğraf seç
+                        <input type="file" id="prod-image" accept="image/jpeg,image/png,image/webp" class="sr-only">
+                      </label>
+                      <button type="button" class="btn btn--sm admin-btn-ghost" id="prod-image-clear"><i class="fas fa-times"></i> Kaldır</button>
+                      <span class="form-hint">Otomatik olarak küçültülür (yatay, 4:3 iyi durur). Fotoğraf yoksa ikon gösterilir:</span>
+                      <select class="form-input admin-select" id="prod-icon" aria-label="Fotoğraf yoksa gösterilecek ikon"></select>
                     </div>
                   </div>
                 </div>

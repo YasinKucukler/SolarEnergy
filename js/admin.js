@@ -53,11 +53,20 @@
     'kamera': ['fa-video', 'fa-shield-halved', 'fa-house-lock', 'fa-bolt', 'fa-eye', 'fa-store'],
     'muhendislik': ['fa-cube', 'fa-print', 'fa-code', 'fa-drafting-compass', 'fa-microchip', 'fa-gears']
   };
+  /* Ürünler sekmesi — fotoğraf yoksa seçilebilecek ikonlar */
+  var PRODUCT_ICONS = {
+    'gunes-enerjisi': ['fa-solar-panel', 'fa-house-chimney', 'fa-caravan', 'fa-car-battery', 'fa-plug', 'fa-sun', 'fa-bolt', 'fa-seedling', 'fa-campground'],
+    'kamera': ['fa-video', 'fa-bolt', 'fa-shield-halved', 'fa-house-lock', 'fa-bell', 'fa-eye', 'fa-store'],
+    'muhendislik': ['fa-cube', 'fa-print', 'fa-code', 'fa-drafting-compass', 'fa-microchip', 'fa-gears']
+  };
+  var PRODUCT_TYPE_NAMES = { paket: 'Paket', urun: 'Ürün' };
   var ICON_LABELS = {
     'fa-solar-panel': 'Güneş paneli', 'fa-sun': 'Güneş', 'fa-bolt': 'Şimşek', 'fa-battery-full': 'Batarya',
     'fa-house': 'Ev', 'fa-tractor': 'Tarım', 'fa-video': 'Kamera', 'fa-shield-halved': 'Kalkan',
     'fa-house-lock': 'Güvenli ev', 'fa-eye': 'Göz', 'fa-store': 'İşyeri', 'fa-cube': 'Küp',
-    'fa-print': 'Yazıcı', 'fa-code': 'Kod', 'fa-drafting-compass': 'Pergel', 'fa-microchip': 'Çip', 'fa-gears': 'Dişliler'
+    'fa-print': 'Yazıcı', 'fa-code': 'Kod', 'fa-drafting-compass': 'Pergel', 'fa-microchip': 'Çip', 'fa-gears': 'Dişliler',
+    'fa-house-chimney': 'Bağ evi', 'fa-caravan': 'Karavan', 'fa-car-battery': 'Akü', 'fa-plug': 'Priz / inverter',
+    'fa-seedling': 'Bahçe', 'fa-campground': 'Kamp', 'fa-bell': 'Alarm'
   };
 
   /** UTF-8 metnin SHA-256 özeti (hex). Senkron; http üzerinde de çalışır. */
@@ -284,6 +293,8 @@
       $(t.getAttribute('aria-controls')).hidden = !on;
     });
     store('session', TAB_KEY, tab.id);
+    /* Telefonda sekme çubuğu yana kayar — seçilen sekme ekranda kalsın */
+    if (tab.scrollIntoView) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (focus) tab.focus();
   }
 
@@ -689,6 +700,10 @@
 
   function readDraft() {
     try { draft = JSON.parse(store('local', DRAFT_KEY) || 'null'); } catch (e) { draft = null; }
+    /* Ürünler sekmesinden önce kaydedilmiş taslakta ürün listesi yok — yayındakini al, yoksa yayınlayınca ürünler silinirdi */
+    if (draft && published && !Array.isArray(draft.products) && Array.isArray(published.products)) {
+      draft.products = clone(published.products);
+    }
     if (draft && published && sameAsPublished(draft)) {
       /* Taslak yayına alınmış — temizle */
       store('local', DRAFT_KEY, null);
@@ -699,13 +714,15 @@
   /** Yayına alındıktan sonra gömülü görseller yol olur; karşılaştırırken bunu hesaba kat */
   function normalizeForCompare(c, ref) {
     var x = clone(c);
-    (x.projects || []).forEach(function (p) {
-      if (p.imageData) {
-        var refList = (ref && ref.projects) || [];
-        var match = refList[indexById(refList, p.id)];
-        p.image = match && match.image ? match.image : '__new__';
-        delete p.imageData;
-      }
+    ['projects', 'products'].forEach(function (key) {
+      (x[key] || []).forEach(function (p) {
+        if (p.imageData) {
+          var refList = (ref && ref[key]) || [];
+          var match = refList[indexById(refList, p.id)];
+          p.image = match && match.image ? match.image : '__new__';
+          delete p.imageData;
+        }
+      });
     });
     return JSON.stringify(x);
   }
@@ -743,23 +760,27 @@
     if ((published.formspreeId || '') !== (draft.formspreeId || '')) out.push('Formspree ID: ' + (draft.formspreeId || '(boş)'));
     if (JSON.stringify(published.stats) !== JSON.stringify(draft.stats)) out.push('Ana sayfa sayaçları');
 
-    var oldById = {};
-    published.projects.forEach(function (p) { oldById[p.id] = p; });
-    var added = 0, edited = 0, removed = 0;
-    draft.projects.forEach(function (p) {
-      var o = oldById[p.id];
-      if (!o) added++;
-      else if (p.imageData || JSON.stringify(o) !== JSON.stringify(p)) edited++;
+    [['projects', 'Projeler'], ['products', 'Ürünler']].forEach(function (pair) {
+      var before = published[pair[0]] || [];
+      var after = draft[pair[0]] || [];
+      var oldById = {};
+      before.forEach(function (p) { oldById[p.id] = p; });
+      var added = 0, edited = 0, removed = 0;
+      after.forEach(function (p) {
+        var o = oldById[p.id];
+        if (!o) added++;
+        else if (p.imageData || JSON.stringify(o) !== JSON.stringify(p)) edited++;
+      });
+      var newIds = after.map(function (p) { return p.id; });
+      before.forEach(function (p) { if (newIds.indexOf(p.id) === -1) removed++; });
+      var orderChanged = !added && !removed && JSON.stringify(newIds) !== JSON.stringify(before.map(function (p) { return p.id; }));
+      var parts = [];
+      if (added) parts.push(added + ' yeni');
+      if (edited) parts.push(edited + ' düzenlendi');
+      if (removed) parts.push(removed + ' silindi');
+      if (orderChanged) parts.push('sıralama');
+      if (parts.length) out.push(pair[1] + ': ' + parts.join(', '));
     });
-    var newIds = draft.projects.map(function (p) { return p.id; });
-    published.projects.forEach(function (p) { if (newIds.indexOf(p.id) === -1) removed++; });
-    var orderChanged = !added && !removed && JSON.stringify(newIds) !== JSON.stringify(published.projects.map(function (p) { return p.id; }));
-    var parts = [];
-    if (added) parts.push(added + ' yeni');
-    if (edited) parts.push(edited + ' düzenlendi');
-    if (removed) parts.push(removed + ' silindi');
-    if (orderChanged) parts.push('sıralama');
-    if (parts.length) out.push('Projeler: ' + parts.join(', '));
     return out;
   }
 
@@ -768,6 +789,7 @@
     $('publish-bar').hidden = !draft;
     $('publish-summary').textContent = changes.length ? changes.slice(0, 3).join(' · ') + (changes.length > 3 ? ' …' : '') : '';
     renderProjects();
+    renderProductList();
     fillSettings();
     renderFormspree();
   }
@@ -793,7 +815,9 @@
         contentError = 'Site içeriği yüklenemedi (data/site-content.json ve data/site-content.js bulunamadı). ' +
           'Proje klasöründe "npm run content" çalıştırıp sayfayı yenileyin.';
         contentUnavailable($('projects-list'));
+        contentUnavailable($('products-list'));
         $('proj-add').disabled = true;
+        $('prod-add').disabled = true;
         each('#settings-form input, #settings-form button, #formspree-form input, #formspree-form button', function (el) { el.disabled = true; });
         $('settings-status').textContent = contentError;
         $('formspree-status').textContent = 'Bilinmiyor';
@@ -931,16 +955,16 @@
   $('proj-icon').addEventListener('change', updateImagePreview);
   $('proj-image-clear').addEventListener('click', function () { pendingImage = ''; $('proj-image').value = ''; updateImagePreview(); });
 
-  /** Fotoğrafı tarayıcıda küçült (en fazla 1200 px, JPEG) — depolama ve sayfa hızı için */
-  $('proj-image').addEventListener('change', function () {
-    var file = this.files && this.files[0];
+  /** Fotoğrafı tarayıcıda küçült (en uzun kenar `max` px, JPEG) — depolama ve sayfa hızı için.
+      Projeler ve Ürünler sekmesi ortak kullanır. */
+  function resizePhoto(input, max, done) {
+    var file = input.files && input.files[0];
     if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('Yalnızca JPG, PNG veya WebP.', true); return; }
     var reader = new FileReader();
     reader.onload = function () {
       var img = new Image();
       img.onload = function () {
-        var max = 1200;
         var scale = Math.min(1, max / Math.max(img.width, img.height));
         var canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
@@ -949,13 +973,16 @@
         ctx.fillStyle = '#fff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        pendingImage = canvas.toDataURL('image/jpeg', 0.82);
-        updateImagePreview();
+        done(canvas.toDataURL('image/jpeg', 0.82));
       };
       img.onerror = function () { toast('Fotoğraf okunamadı.', true); };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
+  }
+
+  $('proj-image').addEventListener('change', function () {
+    resizePhoto(this, 1200, function (data) { pendingImage = data; updateImagePreview(); });
   });
 
   $('project-form').addEventListener('submit', function (e) {
@@ -984,6 +1011,176 @@
     if (saveDraft(next)) {
       closeModal();
       toast(editingProjectId ? 'Proje güncellendi (taslak)' : 'Proje eklendi (taslak)');
+    }
+  });
+
+  /* ---- Ürünler (urunler.html) ---- */
+  var prodFilter = '';
+  var editingProductId = null;
+  var pendingProductImage; /* undefined: değişmedi, '': kaldırıldı, 'data:…': yeni */
+
+  function productList(c) { return (c && c.products) || []; }
+
+  function productIcon(p) {
+    var icons = PRODUCT_ICONS[p.category] || PRODUCT_ICONS['gunes-enerjisi'];
+    return /^fa-[a-z0-9-]+$/.test(p.icon || '') ? p.icon : icons[0];
+  }
+
+  /** Ürün adından linkte görünen kısa ad: "Bağ Evi Solar Paketi" → "bag-evi-solar-paketi" */
+  function slugify(text) {
+    var map = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'i̇': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
+    return lower(text).replace(/[çğıöşüâîû]|i̇/g, function (ch) { return map[ch] || ''; })
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'urun';
+  }
+
+  function uniqueProductId(base, list) {
+    var id = base, n = 2;
+    while (indexById(list, id) !== -1) id = base + '-' + (n++);
+    return id;
+  }
+
+  function matchesProdFilter(p) {
+    if (!prodFilter) return true;
+    var kv = prodFilter.split(':');
+    return p[kv[0]] === kv[1];
+  }
+
+  function renderProductList() {
+    if (!published) return;
+    var list = productList(working());
+    var shown = list.filter(matchesProdFilter);
+    $('products-empty').hidden = shown.length > 0;
+    $('products-list').innerHTML = shown.map(function (p) {
+      var idx = list.indexOf(p);
+      var src = p.imageData || p.image;
+      var visual = src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '<i class="fas ' + esc(productIcon(p)) + '" aria-hidden="true"></i>';
+      return '<article class="admin-project" data-id="' + esc(p.id) + '">' +
+        '<div class="admin-project__image project-card__image--' + (CATEGORY_CLASS[p.category] || 'solar') + '">' + visual +
+          '<span class="admin-project__badge">' + esc(PRODUCT_TYPE_NAMES[p.type] || 'Ürün') + ' · ' + esc(SERVICE_NAMES[p.category] || '') + '</span>' +
+          (p.badge ? '<span class="admin-project__badge admin-project__badge--right">' + esc(p.badge) + '</span>' : '') +
+        '</div>' +
+        '<div class="admin-project__body">' +
+          '<h3 class="admin-project__title">' + esc(p.title) + '</h3>' +
+          '<p class="admin-project__price">' + (p.price ? esc(p.price) : '<span>Fiyat yok — "teklif alın" yazar</span>') + '</p>' +
+          '<p class="admin-project__desc">' + esc(p.desc || '') + '</p>' +
+        '</div>' +
+        '<div class="admin-project__actions">' +
+          '<button type="button" data-act="up" aria-label="Öne al" title="Öne al"' + (idx === 0 ? ' disabled' : '') + '><i class="fas fa-arrow-left"></i></button>' +
+          '<button type="button" data-act="down" aria-label="Sona al" title="Sona al"' + (idx === list.length - 1 ? ' disabled' : '') + '><i class="fas fa-arrow-right"></i></button>' +
+          '<button type="button" data-act="edit" aria-label="Düzenle" title="Düzenle"><i class="fas fa-pen"></i></button>' +
+          '<button type="button" data-act="delete" aria-label="Sil" title="Sil"><i class="fas fa-trash"></i></button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  $('prod-filter').addEventListener('change', function () { prodFilter = this.value; renderProductList(); });
+
+  $('products-list').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var id = btn.closest('.admin-project').getAttribute('data-id');
+    var next = clone(working());
+    next.products = productList(next);
+    var list = next.products;
+    var i = indexById(list, id);
+    if (i === -1) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'edit') { openProductForm(list[i]); return; }
+    if (act === 'delete') {
+      if (!confirm('"' + list[i].title + '" silinsin mi?')) return;
+      list.splice(i, 1);
+    } else {
+      var j = act === 'up' ? i - 1 : i + 1;
+      if (j < 0 || j >= list.length) return;
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    saveDraft(next);
+  });
+
+  $('prod-add').addEventListener('click', function () { openProductForm(null); });
+
+  function fillProductIcons(category, current) {
+    var icons = PRODUCT_ICONS[category];
+    $('prod-icon').innerHTML = icons.map(function (ic) {
+      return '<option value="' + ic + '"' + (ic === current ? ' selected' : '') + '>' + esc(ICON_LABELS[ic] || ic) + '</option>';
+    }).join('');
+  }
+
+  function updateProductPreview() {
+    var list = productList(working());
+    var p = editingProductId ? list[indexById(list, editingProductId)] : null;
+    var src = pendingProductImage !== undefined ? pendingProductImage : (p ? (p.imageData || p.image) : '');
+    var box = $('prod-image-preview');
+    box.className = 'admin-image-pick__preview project-card__image--' + CATEGORY_CLASS[$('prod-category').value];
+    box.innerHTML = src ? '<img src="' + esc(src) + '" alt="Önizleme">' : '<i class="fas ' + esc($('prod-icon').value) + '" aria-hidden="true"></i>';
+    $('prod-image-clear').hidden = !src;
+  }
+
+  function openProductForm(p) {
+    var form = $('product-form');
+    form.reset();
+    clearErrors(form);
+    editingProductId = p ? p.id : null;
+    pendingProductImage = undefined;
+    $('product-modal-title').textContent = p ? 'Ürünü düzenle' : 'Yeni ürün';
+    var kv = prodFilter.split(':');
+    $('prod-title').value = p ? p.title : '';
+    $('prod-type').value = p ? p.type : (kv[0] === 'type' ? kv[1] : 'paket');
+    $('prod-category').value = p ? p.category : (kv[0] === 'category' ? kv[1] : 'gunes-enerjisi');
+    $('prod-price').value = p ? (p.price || '') : '';
+    $('prod-badge').value = p ? (p.badge || '') : '';
+    $('prod-desc').value = p ? (p.desc || '') : '';
+    $('prod-features').value = p ? (p.features || []).join('\n') : '';
+    fillProductIcons($('prod-category').value, p && p.icon);
+    updateProductPreview();
+    openModal($('product-modal'));
+  }
+
+  $('prod-category').addEventListener('change', function () {
+    fillProductIcons(this.value);
+    updateProductPreview();
+  });
+  $('prod-icon').addEventListener('change', updateProductPreview);
+  $('prod-image-clear').addEventListener('click', function () { pendingProductImage = ''; $('prod-image').value = ''; updateProductPreview(); });
+  $('prod-image').addEventListener('change', function () {
+    resizePhoto(this, 1000, function (data) { pendingProductImage = data; updateProductPreview(); });
+  });
+
+  $('product-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErrors(this);
+    var title = $('prod-title').value.trim();
+    if (title.length < 2) { fieldError($('prod-title'), 'Ürün adı en az 2 karakter olmalı.'); return; }
+    var features = $('prod-features').value.split('\n')
+      .map(function (s) { return s.replace(/^[\s•\-*✓✔]+/, '').trim(); })
+      .filter(Boolean);
+    if (features.length > 8) { fieldError($('prod-features'), 'En fazla 8 madde (' + features.length + ' yazıldı).'); return; }
+
+    var next = clone(working());
+    next.products = productList(next);
+    var p;
+    if (editingProductId) {
+      p = next.products[indexById(next.products, editingProductId)];
+      if (!p) { closeModal(); return; }
+    } else {
+      /* id linkte görünür (urunler.html?urun=…) — sonradan değişmez, paylaşılan linkler bozulmasın */
+      p = { id: uniqueProductId(slugify(title), next.products), image: '' };
+      next.products.push(p);
+    }
+    p.type = $('prod-type').value;
+    p.category = $('prod-category').value;
+    p.title = title;
+    p.desc = $('prod-desc').value.trim();
+    p.features = features;
+    p.price = $('prod-price').value.trim();
+    p.badge = $('prod-badge').value.trim();
+    p.icon = $('prod-icon').value;
+    if (pendingProductImage === '') { p.image = ''; delete p.imageData; }
+    else if (pendingProductImage) { p.imageData = pendingProductImage; }
+
+    if (saveDraft(next)) {
+      closeModal();
+      toast(editingProductId ? 'Ürün güncellendi (taslak)' : 'Ürün eklendi (taslak)');
     }
   });
 

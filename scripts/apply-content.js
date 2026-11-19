@@ -27,7 +27,6 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_FILE = path.join(ROOT, 'data', 'site-content.json');
-const IMG_DIR = path.join(ROOT, 'img', 'projeler');
 
 const CATEGORIES = {
   'gunes-enerjisi': { cls: 'solar', fallbackIcon: 'fa-solar-panel' },
@@ -134,18 +133,22 @@ function replaceAll(html, pattern, replacement) {
   return [out, n];
 }
 
-/* ---- 1. Görseller ---- */
-if (!dryRun && !fs.existsSync(IMG_DIR)) fs.mkdirSync(IMG_DIR, { recursive: true });
-newContent.projects.forEach((p) => {
-  if (!p.imageData) return;
-  const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(p.imageData);
-  if (!m) fail(`"${p.title}" projesinin görsel verisi bozuk`);
-  const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
-  const rel = `img/projeler/${p.id}.${ext}`;
-  if (!dryRun) fs.writeFileSync(path.join(ROOT, rel), Buffer.from(m[2], 'base64'));
-  report.push(`  ${rel.padEnd(26)} görsel yazıldı`);
-  p.image = rel;
-  delete p.imageData;
+/* ---- 1. Görseller (panelde yüklenen, JSON'a gömülü) → img/projeler/ ve img/urunler/ ---- */
+[['projects', 'projeler', 'projesinin'], ['products', 'urunler', 'ürününün']].forEach(([key, dir, label]) => {
+  (newContent[key] || []).forEach((p) => {
+    if (!p.imageData) return;
+    const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(p.imageData);
+    if (!m) fail(`"${p.title}" ${label} görsel verisi bozuk`);
+    const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
+    const rel = `img/${dir}/${p.id}.${ext}`;
+    if (!dryRun) {
+      fs.mkdirSync(path.join(ROOT, 'img', dir), { recursive: true });
+      fs.writeFileSync(path.join(ROOT, rel), Buffer.from(m[2], 'base64'));
+    }
+    report.push(`  ${rel.padEnd(26)} görsel yazıldı`);
+    p.image = rel;
+    delete p.imageData;
+  });
 });
 
 /* ---- 2. Proje kartları ---- */

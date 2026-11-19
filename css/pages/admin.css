@@ -104,6 +104,21 @@
   display: none;
 }
 
+/* Telefonda 5 sekme sığmıyor: sekmeler sıkılaşır, sağ kenar hafifçe solarak devamı olduğunu gösterir */
+@media (max-width: 575px) {
+  .admin-tabs {
+    gap: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+  .admin-tabs .admin-tab {
+    padding: var(--space-3);
+  }
+  .admin-tabs .admin-tab:last-child {
+    margin-right: var(--space-8); /* son sekme solmuş kenarın altında kalmasın */
+  }
+}
+
 .admin-tab {
   display: inline-flex;
   align-items: center;
@@ -746,9 +761,31 @@ legend.admin-card__title + * {
   font-weight: var(--fw-semibold);
 }
 
+/* Ürünler sekmesi: rozet sağ üstte */
+.admin-project__badge--right {
+  left: auto;
+  right: var(--space-2);
+  background-color: #fff;
+  color: var(--color-primary);
+}
+
 .admin-project__body {
   padding: var(--space-3) var(--space-4);
   flex: 1;
+}
+
+/* Ürünler sekmesi: fiyat satırı */
+.admin-project__price {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-bottom: var(--space-1);
+}
+
+.admin-project__price span {
+  font-weight: var(--fw-normal);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }
 
 .admin-project__title {
