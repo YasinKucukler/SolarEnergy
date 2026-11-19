@@ -208,7 +208,7 @@ function renderProducts() {
       `${pad}    <div class="product-card__footer">`,
       `${pad}      ${price}`,
       `${pad}      <button type="button" class="btn btn--primary btn--sm product-card__cta" data-product="${p.id}" data-title="${esc(p.title)}" data-type="${PRODUCT_TYPES[p.type]}">`,
-      `${pad}        <i class="fab fa-whatsapp" aria-hidden="true"></i> Teklif İste`,
+      `${pad}        <i class="fas fa-cart-plus" aria-hidden="true"></i> <span>Sepete Ekle</span>`,
       `${pad}      </button>`,
       `${pad}    </div>`,
       `${pad}  </div>`,

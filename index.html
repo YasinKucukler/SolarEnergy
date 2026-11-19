@@ -64,6 +64,7 @@
   <link rel="stylesheet" href="css/dark-mode.css">
   <link rel="stylesheet" href="css/pages/home.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cart.css">
   <!-- 3D sahne stilleri — sadece 3D yüklenince devreye girer -->
   <link rel="stylesheet" href="css/scene3d.css">
   <link rel="stylesheet" href="css/tailwind.css">
@@ -214,6 +215,11 @@
         <!-- Sağ taraf butonları -->
         <div class="header-actions">
           <!-- Tema değiştirme butonu (dark/light) -->
+          <!-- Sepet — tüm sayfalarda (js/cart.js); telefonda gizli, orada alttaki sepet çubuğu var -->
+          <button class="header-cart" id="cart-open-header" type="button" aria-label="Sepeti aç">
+            <i class="fas fa-cart-shopping" aria-hidden="true"></i>
+            <span class="header-cart__badge" id="cart-badge" hidden>0</span>
+          </button>
           <button class="theme-toggle" aria-label="Tema değiştir" type="button">
             <i class="fas fa-moon icon-moon"></i>
             <i class="fas fa-sun icon-sun"></i>
@@ -686,6 +692,7 @@
   <script src="js/scroll-animations.js"></script>
   <script src="js/counters.js"></script>
   <script src="js/smooth-scroll.js"></script>
+  <script src="js/cart.js"></script>
   <script src="js/main.js"></script>
   <!-- 3D arazi maketi — sayfa yüklendikten sonra arka planda yüklenir, açılışı yavaşlatmaz -->
   <script src="js/scene3d.js" defer></script>

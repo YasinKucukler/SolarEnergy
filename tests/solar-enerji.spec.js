@@ -1204,7 +1204,7 @@ test.describe('15. Performans', () => {
 // ============================================================================
 test.describe('16. Urunler', () => {
 
-  test('PRD-01: Urun kartlari ve Teklif Iste butonlari var', async ({ page }) => {
+  test('PRD-01: Urun kartlari ve Sepete Ekle butonlari var', async ({ page }) => {
     await page.goto(PAGES.products);
     const cards = page.locator('.product-card');
     expect(await cards.count()).toBeGreaterThan(0);
@@ -1220,29 +1220,57 @@ test.describe('16. Urunler', () => {
     await expect(page.locator('[data-filter="category:kamera"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('PRD-03: Bos form gonderilmez, hata mesajlari gorunur', async ({ page }) => {
+  test('PRD-03: Sepete ekle — sayac, alt cubuk ve "Sepette" durumu; sepet yenilemede korunur', async ({ page }) => {
     await page.goto(PAGES.products);
-    let waOpened = false;
-    await page.context().route('https://wa.me/**', (r) => { waOpened = true; return r.fulfill({ body: 'ok' }); });
-    await page.locator('.product-card__cta').first().click();
+    await page.evaluate(() => localStorage.removeItem('kck_cart'));
+    await page.reload();
+    await expect(page.locator('#cart-bar')).toBeHidden();
+    const btns = page.locator('.product-card__cta');
+    await btns.nth(0).click();
+    await btns.nth(1).click();
+    await expect(page.locator('#cart-badge')).toHaveText('2');
+    await expect(page.locator('#cart-bar')).toBeVisible();
+    await expect(btns.nth(0)).toHaveClass(/is-in-cart/);
+    // Sepetteki urune tekrar basmak sepeti acar (ikinci kez eklemez)
+    await btns.nth(0).click();
     await expect(page.locator('#order-dialog')).toBeVisible();
-    await page.click('.order-dialog__submit');
-    expect(await page.locator('#order-dialog .form-error.visible').count()).toBeGreaterThanOrEqual(3);
-    await expect(page.locator('#order-dialog')).toBeVisible();
-    expect(waOpened).toBe(false);
+    await expect(page.locator('#cart-list .cart-item')).toHaveCount(2);
+    await page.keyboard.press('Escape');
+    await page.reload();
+    await expect(page.locator('#cart-badge')).toHaveText('2');
   });
 
-  test('PRD-04: Dolu form WhatsApp mesajini urun ve musteri bilgisiyle acar', async ({ page }) => {
+  test('PRD-04: Sepet adetleri ve WhatsApp mesaji tum sepeti icerir; gonderince sepet bosalir', async ({ page }) => {
     await page.goto(PAGES.products);
+    await page.evaluate(() => localStorage.removeItem('kck_cart'));
+    await page.reload();
     // Masaustunde yeni sekmede acilir; bu yuzden istek sayfa degil baglam (context) duzeyinde yakalanir
     await page.context().route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' }));
-    const btn = page.locator('.product-card__cta[data-type="Ürün"]').first();
-    const title = await btn.getAttribute('data-title');
-    await btn.click();
+    const a = page.locator('.product-card__cta[data-type="Paket"]').first();
+    const b = page.locator('.product-card__cta[data-type="Ürün"]').first();
+    const titleA = await a.getAttribute('data-title');
+    const titleB = await b.getAttribute('data-title');
+    await a.click();
+    await b.click();
+
+    await page.click('#cart-open-bar');
+    const itemB = page.locator('.cart-item', { hasText: titleB });
+    await itemB.locator('[data-act="inc"]').click();
+    await itemB.locator('[data-act="inc"]').click();
+    await expect(itemB.locator('.cart-qty__value')).toHaveText('3');
+
+    await page.click('#cart-next');
+    await expect(page.locator('#order-summary')).toContainText(`${titleB} × 3`);
+    // Bos form gonderilmez
+    let waOpened = false;
+    page.context().on('request', (r) => { if (/wa\.me/.test(r.url())) waOpened = true; });
+    await page.click('.order-dialog__submit');
+    expect(await page.locator('#order-form .form-error.visible').count()).toBeGreaterThanOrEqual(3);
+    expect(waOpened).toBe(false);
+
     await page.fill('#order-name', 'Test Musteri');
     await page.fill('#order-phone', '05321234567');
     await page.selectOption('#order-location', 'Ortaca');
-    await page.fill('#order-qty', '3');
     const [req] = await Promise.all([
       page.context().waitForEvent('request', (r) => /wa\.me/.test(r.url())),
       page.click('.order-dialog__submit'),
@@ -1250,18 +1278,77 @@ test.describe('16. Urunler', () => {
     const u = new URL(req.url());
     expect(u.pathname).toMatch(/^\/90\d{10}$/);
     const text = u.searchParams.get('text');
-    expect(text).toContain(title);
+    expect(text).toContain('*Sepetim:*');
+    expect(text).toContain(`1. ${titleA} (Paket) × 1`);
+    expect(text).toContain(`2. ${titleB} (Ürün) × 3`);
     expect(text).toContain('Test Musteri');
     expect(text).toContain('0532 123 45 67');
     expect(text).toContain('Ortaca');
-    expect(text).toContain('*Adet:* 3');
+    // Telefonda ayni sekme WhatsApp'a gider; sayfaya donup sepetin bosaldigini kontrol et
+    await page.goto(PAGES.products);
+    await expect(page.locator('#cart-bar')).toBeHidden();
+    await expect(page.locator('#cart-badge')).toBeHidden();
   });
 
-  test('PRD-05: ?urun= linki formu dogrudan acar', async ({ page }) => {
+  test('PRD-05: ?urun= linki urunu sepete ekleyip sepeti acar; adet 1 iken eksi urunu cikarir', async ({ page }) => {
     await page.goto(PAGES.products);
+    await page.evaluate(() => localStorage.removeItem('kck_cart'));
     const id = await page.locator('.product-card').first().getAttribute('id');
     await page.goto(`${PAGES.products}?urun=${id}`);
     await expect(page.locator('#order-dialog')).toBeVisible();
+    await expect(page.locator(`.cart-item[data-id="${id}"]`)).toHaveCount(1);
+    await page.locator(`.cart-item[data-id="${id}"] [data-act="dec"]`).click();
+    await expect(page.locator('.cart-item')).toHaveCount(0);
+    await expect(page.locator('#cart-empty')).toBeVisible();
+    await expect(page.locator('#cart-next')).toBeDisabled();
+  });
+
+  test('PRD-09: Sepet tum sayfalarda — ana sayfada cubuk ve sepet penceresi calisir', async ({ page }) => {
+    test.setTimeout(40000); // 6 sayfa geziyor; paralel calismada 15 sn sinirina yaklasiyordu
+    await page.goto(PAGES.products);
+    await page.evaluate(() => localStorage.removeItem('kck_cart'));
+    await page.goto(PAGES.home);
+    await expect(page.locator('#cart-bar')).toBeHidden();
+
+    await page.goto(PAGES.products);
+    const btn = page.locator('.product-card__cta').first();
+    const title = await btn.getAttribute('data-title');
+    await btn.click();
+
+    for (const url of [PAGES.home, PAGES.contact, PAGES.solar]) {
+      await page.goto(url);
+      await expect(page.locator('#cart-bar')).toBeVisible();
+      await expect(page.locator('#cart-bar-count')).toHaveText('1 ürün');
+    }
+    await page.click('#cart-open-bar');
+    await expect(page.locator('#order-dialog')).toBeVisible();
+    await expect(page.locator('#cart-list .cart-item')).toHaveCount(1);
+    await expect(page.locator('#cart-list')).toContainText(title);
+    await page.click('#cart-next');
+    await expect(page.locator('#order-form')).toBeVisible();
+    // Iletisim sayfasinin kendi formuyla karismaz
+    await page.goto(PAGES.contact);
+    await expect(page.locator('#contact-form')).toBeVisible();
+  });
+
+  test('PRD-08: Ozel teklif sepetsiz calisir, not zorunlu', async ({ page }) => {
+    await page.goto(PAGES.products);
+    await page.context().route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' }));
+    await page.click('#custom-request');
+    await expect(page.locator('#order-form')).toBeVisible();
+    await page.fill('#order-name', 'Ozel Musteri');
+    await page.fill('#order-phone', '05321234567');
+    await page.selectOption('#order-location', 'Dalyan');
+    await page.click('.order-dialog__submit');
+    await expect(page.locator('#order-note.error')).toHaveCount(1);
+    await page.fill('#order-note', 'Bag evime 2 kamera istiyorum');
+    const [req] = await Promise.all([
+      page.context().waitForEvent('request', (r) => /wa\.me/.test(r.url())),
+      page.click('.order-dialog__submit'),
+    ]);
+    const text = new URL(req.url()).searchParams.get('text');
+    expect(text).toContain('*Özel talep*');
+    expect(text).toContain('Bag evime 2 kamera istiyorum');
   });
 
   test('PRD-07: Admin Urunler sekmesi — urun ekle, duzenle, taslaga yazilir', async ({ page }) => {

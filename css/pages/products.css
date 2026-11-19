@@ -291,174 +291,23 @@
   .products-custom > div { flex: 1; }
 }
 
-/* ---- WhatsApp butonu ---- */
-.btn--whatsapp {
-  background-color: #25d366;
-  color: #fff;
-  border: none;
-}
-
-.btn--whatsapp:hover {
-  background-color: #1ebe5b;
-  color: #fff;
-}
-
-/* ---- Teklif formu penceresi ---- */
-html.dialog-open {
-  overflow: hidden; /* arkadaki sayfa kaymasın */
-}
-
-.order-dialog {
-  width: min(520px, calc(100% - 2 * var(--space-4)));
-  max-height: calc(100dvh - 2 * var(--space-4));
-  margin: auto;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-xl);
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-xl);
-  overflow: hidden;
-}
-
-.order-dialog[open] {
-  display: flex;
-  animation: order-in 0.22s ease-out;
-}
-
-.order-dialog::backdrop {
-  background-color: rgba(10, 20, 35, 0.6);
-  backdrop-filter: blur(2px);
-}
-
-@keyframes order-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-}
-
-.order-form {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-height: 0;
-}
-
-.order-dialog__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-5) var(--space-5) var(--space-4);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.order-dialog__label {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Kart butonu: ürün sepetteyse */
+.product-card__cta.is-in-cart {
   color: var(--color-green);
+  border-color: var(--color-green);
+  background-color: transparent;
 }
 
-.order-dialog__title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  color: var(--text-heading);
-  margin-top: var(--space-1);
+/* Hover'da dolu yeşil + beyaz yazı (telefonda dokununca yeşil üstüne yeşil yazı kalmasın) */
+.product-card__cta.is-in-cart:hover,
+.product-card__cta.is-in-cart:focus-visible {
+  background-color: var(--color-green);
+  color: var(--color-white);
 }
 
-.order-dialog__close {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
-  border: none;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: var(--fs-xl);
-  cursor: pointer;
-}
-
-.order-dialog__close:hover {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-}
-
-/* Uzun formda sadece orta kısım kayar; başlık ve gönder butonu hep görünür */
-.order-dialog__body {
-  padding: var(--space-5);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.order-dialog__body .form-group:last-of-type {
-  margin-bottom: var(--space-4);
-}
-
-.form-row-2 {
-  display: grid;
-  grid-template-columns: 1fr 110px;
-  gap: var(--space-3);
-}
-
-.form-row-2 > .form-group[hidden] {
-  display: none;
-}
-
-.form-row-2:has(> .form-group[hidden]) {
-  grid-template-columns: 1fr;
-}
-
-.form-optional {
-  color: var(--text-muted);
-  font-weight: var(--fw-normal);
-}
-
-.order-dialog__hint {
-  display: flex;
-  gap: var(--space-2);
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-  line-height: var(--lh-relaxed);
-}
-
-.order-dialog__hint i {
-  margin-top: 4px;
-  color: var(--color-green);
-}
-
-.order-dialog__foot {
-  padding: var(--space-4) var(--space-5) var(--space-5);
-  border-top: 1px solid var(--border-color);
-}
-
-.order-dialog__submit {
-  width: 100%;
-  justify-content: center;
-  gap: var(--space-2);
-}
-
-/* Telefonda pencere alttan açılan bir sayfa gibi davranır; başparmakla rahat ulaşılır */
-@media (max-width: 767px) {
-  .order-dialog {
-    width: 100%;
-    max-width: none;
-    max-height: 92dvh;
-    margin: auto 0 0;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+@media (hover: none) {
+  .product-card__cta.is-in-cart:hover {
+    background-color: transparent;
+    color: var(--color-green);
   }
-
-  .order-dialog__foot {
-    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
-  }
-
-  @keyframes order-in {
-    from { transform: translateY(100%); }
-    to { transform: none; }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .order-dialog[open] { animation: none; }
 }

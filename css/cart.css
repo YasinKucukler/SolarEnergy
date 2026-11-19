@@ -1,0 +1,480 @@
+/* ============================================
+   Sepet — tüm sayfalarda (js/cart.js ile)
+   ============================================
+
+   İÇERİK:
+   - Üst menüdeki sepet ikonu ve sayısı (.header-cart) — telefonda gizli
+   - Alt sepet çubuğu (.cart-bar) — sepette ürün varken görünür
+   - Sepet + fiyat talebi penceresi (.order-dialog) — telefonda alttan açılır
+   - WhatsApp butonu (.btn--whatsapp)
+
+   Pencere ve çubuk HTML'de yazılı değildir; js/cart.js sayfaya ekler.
+   ============================================ */
+
+/* 3D açıkken --bg-card yarı saydam olur; pencere her zaman dolu zeminli kalsın */
+html.has-3d .order-dialog { background-color: var(--bg-body); }
+
+/* ---- WhatsApp butonu ---- */
+.btn--whatsapp {
+  background-color: #25d366;
+  color: #fff;
+  border: none;
+}
+
+.btn--whatsapp:hover {
+  background-color: #1ebe5b;
+  color: #fff;
+}
+
+/* ---- Teklif formu penceresi ---- */
+html.dialog-open {
+  overflow: hidden; /* arkadaki sayfa kaymasın */
+}
+
+.order-dialog {
+  width: min(520px, calc(100% - 2 * var(--space-4)));
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.order-dialog[open] {
+  display: flex;
+  animation: order-in 0.22s ease-out;
+}
+
+.order-dialog::backdrop {
+  background-color: rgba(10, 20, 35, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes order-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* İki adım (sepet / bilgiler) aynı pencerede; biri görünür */
+.order-step {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.order-step[hidden] {
+  display: none;
+}
+
+.order-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-dialog__label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-green);
+}
+
+.order-dialog__title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-top: var(--space-1);
+}
+
+.order-dialog__close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--fs-xl);
+  cursor: pointer;
+}
+
+.order-dialog__close:hover {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Uzun formda sadece orta kısım kayar; başlık ve gönder butonu hep görünür */
+.order-dialog__body {
+  padding: var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.order-dialog__body .form-group:last-of-type {
+  margin-bottom: var(--space-4);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: var(--space-3);
+}
+
+.form-row-2 > .form-group[hidden] {
+  display: none;
+}
+
+.form-row-2:has(> .form-group[hidden]) {
+  grid-template-columns: 1fr;
+}
+
+.form-optional {
+  color: var(--text-muted);
+  font-weight: var(--fw-normal);
+}
+
+.order-dialog__hint {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+.order-dialog__hint i {
+  margin-top: 4px;
+  color: var(--color-green);
+}
+
+.order-dialog__foot {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--border-color);
+}
+
+.order-dialog__submit {
+  width: 100%;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.order-dialog__foot--split {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.order-dialog__foot--split .btn {
+  flex: 1;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+}
+
+.order-dialog__foot--split .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Bilgiler adımında sepete dönüş oku */
+.order-dialog__back {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: calc(var(--space-2) * -1) 0 0 calc(var(--space-2) * -1);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--fs-lg);
+  cursor: pointer;
+}
+
+.order-dialog__back:hover {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.order-dialog__back[hidden] {
+  display: none;
+}
+
+.order-dialog__head > div {
+  flex: 1;
+}
+
+/* Bilgiler adımının üstünde seçilen ürünlerin özeti */
+.order-summary {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+/* ---- Sepet listesi ---- */
+.cart-list {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cart-item:first-child {
+  padding-top: 0;
+}
+
+.cart-item__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item__type {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-green);
+}
+
+.cart-item__title {
+  font-weight: var(--fw-semibold);
+  color: var(--text-heading);
+}
+
+/* Adet: − 2 + (1'deyken eksi yerine çöp kutusu) */
+.cart-qty {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+.cart-qty button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+}
+
+.cart-qty button:hover:not(:disabled) {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.cart-qty button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cart-qty__value {
+  min-width: 28px;
+  text-align: center;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+}
+
+.cart-empty {
+  text-align: center;
+  padding: var(--space-6) 0;
+  color: var(--text-secondary);
+}
+
+.cart-empty i {
+  font-size: var(--fs-3xl);
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+/* Telefonda üst bara sığmıyor (360px'te menü butonu taşıyordu). Orada gerek de yok:
+   sepette ürün varken alttaki sepet çubuğu görünür, kartlardaki "Sepette" de sepeti açar. */
+@media (max-width: 767px) {
+  .header-actions .header-cart { display: none; }
+}
+
+/* Tablette (768–991px) menü + sepet + tema tek satıra rahat sığsın */
+@media (min-width: 768px) and (max-width: 991px) {
+  .header-actions { gap: var(--space-1); }
+}
+
+/* ---- Üst menüdeki sepet ikonu ---- */
+.header-cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-gray-300);
+  font-size: var(--fs-lg);
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.header-cart:hover {
+  color: var(--color-accent);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header-cart__badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  line-height: 18px;
+  text-align: center;
+}
+
+.header-cart__badge[hidden] {
+  display: none;
+}
+
+/* ---- Alt sepet çubuğu ----
+   Masaüstünde altta ortada bir hap; telefonda iletişim çubuğunun hemen üstünde tam genişlik */
+.cart-bar {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  z-index: var(--z-fixed);
+  width: min(460px, calc(100% - 2 * var(--space-4)));
+}
+
+.cart-bar[hidden] {
+  display: none;
+}
+
+.cart-bar__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.cart-bar__icon {
+  font-size: var(--fs-lg);
+  color: var(--color-accent);
+}
+
+.cart-bar__text {
+  flex: 1;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cart-bar__text strong {
+  color: var(--color-white);
+  margin-right: var(--space-1);
+}
+
+.cart-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  min-height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+/* Ürün eklenince çubuk hafifçe zıplar */
+.cart-bar.is-bump {
+  animation: cart-bump 0.35s ease-out;
+}
+
+@keyframes cart-bump {
+  0% { transform: translateX(-50%) scale(1); }
+  40% { transform: translateX(-50%) scale(1.04); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+/* Sepet çubuğu varken sayfanın sonu (footer) onun altında kalmasın */
+body:has(.cart-bar:not([hidden])) {
+  padding-bottom: 96px;
+}
+
+@media (max-width: 767px) {
+  .cart-bar {
+    bottom: calc(var(--mobile-bar-h, 56px) + env(safe-area-inset-bottom) + var(--space-2));
+  }
+  /* Sepet çubuğu varken sayfa sonu onun da altında kalmasın */
+  body:has(.cart-bar:not([hidden])) {
+    padding-bottom: calc(var(--mobile-bar-h, 56px) + 72px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-bar.is-bump { animation: none; }
+}
+
+/* Telefonda pencere alttan açılan bir sayfa gibi davranır; başparmakla rahat ulaşılır */
+@media (max-width: 767px) {
+  .order-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .order-dialog__foot {
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  }
+
+  @keyframes order-in {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-dialog[open] { animation: none; }
+}

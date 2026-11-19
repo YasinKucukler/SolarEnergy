@@ -56,7 +56,7 @@
   /* Ürünler sekmesi — fotoğraf yoksa seçilebilecek ikonlar */
   var PRODUCT_ICONS = {
     'gunes-enerjisi': ['fa-solar-panel', 'fa-house-chimney', 'fa-caravan', 'fa-car-battery', 'fa-plug', 'fa-sun', 'fa-bolt', 'fa-seedling', 'fa-campground'],
-    'kamera': ['fa-video', 'fa-bolt', 'fa-shield-halved', 'fa-house-lock', 'fa-bell', 'fa-eye', 'fa-store'],
+    'kamera': ['fa-video', 'fa-hard-drive', 'fa-bolt', 'fa-shield-halved', 'fa-house-lock', 'fa-bell', 'fa-eye', 'fa-store'],
     'muhendislik': ['fa-cube', 'fa-print', 'fa-code', 'fa-drafting-compass', 'fa-microchip', 'fa-gears']
   };
   var PRODUCT_TYPE_NAMES = { paket: 'Paket', urun: 'Ürün' };
@@ -66,7 +66,7 @@
     'fa-house-lock': 'Güvenli ev', 'fa-eye': 'Göz', 'fa-store': 'İşyeri', 'fa-cube': 'Küp',
     'fa-print': 'Yazıcı', 'fa-code': 'Kod', 'fa-drafting-compass': 'Pergel', 'fa-microchip': 'Çip', 'fa-gears': 'Dişliler',
     'fa-house-chimney': 'Bağ evi', 'fa-caravan': 'Karavan', 'fa-car-battery': 'Akü', 'fa-plug': 'Priz / inverter',
-    'fa-seedling': 'Bahçe', 'fa-campground': 'Kamp', 'fa-bell': 'Alarm'
+    'fa-seedling': 'Bahçe', 'fa-campground': 'Kamp', 'fa-bell': 'Alarm', 'fa-hard-drive': 'Kayıt cihazı'
   };
 
   /** UTF-8 metnin SHA-256 özeti (hex). Senkron; http üzerinde de çalışır. */

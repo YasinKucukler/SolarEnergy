@@ -166,6 +166,80 @@ window.SITE_CONTENT = {
       "image": ""
     },
     {
+      "id": "urun-inverter",
+      "type": "urun",
+      "category": "gunes-enerjisi",
+      "title": "İnverter",
+      "desc": "Akü ve panelden gelen elektriği ev cihazlarında kullanılabilir hale getirir.",
+      "features": [
+        "Tam sinüs çıkış",
+        "Farklı güç seçenekleri"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-plug",
+      "image": ""
+    },
+    {
+      "id": "urun-sarj-kontrol",
+      "type": "urun",
+      "category": "gunes-enerjisi",
+      "title": "Şarj Kontrol Cihazı",
+      "desc": "Panelden aküye giden şarjı yönetir, aküyü aşırı şarj ve deşarja karşı korur.",
+      "features": [
+        "MPPT / PWM seçenekleri"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-bolt",
+      "image": ""
+    },
+    {
+      "id": "urun-guvenlik-kamerasi",
+      "type": "urun",
+      "category": "kamera",
+      "title": "Güvenlik Kamerası",
+      "desc": "Ev, bahçe ve iş yeri için dış mekâna uygun kamera. Telefondan izleme.",
+      "features": [
+        "Gece görüşü",
+        "Dış mekâna dayanıklı",
+        "Telefondan canlı izleme"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-video",
+      "image": ""
+    },
+    {
+      "id": "urun-kayit-cihazi",
+      "type": "urun",
+      "category": "kamera",
+      "title": "Kamera Kayıt Cihazı",
+      "desc": "Kameraların görüntüsünü kaydeder, geçmiş kayıtları telefondan izleme imkânı verir.",
+      "features": [
+        "Farklı kanal seçenekleri",
+        "Disk ile birlikte"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-hard-drive",
+      "image": ""
+    },
+    {
+      "id": "urun-cit-enerjileyici",
+      "type": "urun",
+      "category": "kamera",
+      "title": "Elektrikli Çit Enerjileyicisi",
+      "desc": "Elektrikli çit (domuz teli) için enerji ünitesi. Akü veya güneş paneli ile çalışabilir.",
+      "features": [
+        "Akü / güneş paneli ile çalışma"
+      ],
+      "price": "",
+      "badge": "",
+      "icon": "fa-bolt",
+      "image": ""
+    },
+    {
       "id": "urun-3d-baski",
       "type": "urun",
       "category": "muhendislik",
