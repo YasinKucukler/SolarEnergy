@@ -55,3 +55,17 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 - [x] **404 sayfası** eklendi (`404.html`, `css/pages/notfound.css`). İçindeki tüm yollar kökten (`/css/...`) olduğu için iç içe adreslerde de düzgün açılır. Site bir alt klasörde yayınlanırsa (ör. `kullanici.github.io/SolarEnergy/`) bu yollar güncellenmeli. Apache hostingler için `.htaccess` var.
 - [x] **Prettier ile kod biçimlendirme.** Tüm HTML/CSS/JS/MD biçimlendirildi (ayrı commit). Önce/sonra 40 ekran görüntüsü piksel karşılaştırmasıyla aynı. `npm run content` biçime dayanıklı hale getirildi: uzun etiketler bölünse de değerleri bulur, yalnızca boşluk farkı varsa dosyaya dokunmaz. Kontrol: `npm run format:check`. Ana sayfadaki müşteri yorumları `prettier-ignore` ile korunuyor (tırnak işareti CSS ile eklendiği için).
 - [ ] `img/logo.svg` kullanılmıyorsa silinecek (geri alınan logo denemesinden kalmış olabilir).
+
+## 6. Devam: Lisanssız görseller (2026-11-27)
+
+Yapılanlar: 24 görsel Wikimedia Commons'tan, **yalnızca CC0 / Kamu malı** (ticari kullanım serbest, atıf gerekmez) seçildi, kırpılıp WebP'ye çevrildi:
+`img/urunler/*.webp` (12 ürün, 800×600), `img/projeler/*.webp` (9 proje, 800×533), `img/hizmet-gunes|guvenlik|muhendislik.webp` (ana sayfa kartları, 800×533).
+Her görselin kaynak sayfası, lisansı ve yazarı: `docs/gorsel-kaynaklari.json`. `data/site-content.json` içindeki ürün/proje `image` yolları dolduruldu.
+
+- [ ] **`npm run content` çalıştırılacak.** JSON'daki yeni görsel yolları henüz HTML'e uygulanmadı (önce `--dry` ile bakılabilir).
+- [ ] **Ana sayfa kartları.** `index.html` 3 hizmet kartı hâlâ `img/sample1-3.jpg` kullanıyor; `img/hizmet-*.webp` ile değiştirilecek (`width="800" height="533"`).
+- [ ] **Eski örnek görseller.** `sample1-5.jpg`'nin kaynağı/fotoğrafçısı kayıtlı değil (lisans kanıtlanamıyor). Kartlar değişince: JSON-LD `"image"` alanları (`index.html` → sample5, `gunes-enerjisi.html` → sample1, `guvenlik-sistemleri.html` → sample2, `muhendislik.html` → sample3) yeni görsellere çevrilip `sample1-5.jpg` silinecek. `sample4.jpg` zaten hiçbir yerde kullanılmıyor.
+- [ ] **Görselleri gözle kontrol.** Özellikle `urun-aku.webp` (marka yazısı görünmesin diye üstten kırpıldı) ve `urun-inverter.webp` / `urun-kayit-cihazi.webp` (küçük marka logosu olabilir). Beğenilmeyen görsel panelden değiştirilebilir.
+- [ ] **Kaynak listesini okunur yap.** `docs/gorsel-kaynaklari.json` → `img/KAYNAKLAR.md` tablosu (görsel, kaynak sayfa, lisans, yazar).
+- [ ] **Testler.** `npm test` (ürün/proje kartlarında `<img>` çıktığını ve görsellerin 404 vermediğini kontrol).
+- [ ] **Uyarı: proje görselleri temsili.** Proje kartlarındaki fotoğraflar firmanın kendi işleri değil. Site yayına girmeden gerçek proje fotoğraflarıyla değiştirilmeli (yanıltıcı reklam olmasın).
