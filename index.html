@@ -72,6 +72,17 @@
         document.documentElement.classList.add('scene-layout');
       })();
     </script>
+    <!-- Hero giriş animasyonu (js/hero-intro.js): yazılar gizli başlar; 2.5 sn'de başlamazsa animasyonsuz görünür -->
+    <script>
+      (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var r = document.documentElement;
+        r.classList.add('hero-intro');
+        setTimeout(function () {
+          r.classList.remove('hero-intro');
+        }, 2500);
+      })();
+    </script>
 
     <!-- Google Fonts — DEĞİŞTİRMEK İÇİN: başka font kullanmak isterseniz URL'yi değiştirin -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -329,7 +340,7 @@
            ========================================== -->
         <section class="hero">
           <div class="container">
-            <div class="hero__content" data-animate="fade-up">
+            <div class="hero__content">
               <!-- Üst etiket — DEĞİŞTİRMEK İÇİN: ikonu ve metni değiştirin -->
               <div class="hero__label">
                 <i class="fas fa-bolt"></i>
@@ -895,6 +906,9 @@
     </div>
 
     <!-- JavaScript Dosyaları -->
+    <!-- Hero giriş animasyonu — ilk sırada, hero en kısa sürede görünsün -->
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/hero-intro.js"></script>
     <script src="js/theme-toggle.js"></script>
     <script src="js/mobile-menu.js"></script>
     <script src="js/scroll-animations.js"></script>

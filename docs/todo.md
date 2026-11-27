@@ -21,7 +21,7 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 - [x] **İletişim sayfasındaki telefon/e-posta/Instagram linkleri büyütüldü** (`css/pages/contact.css`).
 - [x] **Sabit butonlar telefonda alt çubuk oldu.** 768px altında "WhatsApp · Ara · Yol Tarifi" tam genişlik çubuk; içerikle çakışmıyor, footer'ın altına boşluk bırakılıyor (`css/components.css`). Masaüstü değişmedi.
 - [x] **Konum butonu bozuk adrese gidiyordu** (`maps?q=ENLEM,BOYLAM`). Koordinat girilene kadar "Ortaca, Muğla" aramasını açıyor (`scripts/apply-content.js`).
-- [ ] **12px yazılar.** Müşteri yorumlarındaki unvan (`.testimonial__role`) ve proje etiketleri (`.project-card__tag`) telefonda zor okunuyor, 13–14px'e çıkarılmalı.
+- [x] **12px yazılar büyütüldü.** Müşteri yorumlarındaki unvan (`.testimonial__role`) ve proje etiketleri (`.project-card__tag`) 768px altında 13px (`css/components.css`). Masaüstü değişmedi.
 - [ ] **Mobil menü animasyonu.** `.mobile-nav` `right` özelliğiyle kayıyor (her karede yeniden yerleşim). `transform: translateX()` ile daha akıcı olur.
 - [ ] **Telefonda 3D sahne.** Gerçek bir orta/düşük seviye Android telefonda kare hızı ve pil tüketimi ölçülmeli. Gerekirse telefonda varsayılan olarak kapalı başlatılıp "3D'yi aç" düğmesi eklenebilir.
 - [ ] **Görseller.** `sample5.jpg` 221 KB. Tüm görseller WebP + `srcset` ile telefon boyutunda sunulmalı.
@@ -45,7 +45,10 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 ## 5. Teknik
 
 - [x] **Yumuşak kaydırma (Lenis).** Bilgisayarda tekerlek/touchpad kaydırması ataletle akıyor, anchor linkleri de yumuşak (`js/smooth-scroll.js`, `js/vendor/lenis.min.js`). Telefonda ve "hareketi azalt" açıkken kapalı.
-- [ ] **Kullanılmayan kütüphaneler.** GSAP ve Lottie kurulu ama kullanılmıyor. Ya kullanılacak (sayaç/giriş animasyonları) ya da kaldırılacak.
+- [ ] **Kullanılmayan kütüphaneler.** Giriş animasyonları zaten var ve kütüphanesiz çalışıyor: 3D sahnenin açılış turu (`js/scene3d.js` → `INTRO`), kaydırınca beliren bölümler (`js/scroll-animations.js` + `css/animations.css`) ve sayaçlar (`js/counters.js`). Bu yüzden `package.json`'daki **GSAP, Lottie ve Motion** hiçbir sayfada yüklenmiyor; **three** de npm'den değil CDN'den (`cdn.jsdelivr.net/npm/three@0.160.0`) geliyor. Dördü `npm uninstall gsap lottie-web motion three` ile kaldırılabilir (sitenin açılış hızını etkilemez, yalnızca proje sadeleşir).
+  - [x] **GSAP ile ana sayfa hero girişi denendi (2026-11-24).** Etiket iner, başlık satırları maskeden kayar, "Teknoloji" bir kez parlar, alt yazı ve butonlar sırayla gelir (~1.4 sn). Dosyalar: `js/hero-intro.js`, `js/vendor/gsap.min.js` (~28 KB gzip), `css/animations.css`, `index.html` `<head>` betiği. 2.5 sn içinde başlamazsa yazılar animasyonsuz görünür; "hareketi azalt" açıksa çalışmaz. Test: ANI-05.
+  - [ ] Beğenilirse: aynı giriş diğer sayfaların hero'larına da eklenebilir. Beğenilmezse kapatma adımı `js/hero-intro.js` başında yazıyor.
+  - [ ] **Lottie, Motion ve three hâlâ kullanılmıyor.** Lottie'nin oynatacağı animasyon dosyası yok; Motion GSAP'in yaptığını tekrar eder. `npm uninstall lottie-web motion three` ile kaldırılabilir. (GSAP npm'de kalabilir; sitede `js/vendor` kopyası kullanılıyor.)
 - [x] **SEO — ilçe içeriği.** `hizmet-bolgeleri.html`: Ortaca, Dalyan, Köyceğiz, Dalaman, Fethiye–Göcek, Menteşe için ayrı içerik ve ilgili hizmet sayfalarına iç linkler. Footer'da ve SSS cevaplarında link var, sitemap'te.
 - [x] **SEO — önizleme görselleri.** Her sayfaya özel 1200×630 logolu görsel (`img/og/`). Metni değiştirmek için `scripts/og-images.js` → `npm run serve` açıkken `npm run og`.
 - [ ] **Alan adı.** Tüm canonical, og:url, og:image ve sitemap adresleri hâlâ `www.orneksite.com`. Alan adı alınınca hepsi değiştirilmeli; **o zamana kadar paylaşılan linklerde önizleme görseli çıkmaz.**

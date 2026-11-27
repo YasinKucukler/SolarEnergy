@@ -501,6 +501,19 @@
   color: var(--text-muted);
 }
 
+/* Telefonda 12px etiketler zor okunuyordu → 13px.
+   Yorum sahibinin adı 14px (--fs-sm) olduğu için unvan bir kademe küçük kalır. */
+@media (max-width: 767px) {
+  .project-card__tag,
+  .testimonial__role {
+    font-size: 0.8125rem; /* 13px */
+  }
+
+  .project-card__tag i {
+    font-size: 0.75rem;
+  }
+}
+
 /* ============ BADGE ============ */
 /* Küçük etiket bileşeni */
 .badge {

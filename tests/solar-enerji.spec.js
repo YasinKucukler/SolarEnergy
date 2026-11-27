@@ -256,11 +256,37 @@ test.describe('3. Tema (Dark/Light Mode)', () => {
 test.describe('4. Scroll Animasyonlari', () => {
   test('ANI-01: data-animate elementleri scroll ile animated sinifi alir', async ({ page }) => {
     await page.goto(PAGES.home);
-    // Sayfayi en alta kaydir ki tum elementler gorunsun
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(1000);
+    // Adim adim kaydir (en alta atlamak telefonda yalnizca footer'i gosterir, araya giren bolumler tetiklenmez)
+    const height = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y <= height; y += 400) {
+      await page.evaluate((v) => window.scrollTo(0, v), y);
+      await page.waitForTimeout(50);
+    }
+    await page.waitForTimeout(800);
+    const total = await page.locator('[data-animate]').count();
     const animatedCount = await page.locator('[data-animate].animated').count();
-    expect(animatedCount).toBeGreaterThan(0);
+    expect(animatedCount).toBe(total);
+  });
+
+  test('ANI-05: Ana sayfa hero giris animasyonu biter, yazilar ve butonlar gorunur kalir', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(PAGES.home);
+    await page.waitForTimeout(2200);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('hero-intro'))).toBe(false);
+    for (const sel of ['.hero__label', '.hero__title', '.hero__subtitle', '.hero__buttons .btn']) {
+      await expect(page.locator(sel).first()).toHaveCSS('opacity', '1');
+    }
+    await expect(page.locator('.hero__title')).toHaveText(/Profesyonel\s*Teknoloji Çözümleri/);
+    // Bitince satir ici transform kalmaz (buton hover'lari ve 3D hero kaydirmasi bozulmasin)
+    const leftover = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('.hero__content *')].filter((e) =>
+          /transform|opacity/.test(e.getAttribute('style') || '')
+        ).length
+    );
+    expect(leftover).toBe(0);
+    expect(errors).toEqual([]);
   });
 
   test('ANI-04: prefers-reduced-motion aktifken animasyon yok', async ({ page }) => {

@@ -109,6 +109,27 @@
   transition-delay: 600ms;
 }
 
+/* ---- Ana Sayfa Hero Girişi (js/hero-intro.js, GSAP) ---- */
+/* <head>'deki betik "hero-intro" ekler; yazılar ilk çizimde gizli başlar, GSAP gösterir.
+   GSAP 2.5 sn içinde başlamazsa sınıf kalkar ve yazılar animasyonsuz görünür. */
+html.hero-intro .hero__content > * {
+  opacity: 0;
+}
+
+/* Başlık satır maskeleri — satır, maskenin altından kayarak çıkar.
+   Dikey boşluk: Ö, Ç gibi harflerin noktaları/çengelleri kesilmesin. */
+.hero__title .hero-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  color: inherit;
+}
+.hero__title .hero-line__inner {
+  display: inline-block;
+  color: inherit;
+}
+
 /* ---- Azaltılmış Hareket Tercihi ---- */
 /* Kullanıcı sisteminde "azaltılmış hareket" aktifse animasyonları devre dışı bırak */
 /* Bu bir erişilebilirlik gerekliliğidir */
