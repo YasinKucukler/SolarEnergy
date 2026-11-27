@@ -238,20 +238,31 @@
 .mobile-nav {
   position: fixed;
   top: 0;
-  right: -100%; /* Başlangıçta ekran dışında */
+  right: 0;
   width: 300px;
   max-width: 80vw; /* Ekranın %80'inden geniş olamaz */
   height: 100vh;
   background-color: var(--color-primary);
   z-index: var(--z-overlay);
   padding: calc(var(--nav-height) + var(--space-8)) var(--space-6) var(--space-6);
-  transition: right var(--transition-slow);
   overflow-y: auto; /* İçerik uzunsa kaydırılabilir */
+  /* Başlangıçta kendi genişliği kadar sağda, ekran dışında.
+     transform kullanılır (right değil): yeniden yerleşim olmadan GPU'da kayar.
+     visibility: kapalıyken linkler Tab ile odaklanmaz; kapanışta kayma bitince gizlenir. */
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--transition-slow),
+    visibility 0s linear 350ms; /* gecikme = --transition-slow süresi */
 }
 
 /* Açık durum — sağdan 0'a kayar */
 .mobile-nav--open {
-  right: 0;
+  transform: translateX(0);
+  visibility: visible;
+  transition:
+    transform var(--transition-slow),
+    visibility 0s;
 }
 
 /* Mobil menü linki */

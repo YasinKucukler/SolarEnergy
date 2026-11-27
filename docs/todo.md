@@ -22,7 +22,7 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 - [x] **Sabit butonlar telefonda alt çubuk oldu.** 768px altında "WhatsApp · Ara · Yol Tarifi" tam genişlik çubuk; içerikle çakışmıyor, footer'ın altına boşluk bırakılıyor (`css/components.css`). Masaüstü değişmedi.
 - [x] **Konum butonu bozuk adrese gidiyordu** (`maps?q=ENLEM,BOYLAM`). Koordinat girilene kadar "Ortaca, Muğla" aramasını açıyor (`scripts/apply-content.js`).
 - [x] **12px yazılar büyütüldü.** Müşteri yorumlarındaki unvan (`.testimonial__role`) ve proje etiketleri (`.project-card__tag`) 768px altında 13px (`css/components.css`). Masaüstü değişmedi.
-- [ ] **Mobil menü animasyonu.** `.mobile-nav` `right` özelliğiyle kayıyor (her karede yeniden yerleşim). `transform: translateX()` ile daha akıcı olur.
+- [x] **Mobil menü animasyonu.** `.mobile-nav` artık `right` yerine `transform: translateX()` ile kayıyor (yeniden yerleşim yok, GPU'da akıcı). Kapalıyken `visibility: hidden`: ekran dışındaki linkler artık Tab ile odaklanmıyor (`css/navigation.css`).
 - [ ] **Telefonda 3D sahne.** Gerçek bir orta/düşük seviye Android telefonda kare hızı ve pil tüketimi ölçülmeli. Gerekirse telefonda varsayılan olarak kapalı başlatılıp "3D'yi aç" düğmesi eklenebilir.
 - [ ] **Görseller.** `sample5.jpg` 221 KB. Tüm görseller WebP + `srcset` ile telefon boyutunda sunulmalı.
 - [ ] **Hero yüksekliği.** Telefonda ilk ekranda hero yazısı uzun, teklif butonu ekranın altında kalıyor. Paragraf kısaltılabilir ya da buton yukarı alınabilir.
