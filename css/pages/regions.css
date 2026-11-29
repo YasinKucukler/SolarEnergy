@@ -66,6 +66,37 @@
   border-radius: var(--radius-xl);
   background-color: var(--bg-card);
   scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+  overflow: hidden; /* fotoğraf kartın yuvarlak köşelerine otursun */
+}
+
+/* İlçe fotoğrafı — kartın üst kenarına taşar (padding'i negatif margin ile siler) */
+.region__photo {
+  position: relative;
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-5);
+}
+
+.region__photo img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Yer adı (ve gerekiyorsa lisans atfı) — fotoğrafın sol altında */
+.region__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-6) var(--space-4) var(--space-2);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  color: var(--color-white);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+.region__caption a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .region:target {

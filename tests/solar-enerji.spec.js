@@ -876,7 +876,7 @@ test.describe('9. Sayfa Bazli Testler', () => {
 
       for (let i = 0; i < count; i++) {
         const src = await images.nth(i).getAttribute('src');
-        expect(src).toContain('sample');
+        expect(src).toMatch(/^img\/hizmet-[a-z]+\.webp$/);
       }
     });
 
@@ -1358,6 +1358,76 @@ test.describe('14. Gorseller', () => {
     const img = page.locator('.image-card__image').first();
     const objectFit = await img.evaluate((el) => getComputedStyle(el).objectFit);
     expect(objectFit).toBe('cover');
+  });
+
+  test('IMG-08: Urun ve proje kartlarinda gorsel var ve dosyalar 404 vermiyor', async ({ page, request }) => {
+    const pages = [
+      { url: PAGES.products, card: '.product-card', min: 12 },
+      { url: PAGES.solar, card: '.project-card', min: 3 },
+      { url: PAGES.camera, card: '.project-card', min: 3 },
+      { url: PAGES.engineering, card: '.project-card', min: 3 }
+    ];
+    for (const p of pages) {
+      await page.goto(p.url);
+      const cards = page.locator(p.card);
+      const count = await cards.count();
+      expect(count, p.url).toBeGreaterThanOrEqual(p.min);
+      for (let i = 0; i < count; i++) {
+        const img = cards.nth(i).locator('img');
+        await expect(img, `${p.url} kart ${i + 1}`).toHaveCount(1);
+        const src = await img.getAttribute('src');
+        expect(src).toMatch(/\.webp$/);
+        const res = await request.get('/' + src);
+        expect(res.status(), src).toBe(200);
+      }
+    }
+  });
+
+  test('IMG-10: Hakkimizda, Hizmet Bolgeleri ve Iletisim sayfalarinda fotograf var ve yukleniyor', async ({
+    page,
+    request
+  }) => {
+    const pages = [
+      { url: PAGES.about, sel: '.story__image img', count: 1 },
+      { url: PAGES.regions, sel: '.region__photo img', count: 6 },
+      { url: PAGES.contact, sel: '.contact-map__bg', count: 1 }
+    ];
+    for (const p of pages) {
+      await page.goto(p.url);
+      const imgs = page.locator(p.sel);
+      await expect(imgs, p.url).toHaveCount(p.count);
+      for (let i = 0; i < p.count; i++) {
+        const src = await imgs.nth(i).getAttribute('src');
+        const res = await request.get('/' + src);
+        expect(res.status(), src).toBe(200);
+      }
+    }
+    // CC BY-SA fotografin atfi gorunur olmali
+    await page.goto(PAGES.regions);
+    await expect(page.locator('#ortaca .region__caption a')).toContainText('CC BY-SA 3.0');
+  });
+
+  test('IMG-11: Iletisim haritasi tiklanmadan Google a istek atmaz, tiklayinca yuklenir', async ({ page }) => {
+    const googleRequests = [];
+    await page.route('https://www.google.com/maps**', (route) => {
+      googleRequests.push(route.request().url());
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<p>harita</p>' });
+    });
+    await page.goto(PAGES.contact);
+    await page.locator('#contact-map').scrollIntoViewIfNeeded();
+    expect(googleRequests).toHaveLength(0);
+    await page.locator('#contact-map-btn').click();
+    const frame = page.locator('#contact-map iframe');
+    await expect(frame).toHaveCount(1);
+    expect(await frame.getAttribute('src')).toContain('output=embed');
+  });
+
+  test('IMG-09: Eski sample*.jpg gorselleri hicbir sayfada kullanilmiyor', async ({ page }) => {
+    for (const url of Object.values(PAGES)) {
+      await page.goto(url);
+      const html = await page.content();
+      expect(html, url).not.toMatch(/sample\d\.jpg/);
+    }
   });
 });
 

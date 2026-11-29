@@ -105,6 +105,13 @@
   font-size: var(--fs-5xl);
 }
 
+.story__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Hikaye paragrafı */
 .story__text {
   font-size: var(--fs-base);

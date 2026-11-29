@@ -444,10 +444,23 @@
                   </div>
                 </div>
 
-                <!-- Harita alanı -->
-                <div class="contact-map">
-                  <i class="fas fa-map-marked-alt" style="font-size: 2rem; margin-right: var(--space-2)"></i>
-                  Harita yakında eklenecek
+                <!-- Harita alanı — Google Haritalar ancak butona basılınca yüklenir (sayfa hızı + gizlilik).
+                     Konum: Yönetici Paneli → Ayarlar → Harita konumu (js/contact-map.js sağ alttaki konum
+                     butonunun adresinden okur). -->
+                <div class="contact-map" id="contact-map">
+                  <img
+                    class="contact-map__bg"
+                    src="img/bolgeler/dalyan.webp"
+                    alt=""
+                    width="800"
+                    height="533"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <button type="button" class="btn btn--primary contact-map__btn" id="contact-map-btn">
+                    <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Haritayı göster
+                  </button>
+                  <p class="contact-map__note">Harita Google Haritalar'dan yüklenir.</p>
                 </div>
               </div>
             </div>
@@ -631,6 +644,7 @@
     <!-- YENİ: Kaynak sayfa tespiti — ?source= parametresini okur -->
     <script src="js/contact-source.js"></script>
     <script src="js/form-validation.js"></script>
+    <script src="js/contact-map.js"></script>
     <script src="js/cart.js"></script>
     <script src="js/main.js"></script>
     <!-- 3D arazi maketi — sayfa yüklendikten sonra arka planda yüklenir, açılışı yavaşlatmaz -->

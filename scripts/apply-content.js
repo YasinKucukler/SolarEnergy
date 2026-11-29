@@ -135,7 +135,8 @@ function note(file, what, n) {
    Aramalar öznitelikler arasında \s+ kullanır; yazarken de yeni metin eskisiyle yalnızca
    boşluk farkı taşıyorsa dosyaya dokunulmaz (Prettier ile bu betik birbirini geri almasın). */
 /* Etiketlerin iç kenarındaki boşluklar da yok sayılır: Prettier "<p>metin</p>"yi "<p>\n  metin\n</p>" yapabilir */
-const ws = (s) => s.replace(/\s+/g, ' ').replace(/>\s+/g, '>').replace(/\s+</g, '<').replace(/\s+>/g, '>').trim();
+const ws = (s) =>
+  s.replace(/\s+/g, ' ').replace(/>\s+/g, '>').replace(/\s+</g, '<').replace(/\s+>/g, '>').replace(/\/>/g, '>').trim();
 const keep = (old, next) => (ws(old) === ws(next) ? old : next);
 
 /** Tüm eşleşmeleri değiştirir, kaç tane değiştiğini döner */
@@ -177,7 +178,7 @@ function renderProjects(category) {
   const cards = items.map((p, i) => {
     const icon = ALLOWED_ICONS.test(p.icon || '') ? p.icon : cat.fallbackIcon;
     const visual = p.image
-      ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" width="800" height="533" loading="lazy" decoding="async">`
+      ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" width="800" height="533" loading="lazy" decoding="async" />`
       : `<i class="fas ${icon}" aria-hidden="true"></i>`;
     const tag = p.tag
       ? `\n${pad}    <span class="project-card__tag"><i class="fas fa-tag"></i> ${esc(p.tag)}</span>`
@@ -204,7 +205,7 @@ function renderProducts() {
     const cat = CATEGORIES[p.category];
     const icon = ALLOWED_ICONS.test(p.icon || '') ? p.icon : cat.fallbackIcon;
     const visual = p.image
-      ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" width="800" height="600" loading="lazy" decoding="async">`
+      ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" width="800" height="600" loading="lazy" decoding="async" />`
       : `<i class="fas ${icon}" aria-hidden="true"></i>`;
     const badge = p.badge ? `\n${pad}    <span class="product-card__badge">${esc(p.badge)}</span>` : '';
     const desc = p.desc ? `\n${pad}    <p class="product-card__desc">${esc(p.desc)}</p>` : '';

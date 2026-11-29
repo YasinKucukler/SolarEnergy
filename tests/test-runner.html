@@ -1350,10 +1350,10 @@
               name: 'og:image dogru dosyalar',
               fn: async function () {
                 var map = [
-                  [PG.home, 'sample5'],
-                  [PG.solar, 'sample1'],
-                  [PG.camera, 'sample2'],
-                  [PG.eng, 'sample3']
+                  [PG.home, 'og/home.jpg'],
+                  [PG.solar, 'og/gunes-enerjisi.jpg'],
+                  [PG.camera, 'og/guvenlik-sistemleri.jpg'],
+                  [PG.eng, 'og/muhendislik.jpg']
                 ];
                 for (var i = 0; i < map.length; i++) {
                   await load(map[i][0]);
@@ -1396,11 +1396,12 @@
             },
             {
               id: 'IMGF',
-              name: 'sample1-5.jpg dosyalari mevcut',
+              name: 'hizmet-*.webp dosyalari mevcut',
               fn: async function () {
-                for (var i = 1; i <= 5; i++) {
-                  var r = await fetch(BASE + '/img/sample' + i + '.jpg', { method: 'HEAD' });
-                  assert(r.status === 200, 'sample' + i + '.jpg bulunamadi');
+                var names = ['gunes', 'guvenlik', 'muhendislik'];
+                for (var i = 0; i < names.length; i++) {
+                  var r = await fetch(BASE + '/img/hizmet-' + names[i] + '.webp', { method: 'HEAD' });
+                  assert(r.status === 200, 'hizmet-' + names[i] + '.webp bulunamadi');
                 }
               }
             }

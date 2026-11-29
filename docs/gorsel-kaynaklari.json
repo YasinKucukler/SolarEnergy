@@ -1,194 +1,250 @@
 [
- {
-  "out": "img/urunler/paket-bag-evi.webp",
-  "label": "Bağ Evi Solar Paketi",
-  "title": "File:Colton Guard Station 1.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Colton_Guard_Station_1.jpg",
-  "lic": "Public domain",
-  "artist": "Ashley National Forest, US Forest Service"
- },
- {
-  "out": "img/urunler/paket-karavan.webp",
-  "label": "Karavan Solar Paketi",
-  "title": "File:Dodge Ram Van Xplorer - camper van.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Dodge_Ram_Van_Xplorer_-_camper_van.jpg",
-  "lic": "CC0",
-  "artist": "FLGALine1999"
- },
- {
-  "out": "img/urunler/paket-kamera-4.webp",
-  "label": "4 Kameralı Güvenlik Paketi",
-  "title": "File:BlueSkyCCTV12.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:BlueSkyCCTV12.jpg",
-  "lic": "CC0",
-  "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
- },
- {
-  "out": "img/urunler/paket-elektrikli-cit.webp",
-  "label": "Elektrikli Çit Paketi",
-  "title": "File:Electric Fence Warning Sign 2023-01-15.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Electric_Fence_Warning_Sign_2023-01-15.jpg",
-  "lic": "CC0",
-  "artist": "Thomas Booker (CoderThomasB)"
- },
- {
-  "out": "img/urunler/urun-gunes-paneli.webp",
-  "label": "Güneş Paneli",
-  "title": "File:Vermont Law School Solar Panel Array-2.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File:Vermont_Law_School_Solar_Panel_Array-2.JPG",
-  "lic": "CC0",
-  "artist": "SayCheeeeeese"
- },
- {
-  "out": "img/urunler/urun-aku.webp",
-  "label": "Solar Akü",
-  "title": "File:Photo-CarBattery.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Photo-CarBattery.jpg",
-  "lic": "Public domain",
-  "artist": "No machine-readable author provided. Shaddack assumed (based on copyright claims)."
- },
- {
-  "out": "img/urunler/urun-inverter.webp",
-  "label": "İnverter",
-  "title": "File:Vermont Law School Solar Panel Array-4.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File:Vermont_Law_School_Solar_Panel_Array-4.JPG",
-  "lic": "CC0",
-  "artist": "SayCheeeeeese"
- },
- {
-  "out": "img/urunler/urun-sarj-kontrol.webp",
-  "label": "Şarj Kontrol Cihazı",
-  "title": "File:Kabus 000245 171295 516064 4578 (36775931446).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Kabus_000245_171295_516064_4578_(36775931446).jpg",
-  "lic": "Public domain",
-  "artist": "Photo by Cody Kabus. – U.S. Department of Energy from United States"
- },
- {
-  "out": "img/urunler/urun-guvenlik-kamerasi.webp",
-  "label": "Güvenlik Kamerası",
-  "title": "File:Security camera.webp",
-  "page": "https://commons.wikimedia.org/wiki/File:Security_camera.webp",
-  "lic": "CC0",
-  "artist": "Wikideas1"
- },
- {
-  "out": "img/urunler/urun-kayit-cihazi.webp",
-  "label": "Kamera Kayıt Cihazı",
-  "title": "File:Integrated LCD DVR.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Integrated_LCD_DVR.jpg",
-  "lic": "Public domain",
-  "artist": "Kingrattus at English Wikipedia"
- },
- {
-  "out": "img/urunler/urun-cit-enerjileyici.webp",
-  "label": "Elektrikli Çit Enerjileyicisi",
-  "title": "File:NRCSCO01014 - Colorado (1419)(NRCS Photo Gallery).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:NRCSCO01014_-_Colorado_(1419)(NRCS_Photo_Gallery).jpg",
-  "lic": "Public domain",
-  "artist": "Photo by Gary Kramer, USDA Natural Resources Conservation Service."
- },
- {
-  "out": "img/urunler/urun-3d-baski.webp",
-  "label": "3D Baskı (Özel Parça)",
-  "title": "File:Linux Day Ivrea 2021 - FabLab stampante 3D.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Linux_Day_Ivrea_2021_-_FabLab_stampante_3D.jpg",
-  "lic": "CC0",
-  "artist": "Valerio Bozzolan"
- },
- {
-  "out": "img/projeler/p-gunes-1.webp",
-  "label": "Proje: Ev Çatısı",
-  "title": "File:Mainz - Ziegelhaus an der Frankenhöhe.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Mainz_-_Ziegelhaus_an_der_Frankenh%C3%B6he.jpg",
-  "lic": "CC0",
-  "artist": "ManuelB701"
- },
- {
-  "out": "img/projeler/p-gunes-2.webp",
-  "label": "Proje: Karavan",
-  "title": "File:Rental Camper van from Waka Campa, New Zealand.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Rental_Camper_van_from_Waka_Campa,_New_Zealand.jpg",
-  "lic": "CC0",
-  "artist": "LouisCeleste"
- },
- {
-  "out": "img/projeler/p-gunes-3.webp",
-  "label": "Proje: Bağ Evi",
-  "title": "File:Bennett 000169 172466 517720 4578 (35949064464).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Bennett_000169_172466_517720_4578_(35949064464).jpg",
-  "lic": "Public domain",
-  "artist": "Photo by Christine Bennett. – U.S. Department of Energy from United States"
- },
- {
-  "out": "img/projeler/p-kamera-1.webp",
-  "label": "Proje: Kamera Sistemi",
-  "title": "File:BlueSkyCCTV3.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:BlueSkyCCTV3.jpg",
-  "lic": "CC0",
-  "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
- },
- {
-  "out": "img/projeler/p-kamera-2.webp",
-  "label": "Proje: Elektrikli Çit",
-  "title": "File:6150 NRCS projects (27264278319).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:6150_NRCS_projects_(27264278319).jpg",
-  "lic": "Public domain",
-  "artist": "USDA NRCS Montana"
- },
- {
-  "out": "img/projeler/p-kamera-3.webp",
-  "label": "Proje: İş Yeri",
-  "title": "File:BlueSkyCCTV6.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:BlueSkyCCTV6.jpg",
-  "lic": "CC0",
-  "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
- },
- {
-  "out": "img/projeler/p-muh-1.webp",
-  "label": "Proje: 3D Modelleme",
-  "title": "File:INOVATE User Interface.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:INOVATE_User_Interface.jpg",
-  "lic": "CC0",
-  "artist": "Stefan.Nordqvist"
- },
- {
-  "out": "img/projeler/p-muh-2.webp",
-  "label": "Proje: 3D Baskı",
-  "title": "File:Stampa 3d riempimento a doppio filo e stering interno.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Stampa_3d_riempimento_a_doppio_filo_e_stering_interno.jpg",
-  "lic": "CC0",
-  "artist": "A7N8X"
- },
- {
-  "out": "img/projeler/p-muh-3.webp",
-  "label": "Proje: Web Tasarım",
-  "title": "File:CSS code on a screen (Unsplash).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
-  "lic": "CC0",
-  "artist": "Sai Kiran Anagani _imkiran"
- },
- {
-  "out": "img/hizmet-gunes.webp",
-  "label": "Ana sayfa: Güneş Enerjisi kartı",
-  "title": "File:SolarCellPanel.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:SolarCellPanel.jpg",
-  "lic": "CC0",
-  "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
- },
- {
-  "out": "img/hizmet-guvenlik.webp",
-  "label": "Ana sayfa: Güvenlik kartı",
-  "title": "File:BlueSkyCCTV10.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:BlueSkyCCTV10.jpg",
-  "lic": "CC0",
-  "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
- },
- {
-  "out": "img/hizmet-muhendislik.webp",
-  "label": "Ana sayfa: Mühendislik kartı",
-  "title": "File:3d-printed throwing knives.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:3d-printed_throwing_knives.jpg",
-  "lic": "Public domain",
-  "artist": "U.S. Army photo"
- }
+  {
+    "out": "img/urunler/paket-bag-evi.webp",
+    "label": "Bağ Evi Solar Paketi",
+    "title": "File:Colton Guard Station 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Colton_Guard_Station_1.jpg",
+    "lic": "Public domain",
+    "artist": "Ashley National Forest, US Forest Service"
+  },
+  {
+    "out": "img/urunler/paket-karavan.webp",
+    "label": "Karavan Solar Paketi",
+    "title": "File:Dodge Ram Van Xplorer - camper van.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dodge_Ram_Van_Xplorer_-_camper_van.jpg",
+    "lic": "CC0",
+    "artist": "FLGALine1999"
+  },
+  {
+    "out": "img/urunler/paket-kamera-4.webp",
+    "label": "4 Kameralı Güvenlik Paketi",
+    "title": "File:BlueSkyCCTV12.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BlueSkyCCTV12.jpg",
+    "lic": "CC0",
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
+  },
+  {
+    "out": "img/urunler/paket-elektrikli-cit.webp",
+    "label": "Elektrikli Çit Paketi",
+    "title": "File:Electric Fence Warning Sign 2023-01-15.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Electric_Fence_Warning_Sign_2023-01-15.jpg",
+    "lic": "CC0",
+    "artist": "Thomas Booker (CoderThomasB)"
+  },
+  {
+    "out": "img/urunler/urun-gunes-paneli.webp",
+    "label": "Güneş Paneli",
+    "title": "File:Vermont Law School Solar Panel Array-2.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Vermont_Law_School_Solar_Panel_Array-2.JPG",
+    "lic": "CC0",
+    "artist": "SayCheeeeeese"
+  },
+  {
+    "out": "img/urunler/urun-aku.webp",
+    "label": "Solar Akü",
+    "title": "File:Photo-CarBattery.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Photo-CarBattery.jpg",
+    "lic": "Public domain",
+    "artist": "No machine-readable author provided. Shaddack assumed (based on copyright claims)."
+  },
+  {
+    "out": "img/urunler/urun-inverter.webp",
+    "label": "İnverter",
+    "title": "File:Vermont Law School Solar Panel Array-4.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Vermont_Law_School_Solar_Panel_Array-4.JPG",
+    "lic": "CC0",
+    "artist": "SayCheeeeeese"
+  },
+  {
+    "out": "img/urunler/urun-sarj-kontrol.webp",
+    "label": "Şarj Kontrol Cihazı",
+    "title": "File:Kabus 000245 171295 516064 4578 (36775931446).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kabus_000245_171295_516064_4578_(36775931446).jpg",
+    "lic": "Public domain",
+    "artist": "Photo by Cody Kabus. – U.S. Department of Energy from United States"
+  },
+  {
+    "out": "img/urunler/urun-guvenlik-kamerasi.webp",
+    "label": "Güvenlik Kamerası",
+    "title": "File:Security camera.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Security_camera.webp",
+    "lic": "CC0",
+    "artist": "Wikideas1"
+  },
+  {
+    "out": "img/urunler/urun-kayit-cihazi.webp",
+    "label": "Kamera Kayıt Cihazı",
+    "title": "File:Integrated LCD DVR.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Integrated_LCD_DVR.jpg",
+    "lic": "Public domain",
+    "artist": "Kingrattus at English Wikipedia"
+  },
+  {
+    "out": "img/urunler/urun-cit-enerjileyici.webp",
+    "label": "Elektrikli Çit Enerjileyicisi",
+    "title": "File:NRCSCO01014 - Colorado (1419)(NRCS Photo Gallery).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:NRCSCO01014_-_Colorado_(1419)(NRCS_Photo_Gallery).jpg",
+    "lic": "Public domain",
+    "artist": "Photo by Gary Kramer, USDA Natural Resources Conservation Service."
+  },
+  {
+    "out": "img/urunler/urun-3d-baski.webp",
+    "label": "3D Baskı (Özel Parça)",
+    "title": "File:Linux Day Ivrea 2021 - FabLab stampante 3D.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Linux_Day_Ivrea_2021_-_FabLab_stampante_3D.jpg",
+    "lic": "CC0",
+    "artist": "Valerio Bozzolan"
+  },
+  {
+    "out": "img/projeler/p-gunes-1.webp",
+    "label": "Proje: Ev Çatısı",
+    "title": "File:Mainz - Ziegelhaus an der Frankenhöhe.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mainz_-_Ziegelhaus_an_der_Frankenh%C3%B6he.jpg",
+    "lic": "CC0",
+    "artist": "ManuelB701"
+  },
+  {
+    "out": "img/projeler/p-gunes-2.webp",
+    "label": "Proje: Karavan",
+    "title": "File:Rental Camper van from Waka Campa, New Zealand.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rental_Camper_van_from_Waka_Campa,_New_Zealand.jpg",
+    "lic": "CC0",
+    "artist": "LouisCeleste"
+  },
+  {
+    "out": "img/projeler/p-gunes-3.webp",
+    "label": "Proje: Bağ Evi",
+    "title": "File:Bennett 000169 172466 517720 4578 (35949064464).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bennett_000169_172466_517720_4578_(35949064464).jpg",
+    "lic": "Public domain",
+    "artist": "Photo by Christine Bennett. – U.S. Department of Energy from United States"
+  },
+  {
+    "out": "img/projeler/p-kamera-1.webp",
+    "label": "Proje: Kamera Sistemi",
+    "title": "File:BlueSkyCCTV3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BlueSkyCCTV3.jpg",
+    "lic": "CC0",
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
+  },
+  {
+    "out": "img/projeler/p-kamera-2.webp",
+    "label": "Proje: Elektrikli Çit",
+    "title": "File:6150 NRCS projects (27264278319).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:6150_NRCS_projects_(27264278319).jpg",
+    "lic": "Public domain",
+    "artist": "USDA NRCS Montana"
+  },
+  {
+    "out": "img/projeler/p-kamera-3.webp",
+    "label": "Proje: İş Yeri",
+    "title": "File:BlueSkyCCTV6.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BlueSkyCCTV6.jpg",
+    "lic": "CC0",
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
+  },
+  {
+    "out": "img/projeler/p-muh-1.webp",
+    "label": "Proje: 3D Modelleme",
+    "title": "File:INOVATE User Interface.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:INOVATE_User_Interface.jpg",
+    "lic": "CC0",
+    "artist": "Stefan.Nordqvist"
+  },
+  {
+    "out": "img/projeler/p-muh-2.webp",
+    "label": "Proje: 3D Baskı",
+    "title": "File:Stampa 3d riempimento a doppio filo e stering interno.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stampa_3d_riempimento_a_doppio_filo_e_stering_interno.jpg",
+    "lic": "CC0",
+    "artist": "A7N8X"
+  },
+  {
+    "out": "img/projeler/p-muh-3.webp",
+    "label": "Proje: Web Tasarım",
+    "title": "File:CSS code on a screen (Unsplash).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+    "lic": "CC0",
+    "artist": "Sai Kiran Anagani _imkiran"
+  },
+  {
+    "out": "img/hizmet-gunes.webp",
+    "label": "Ana sayfa: Güneş Enerjisi kartı",
+    "title": "File:SolarCellPanel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SolarCellPanel.jpg",
+    "lic": "CC0",
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
+  },
+  {
+    "out": "img/hizmet-guvenlik.webp",
+    "label": "Ana sayfa: Güvenlik kartı",
+    "title": "File:BlueSkyCCTV10.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BlueSkyCCTV10.jpg",
+    "lic": "CC0",
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine"
+  },
+  {
+    "out": "img/hizmet-muhendislik.webp",
+    "label": "Ana sayfa: Mühendislik kartı",
+    "title": "File:3d-printed throwing knives.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:3d-printed_throwing_knives.jpg",
+    "lic": "Public domain",
+    "artist": "U.S. Army photo"
+  },
+  {
+    "out": "img/hakkimizda-hikaye.webp",
+    "label": "Hakkımızda — Hikayemiz",
+    "title": "File:Roof top photovoltaic in Nevada (5476868977).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Roof_top_photovoltaic_in_Nevada_(5476868977).jpg",
+    "lic": "Public domain",
+    "artist": "Pacific Southwest Region USFWS"
+  },
+  {
+    "out": "img/bolgeler/ortaca.webp",
+    "label": "Hizmet Bölgeleri — Ortaca (Gökbel)",
+    "title": "File:Gökbel, Ortaca panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:G%C3%B6kbel,_Ortaca_panoramio.jpg",
+    "lic": "CC BY-SA 3.0",
+    "artist": "uğur baysan"
+  },
+  {
+    "out": "img/bolgeler/dalyan.webp",
+    "label": "Hizmet Bölgeleri — Dalyan; İletişim harita önizlemesi",
+    "title": "File:TurkeyDalianRiverTomb.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:TurkeyDalianRiverTomb.jpg",
+    "lic": "Public domain",
+    "artist": "Horvat"
+  },
+  {
+    "out": "img/bolgeler/koycegiz.webp",
+    "label": "Hizmet Bölgeleri — Köyceğiz",
+    "title": "File:Lake and town 2019 G03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_and_town_2019_G03.jpg",
+    "lic": "Public domain",
+    "artist": "George Chernilevsky"
+  },
+  {
+    "out": "img/bolgeler/dalaman.webp",
+    "label": "Hizmet Bölgeleri — Dalaman",
+    "title": "File:Dalaman airport1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dalaman_airport1.jpg",
+    "lic": "CC0",
+    "artist": "Luc Coekaerts"
+  },
+  {
+    "out": "img/bolgeler/fethiye.webp",
+    "label": "Hizmet Bölgeleri — Fethiye ve Göcek",
+    "title": "File:Fethiye - 49217311762.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fethiye_-_49217311762.jpg",
+    "lic": "CC0",
+    "artist": "Luc Coekaerts"
+  },
+  {
+    "out": "img/bolgeler/mentese.webp",
+    "label": "Hizmet Bölgeleri — Menteşe ve Muğla geneli",
+    "title": "File:Market Mugla Turkey.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Market_Mugla_Turkey.JPG",
+    "lic": "CC0",
+    "artist": "Janlight"
+  }
 ]

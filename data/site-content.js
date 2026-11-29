@@ -45,7 +45,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.",
       "tag": "Ev Çatısı",
       "icon": "fa-solar-panel",
-      "image": ""
+      "image": "img/projeler/p-gunes-1.webp"
     },
     {
       "id": "p-gunes-2",
@@ -54,7 +54,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
       "tag": "Karavan",
       "icon": "fa-sun",
-      "image": ""
+      "image": "img/projeler/p-gunes-2.webp"
     },
     {
       "id": "p-gunes-3",
@@ -63,7 +63,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.",
       "tag": "Bağ Evi",
       "icon": "fa-bolt",
-      "image": ""
+      "image": "img/projeler/p-gunes-3.webp"
     },
     {
       "id": "p-kamera-1",
@@ -72,7 +72,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.",
       "tag": "Kamera Sistemi",
       "icon": "fa-video",
-      "image": ""
+      "image": "img/projeler/p-kamera-1.webp"
     },
     {
       "id": "p-kamera-2",
@@ -81,7 +81,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
       "tag": "Elektrikli Çit",
       "icon": "fa-shield-halved",
-      "image": ""
+      "image": "img/projeler/p-kamera-2.webp"
     },
     {
       "id": "p-kamera-3",
@@ -90,7 +90,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.",
       "tag": "İş Yeri",
       "icon": "fa-eye",
-      "image": ""
+      "image": "img/projeler/p-kamera-3.webp"
     },
     {
       "id": "p-muh-1",
@@ -99,7 +99,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.",
       "tag": "3D Modelleme",
       "icon": "fa-cube",
-      "image": ""
+      "image": "img/projeler/p-muh-1.webp"
     },
     {
       "id": "p-muh-2",
@@ -108,7 +108,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
       "tag": "3D Baskı",
       "icon": "fa-print",
-      "image": ""
+      "image": "img/projeler/p-muh-2.webp"
     },
     {
       "id": "p-muh-3",
@@ -117,7 +117,7 @@ window.SITE_CONTENT = {
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.",
       "tag": "Web Tasarım",
       "icon": "fa-code",
-      "image": ""
+      "image": "img/projeler/p-muh-3.webp"
     }
   ],
   "products": [
@@ -136,7 +136,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "Çok Tercih Edilen",
       "icon": "fa-house-chimney",
-      "image": ""
+      "image": "img/urunler/paket-bag-evi.webp"
     },
     {
       "id": "paket-karavan",
@@ -153,7 +153,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-caravan",
-      "image": ""
+      "image": "img/urunler/paket-karavan.webp"
     },
     {
       "id": "paket-kamera-4",
@@ -170,7 +170,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-video",
-      "image": ""
+      "image": "img/urunler/paket-kamera-4.webp"
     },
     {
       "id": "paket-elektrikli-cit",
@@ -187,7 +187,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-bolt",
-      "image": ""
+      "image": "img/urunler/paket-elektrikli-cit.webp"
     },
     {
       "id": "urun-gunes-paneli",
@@ -202,7 +202,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-solar-panel",
-      "image": ""
+      "image": "img/urunler/urun-gunes-paneli.webp"
     },
     {
       "id": "urun-aku",
@@ -217,7 +217,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-car-battery",
-      "image": ""
+      "image": "img/urunler/urun-aku.webp"
     },
     {
       "id": "urun-inverter",
@@ -232,7 +232,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-plug",
-      "image": ""
+      "image": "img/urunler/urun-inverter.webp"
     },
     {
       "id": "urun-sarj-kontrol",
@@ -246,7 +246,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-bolt",
-      "image": ""
+      "image": "img/urunler/urun-sarj-kontrol.webp"
     },
     {
       "id": "urun-guvenlik-kamerasi",
@@ -262,7 +262,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-video",
-      "image": ""
+      "image": "img/urunler/urun-guvenlik-kamerasi.webp"
     },
     {
       "id": "urun-kayit-cihazi",
@@ -277,7 +277,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-hard-drive",
-      "image": ""
+      "image": "img/urunler/urun-kayit-cihazi.webp"
     },
     {
       "id": "urun-cit-enerjileyici",
@@ -291,7 +291,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-bolt",
-      "image": ""
+      "image": "img/urunler/urun-cit-enerjileyici.webp"
     },
     {
       "id": "urun-3d-baski",
@@ -306,7 +306,7 @@ window.SITE_CONTENT = {
       "price": "",
       "badge": "",
       "icon": "fa-cube",
-      "image": ""
+      "image": "img/urunler/urun-3d-baski.webp"
     }
   ]
 };
