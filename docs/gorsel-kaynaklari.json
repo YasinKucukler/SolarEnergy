@@ -42,10 +42,10 @@
   {
     "out": "img/urunler/urun-aku.webp",
     "label": "Solar Akü",
-    "title": "File:Photo-CarBattery.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Photo-CarBattery.jpg",
-    "lic": "Public domain",
-    "artist": "No machine-readable author provided. Shaddack assumed (based on copyright claims)."
+    "title": "File:EmergencyBattery.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:EmergencyBattery.jpg",
+    "lic": "CC0",
+    "artist": "Skylisan"
   },
   {
     "out": "img/urunler/urun-inverter.webp",
@@ -246,5 +246,109 @@
     "page": "https://commons.wikimedia.org/wiki/File:Market_Mugla_Turkey.JPG",
     "lic": "CC0",
     "artist": "Janlight"
+  },
+  {
+    "out": "img/hizmetler/gunes-ev.webp",
+    "label": "Güneş Enerjisi — Eve Kurulum",
+    "title": "File:Solar panels - 4 July 2025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Solar_panels_-_4_July_2025.jpg",
+    "lic": "CC0",
+    "artist": "Aethonatic"
+  },
+  {
+    "out": "img/hizmetler/gunes-arac.webp",
+    "label": "Güneş Enerjisi — Araca Kurulum",
+    "title": "File:Piémanson motorhome parking.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pi%C3%A9manson_motorhome_parking.jpg",
+    "lic": "CC0",
+    "artist": "Elgaard"
+  },
+  {
+    "out": "img/hizmetler/gunes-kulube.webp",
+    "label": "Güneş Enerjisi — Kulübeye Kurulum",
+    "title": "File:Colton Guard Station 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Colton_Guard_Station_1.jpg",
+    "lic": "Public domain",
+    "artist": "Ashley National Forest, US Forest Service"
+  },
+  {
+    "out": "img/hizmetler/gunes-tasinabilir.webp",
+    "label": "Güneş Enerjisi — Taşınabilir Sistemler",
+    "title": "File:Foldable solar panel.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Foldable_solar_panel.webp",
+    "lic": "CC0",
+    "artist": "Wikideas1"
+  },
+  {
+    "out": "img/hizmetler/gunes-bahce.webp",
+    "label": "Güneş Enerjisi — Bahçe Sistemleri",
+    "title": "File:Solar-powered pump, Arbuckle Ranch, Alzada, Montana.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Solar-powered_pump,_Arbuckle_Ranch,_Alzada,_Montana.jpg",
+    "lic": "Public domain",
+    "artist": "USDA NRCS Montana"
+  },
+  {
+    "out": "img/hizmetler/guvenlik-ev.webp",
+    "label": "Güvenlik — Ev Kamera Sistemleri",
+    "title": "File:Security camera in Patkuli.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Security_camera_in_Patkuli.JPG",
+    "lic": "Public domain",
+    "artist": "Dmitry G"
+  },
+  {
+    "out": "img/hizmetler/guvenlik-ofis.webp",
+    "label": "Güvenlik — Ofis / İşyeri",
+    "title": "File:Closed-circuit television (CCTV) cameras.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Closed-circuit_television_(CCTV)_cameras.jpg",
+    "lic": "CC0",
+    "artist": "Fourhazzy"
+  },
+  {
+    "out": "img/hizmetler/guvenlik-karavan.webp",
+    "label": "Güvenlik — Karavan Güvenliği",
+    "title": "File:White caravans in Sävens camping in Skalhamn.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:White_caravans_in_S%C3%A4vens_camping_in_Skalhamn.jpg",
+    "lic": "CC0",
+    "artist": "W.carter"
+  },
+  {
+    "out": "img/hizmetler/guvenlik-ciftlik.webp",
+    "label": "Güvenlik — Ahır / Çiftlik",
+    "title": "File:Cowshed (26175070972).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cowshed_(26175070972).jpg",
+    "lic": "CC0",
+    "artist": "freestocks.org"
+  },
+  {
+    "out": "img/hizmetler/guvenlik-cit.webp",
+    "label": "Güvenlik — Domuz Teli & Elektrikli Çit",
+    "title": "File:Electric-fence-100410 1920.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Electric-fence-100410_1920.jpg",
+    "lic": "CC0",
+    "artist": "Hans Braxmeier"
+  },
+  {
+    "out": "img/hizmetler/muh-modelleme.webp",
+    "label": "Mühendislik — 3D Modelleme",
+    "title": "File:Shapr3D on iPadOS.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shapr3D_on_iPadOS.jpg",
+    "lic": "CC0",
+    "artist": "Wikideas1"
+  },
+  {
+    "out": "img/hizmetler/muh-3d-baski.webp",
+    "label": "Mühendislik — 3D Printer İmalat",
+    "title": "File:3D Printing.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:3D_Printing.jpg",
+    "lic": "CC0",
+    "artist": "MukhtaromST"
+  },
+  {
+    "out": "img/hizmetler/muh-web.webp",
+    "label": "Mühendislik — Web Sitesi & Web Tasarım",
+    "title": "File:Typing on a mac (Unsplash).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Typing_on_a_mac_(Unsplash).jpg",
+    "lic": "CC0",
+    "artist": "Thomas Lefebvre"
   }
 ]

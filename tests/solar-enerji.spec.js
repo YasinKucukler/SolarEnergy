@@ -1422,6 +1422,28 @@ test.describe('14. Gorseller', () => {
     expect(await frame.getAttribute('src')).toContain('output=embed');
   });
 
+  test('IMG-12: Hizmet sayfalarindaki her hizmet kartinda fotograf var ve yukleniyor', async ({ page, request }) => {
+    const pages = [
+      { url: PAGES.solar, count: 5 },
+      { url: PAGES.camera, count: 5 },
+      { url: PAGES.engineering, count: 3 }
+    ];
+    for (const p of pages) {
+      await page.goto(p.url);
+      const cards = page.locator('.service-image-card__image');
+      await expect(cards, p.url).toHaveCount(p.count);
+      for (let i = 0; i < p.count; i++) {
+        const img = cards.nth(i).locator('img');
+        await expect(img, `${p.url} kart ${i + 1}`).toHaveCount(1);
+        expect(await img.getAttribute('alt')).toBeTruthy();
+        const src = await img.getAttribute('src');
+        expect(src).toMatch(/^img\/hizmetler\/.+\.webp$/);
+        const res = await request.get('/' + src);
+        expect(res.status(), src).toBe(200);
+      }
+    }
+  });
+
   test('IMG-09: Eski sample*.jpg gorselleri hicbir sayfada kullanilmiyor', async ({ page }) => {
     for (const url of Object.values(PAGES)) {
       await page.goto(url);
