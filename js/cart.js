@@ -189,7 +189,9 @@
     '<div class="form-error" role="alert"></div></div>' +
     '<p class="order-dialog__hint"><i class="fas fa-circle-info" aria-hidden="true"></i> ' +
     "Gönder'e basınca WhatsApp bu bilgilerle hazır bir mesaj açar. Mesajı göndermeniz yeterli. " +
-    'Bilgileriniz sadece size dönüş yapmak için kullanılır.</p>' +
+    'Bilgileriniz sadece size dönüş yapmak için kullanılır (<a href="' +
+    (document.body.getAttribute('data-page') === '404' ? '/' : '') +
+    'gizlilik.html" target="_blank">KVKK Aydınlatma Metni</a>).</p>' +
     '</div>' +
     '<div class="order-dialog__foot">' +
     '<button type="submit" class="btn btn--whatsapp btn--lg order-dialog__submit">' +

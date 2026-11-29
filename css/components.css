@@ -846,3 +846,89 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ============================================
+   ÇEREZ BİLGİLENDİRMESİ (js/cookie-notice.js)
+   Masaüstünde sol altta (sağ alttaki WhatsApp/Ara butonlarıyla çakışmaz),
+   telefonda alttaki buton çubuğunun hemen üstünde tam genişlik.
+   ============================================ */
+.cookie-notice {
+  position: fixed;
+  left: var(--space-6);
+  bottom: var(--space-6);
+  z-index: calc(var(--z-fixed) + 1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 560px;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-lg);
+  animation: cookie-notice-in 0.3s ease-out;
+}
+
+.cookie-notice__text {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.cookie-notice__text i {
+  color: var(--color-accent);
+}
+
+.cookie-notice__text a {
+  color: var(--color-green);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.cookie-notice__ok {
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+@keyframes cookie-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 767px) {
+  .cookie-notice {
+    left: var(--space-2);
+    right: var(--space-2);
+    bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom) + var(--space-2));
+    max-width: none;
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-notice {
+    animation: none;
+  }
+}
+
+/* Hukuki sayfa linkleri — footer'ın en altı */
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.footer__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

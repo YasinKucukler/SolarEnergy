@@ -26,6 +26,12 @@ const ADMIN_PASSWORD = 'test-sifre-123';
 const ADMIN_PASSWORD_HASH = require('crypto').createHash('sha256').update(ADMIN_PASSWORD, 'utf8').digest('hex');
 
 test.beforeEach(async ({ page }) => {
+  // Cerez bilgilendirme kutusu alttaki butonlarin onune gecmesin (kutunun kendi testi: LEG-03, temiz oturumda)
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem('kck_cookie_notice', '1');
+    } catch (e) {}
+  });
   // WhatsApp'a giden yonlendirmeler gercek siteye gitmesin (iletisim formu ve sepet)
   await page.context().route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' }));
   await page.route('**/js/admin.js', async (route) => {
@@ -1705,5 +1711,63 @@ test.describe('16. Urunler', () => {
     await page.goto(PAGES.products);
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(sw).toBeLessThanOrEqual(375);
+  });
+});
+
+// ============================================================================
+// 17. KVKK VE CEREZ
+// ============================================================================
+test.describe('17. KVKK ve Cerez', () => {
+  const LEGAL = ['/gizlilik.html', '/cerez-politikasi.html'];
+
+  test('LEG-01: Aydinlatma Metni ve Cerez Politikasi aciliyor, basliklari ve tarihleri var', async ({ page }) => {
+    for (const url of LEGAL) {
+      const res = await page.goto(url);
+      expect(res.status(), url).toBe(200);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('.legal__meta')).toContainText('Son güncelleme');
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(url.slice(1) + '$'));
+    }
+    await page.goto(LEGAL[0]);
+    // KVKK m.11 haklari (9 madde) ve basvuru bolumu
+    await expect(page.locator('#haklar + p + ol > li')).toHaveCount(9);
+    await expect(page.locator('#basvuru')).toBeVisible();
+  });
+
+  test('LEG-02: Tum genel sayfalarin footerinda iki yasal link var', async ({ page }) => {
+    for (const url of [...Object.values(PAGES).filter((u) => u !== PAGES.admin), ...LEGAL]) {
+      await page.goto(url);
+      const links = page.locator('.footer__legal a');
+      await expect(links, url).toHaveCount(2);
+      await expect(links.nth(0)).toHaveAttribute('href', /gizlilik\.html$/);
+      await expect(links.nth(1)).toHaveAttribute('href', /cerez-politikasi\.html$/);
+    }
+  });
+
+  test('LEG-03: Cerez kutusu ilk ziyarette cikar, Tamam ile kapanir ve bir daha cikmaz', async ({
+    browser,
+    baseURL
+  }) => {
+    const ctx = await browser.newContext({ baseURL });
+    const page = await ctx.newPage();
+    await page.goto(PAGES.home);
+    const box = page.locator('.cookie-notice');
+    await expect(box).toBeVisible();
+    await expect(box.locator('a')).toHaveAttribute('href', 'cerez-politikasi.html');
+    await box.locator('.cookie-notice__ok').click();
+    await expect(box).toHaveCount(0);
+    await page.goto(PAGES.solar);
+    await expect(page.locator('.cookie-notice')).toHaveCount(0);
+    await ctx.close();
+  });
+
+  test('LEG-04: Iletisim formunda ve sepet penceresinde Aydinlatma Metni linki var', async ({ page }) => {
+    await page.goto(PAGES.contact);
+    await expect(page.locator('.contact-form__privacy a')).toHaveAttribute('href', 'gizlilik.html');
+    await page.goto(PAGES.products);
+    await page.locator('.product-card__cta').first().click();
+    await page.click('#cart-open-bar');
+    await page.click('#cart-next');
+    await expect(page.locator('.order-dialog__hint a[href$="gizlilik.html"]')).toHaveCount(1);
   });
 });

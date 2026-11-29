@@ -56,6 +56,41 @@ iPhone 13 boyutunda (390×844) yapılan denetimden:
 - [x] **Prettier ile kod biçimlendirme.** Tüm HTML/CSS/JS/MD biçimlendirildi (ayrı commit). Önce/sonra 40 ekran görüntüsü piksel karşılaştırmasıyla aynı. `npm run content` biçime dayanıklı hale getirildi: uzun etiketler bölünse de değerleri bulur, yalnızca boşluk farkı varsa dosyaya dokunmaz. Kontrol: `npm run format:check`. Ana sayfadaki müşteri yorumları `prettier-ignore` ile korunuyor (tırnak işareti CSS ile eklendiği için).
 - [ ] `img/logo.svg` kullanılmıyorsa silinecek (geri alınan logo denemesinden kalmış olabilir).
 
+## 7. KVKK ve çerez (2026-11-29)
+
+- [x] **KVKK Aydınlatma Metni** (`gizlilik.html`) ve **Çerez Politikası** (`cerez-politikasi.html`). Sitenin gerçekte ne yaptığına göre yazıldı: analiz/reklam çerezi yok; tarayıcıda yalnızca `theme`, `kck_cart`, `solarenerji_messages`, `kck_cookie_notice` saklanıyor; dış servisler Google Fonts, cdnjs, jsDelivr, WhatsApp, Formspree, Gmail, Google Haritalar (yalnızca tıklanınca). Stil: `css/pages/legal.css`.
+- [x] **Çerez bilgilendirme kutusu** (`js/cookie-notice.js`): tüm sayfalarda, "Tamam" ile kapanır ve bir daha çıkmaz. Takip çerezi olmadığı için onay değil bilgilendirme.
+- [x] Footer'a iki yasal link (admin hariç tüm sayfalar), iletişim formu ve sepet penceresine "KVKK Aydınlatma Metni" linki, sitemap. Testler: LEG-01 → LEG-04.
+- [ ] **Firma bilgileri eksik.** Aydınlatma Metni'nde veri sorumlusu olarak "KCK Tech — Küçükler Mühendislik, Ortaca, Muğla" yazıyor. **Tam ticari unvan** (şahıs şirketiyse sahibinin adı soyadı) ve **açık adres** eklenmeli (`gizlilik.html` → "1. Veri sorumlusu").
+- [ ] **Saklama süresini onaylayın.** Teklif aşamasında kalan yazışmalar için "en fazla 1 yıl" yazdım; farklı bir süre istenirse `gizlilik.html` → "6." güncellenmeli.
+- [ ] **Hukukçu kontrolü önerilir.** Özellikle yurt dışına aktarım (WhatsApp, Formspree, Google) kısmı: 2024 KVKK değişikliğinden sonra bu aktarımların dayanağı ayrıca değerlendirilmeli.
+- [ ] **İletişim formu mesajın kopyasını ziyaretçinin tarayıcısında süresiz saklıyor** (`solarenerji_messages`). Metinde açıkça yazıldı. Çözümü 8. bölümde: kayıt Google E-Tablo'ya taşınacak.
+- [ ] _(İsteğe bağlı)_ Google Fonts ve Font Awesome siteye kopyalanırsa (self-host) ziyaretçinin IP'si hiç Google/Cloudflare'a gitmez; metindeki o satırlar da kalkar.
+- [ ] Siteye ileride Google Analytics vb. eklenirse: kutu "Kabul / Reddet" onay kutusuna çevrilmeli, araç onaydan sonra yüklenmeli ve Çerez Politikası güncellenmeli.
+
+## 8. Talepleri ortak bir yerde toplamak (Google E-Tablo) — karar bekliyor
+
+**Sorun:** İletişim formu mesajın kopyasını **ziyaretçinin kendi tarayıcısına** yazıyor (`solarenerji_messages`, `js/form-validation.js`). Yönetici Paneli'ndeki "Mesajlar" listesi yalnızca açıldığı tarayıcıdaki kayıtları okuyabildiği için müşterilerin mesajlarını ortaklar **göremiyor**; listede yalnızca o bilgisayardan gönderilmiş test mesajları çıkıyor. Kopya ziyaretçide kaldığı için ayrıca gizlilik riski var (ortak bilgisayarda bir sonraki kişi görebilir).
+
+**İstenen:** Şirketin iki ortağı, gelen tüm talepleri ve teklifleri panelde toplu görebilsin.
+
+**Plan:** kayıt ziyaretçinin tarayıcısından şirketin Google hesabındaki bir Google E-Tablo'ya taşınacak (kiralık sunucu yok, ücretsiz).
+
+- [ ] **Kayıt:** İletişim formu ve sepetteki fiyat talebi gönderilince talep Google E-Tablo'ya satır olarak eklensin (Google Apps Script ile). Ziyaretçinin tarayıcısına kopya yazılmasın; eski ziyaretçilerde kalmış `solarenerji_messages` kopyası da silinsin.
+- [ ] **Bildirim aynen kalsın:** Mesaj yine WhatsApp'a ya da (Formspree açıksa) e-postaya da gelsin.
+- [ ] **Panel → Mesajlar:** veriyi tablodan okusun. Tüm talepler toplu, arama, hizmete göre filtre, durum (Yeni / Okundu / Yanıtlandı), iç not, CSV. Bir ortağın değişikliğini diğeri de görsün. Sepetten gelen fiyat talepleri (ürünler ve adetler) de listede olsun.
+- [ ] **Güvenlik:** Panel şifresi şu an tarayıcıda kontrol ediliyor; gerçek müşteri verisi görüneceği için şifre Google tarafında kontrol edilmeli. Yanlış şifreyle hiçbir veri dönmemeli.
+- [ ] **KVKK metinlerini güncelle:** "Bilgilerinize yalnızca şirketin iki ortağı erişir; kayıtlar şirketin Google hesabında saklanır." `cerez-politikasi.html` tablosundan `solarenerji_messages` satırını kaldır.
+- [ ] **Kurulum rehberi** (`docs/` altında, ~10 dakika): tabloyu oluştur → kodu yapıştır → "Yayınla" → çıkan adresi panele/siteye gir. Kurulumu şirket hesabıyla giriş yapan kişi yapmalı.
+- [ ] **Testler:** form/sepet gönderiminde Google'a istek gittiğini ve tarayıcıya kopya yazılmadığını; panelin listeyi uzaktan okuduğunu kontrol et (Google isteği testte taklit edilir). FRM-21/22/23, ADM-08/09/10/17/24, E2E-01/02/03/06 yeni yapıya göre güncellenecek.
+
+**Başlamadan cevaplanması gerekenler:**
+
+- [ ] Kayıtlar hangi Google hesabında tutulsun? (`kcktech48@gmail.com` mu, başka bir hesap mı?)
+- [ ] İki ortak panele aynı şifreyle mi girsin, ayrı şifrelerle mi? (Ayrı şifrede değişikliği kimin yaptığı görünür.)
+
+**Alternatif (gerekirse):** Firebase / Supabase gibi bir veritabanı servisi. Gerçek kullanıcı girişi verir ama kurulumu ve bakımı daha ağır. Şimdilik Google E-Tablo yeterli.
+
 ## 6. Devam: Lisanssız görseller (2026-11-27)
 
 Yapılanlar: 24 görsel Wikimedia Commons'tan, **yalnızca CC0 / Kamu malı** (ticari kullanım serbest, atıf gerekmez) seçildi, kırpılıp WebP'ye çevrildi:

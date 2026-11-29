@@ -248,6 +248,20 @@
   font-size: var(--fs-sm);
 }
 
+/* Gönder butonu altındaki KVKK notu */
+.contact-form__privacy {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.contact-form__privacy a {
+  color: var(--color-green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Harita yüklenmeden önce: bölge fotoğrafı + "Haritayı göster" butonu */
 .contact-map {
   position: relative;
